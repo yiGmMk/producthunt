@@ -1,9 +1,9 @@
 ---
 title: CLI-Anything
-date: 2026-11-29T00:14:37+08:00
+date: 2026-11-30T00:17:27+08:00
 draft: False
-image: https://images.unsplash.com/photo-1722599622308-af75718d12f8?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU4ODI0MTB8&ixlib=rb-4.1.0
-tags: ['github',automated CLI generation,AI agents,software automation]
+image: https://images.unsplash.com/photo-1591826336278-1ef70152dd57?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU5Njg5ODJ8&ixlib=rb-4.1.0
+tags: ['github',AI Agents, Command Line Interface, Agent-Native Software]
 categories: ['github']
 ---
 

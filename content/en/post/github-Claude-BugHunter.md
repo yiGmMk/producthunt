@@ -1,9 +1,9 @@
 ---
 title: Claude-BugHunter
-date: 2026-11-29T00:13:45+08:00
+date: 2026-11-30T00:16:41+08:00
 draft: False
-image: https://images.unsplash.com/photo-1717810135803-830d2c4e0d43?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU4ODI0MTB8&ixlib=rb-4.1.0
-tags: ['github',Bug hunting, Red teaming, Web application security]
+image: https://images.unsplash.com/photo-1612182303983-4ad9ab6006ad?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU5Njg5ODJ8&ixlib=rb-4.1.0
+tags: ['github',bug hunting, red teaming, web application pentesting]
 categories: ['github']
 ---
 

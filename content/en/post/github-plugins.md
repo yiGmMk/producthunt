@@ -1,9 +1,9 @@
 ---
 title: plugins
-date: 2026-11-29T00:15:34+08:00
+date: 2026-11-30T00:18:14+08:00
 draft: False
-image: https://images.unsplash.com/photo-1537766871156-c52e7f2ffb73?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU4ODI0MTB8&ixlib=rb-4.1.0
-tags: ['github',cursor plugins, developer tools, api integrations]
+image: https://images.unsplash.com/photo-1641265755126-648af166a957?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU5Njg5ODJ8&ixlib=rb-4.1.0
+tags: ['github',Cursor, plugins, AI coding tools]
 categories: ['github']
 ---
 
