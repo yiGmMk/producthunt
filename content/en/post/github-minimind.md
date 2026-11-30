@@ -1,9 +1,9 @@
 ---
 title: minimind
-date: 2026-11-30T00:17:53+08:00
+date: 2026-12-01T04:13:28+08:00
 draft: False
-image: https://images.unsplash.com/photo-1765410852491-7b40fc99d9b2?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTU5Njg5ODJ8&ixlib=rb-4.1.0
-tags: ['github',MiniMind, Large Language Model, PyTorch]
+image: https://images.unsplash.com/photo-1721157549738-b0fd8d1a1e9d?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYwNjk1MDh8&ixlib=rb-4.1.0
+tags: ['github',Large Language Model, MiniMind, Reinforcement Learning]
 categories: ['github']
 ---
 
