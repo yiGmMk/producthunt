@@ -1,9 +1,9 @@
 ---
 title: minimind
-date: 2026-12-01T04:13:28+08:00
+date: 2026-12-02T12:21:27+08:00
 draft: False
-image: https://images.unsplash.com/photo-1721157549738-b0fd8d1a1e9d?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYwNjk1MDh8&ixlib=rb-4.1.0
-tags: ['github',Large Language Model, MiniMind, Reinforcement Learning]
+image: https://images.unsplash.com/photo-1678637409763-7cdcd683ba9f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYxODUxODR8&ixlib=rb-4.1.0
+tags: ['github',Large Language Model, Reinforcement Learning, Model Training]
 categories: ['github']
 ---
 
