@@ -1,8 +1,8 @@
 ---
 title: superpowers
-date: 2026-12-02T12:20:35+08:00
+date: 2026-12-03T17:00:17+08:00
 draft: False
-image: https://images.unsplash.com/photo-1666627830631-4e3d18bb9f73?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYxODUxODR8&ixlib=rb-4.1.0
+image: https://images.unsplash.com/photo-1609986826541-063f1aa74219?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYyODgzNzR8&ixlib=rb-4.1.0
 tags: ['github',coding agents, software development methodology, test-driven development]
 categories: ['github']
 ---

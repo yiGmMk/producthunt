@@ -1,9 +1,9 @@
 ---
 title: Claude-BugHunter
-date: 2026-12-02T12:20:11+08:00
+date: 2026-12-03T16:59:54+08:00
 draft: False
-image: https://images.unsplash.com/photo-1678637409763-7cdcd683ba9f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYxODUxODR8&ixlib=rb-4.1.0
-tags: ['github',bug hunting, red teaming, cybersecurity]
+image: https://images.unsplash.com/photo-1683236706946-44f8d0281c93?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYyODgzNzR8&ixlib=rb-4.1.0
+tags: ['github',bug hunting, red teaming, claude code skills]
 categories: ['github']
 ---
 
@@ -13,7 +13,7 @@ categories: ['github']
 
 # claude-bughunter
 
-> A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (608 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
+> A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (633 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
 
 Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research.
 
