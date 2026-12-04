@@ -1,158 +1,268 @@
 ---
 title: openui
-date: 2025-04-21T15:29:29+08:00
+date: 2026-12-04T23:58:29+08:00
 draft: False
-image: https://images.unsplash.com/photo-1545990148-6645a15bfee6?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NDUyMjA0NjF8&ixlib=rb-4.0.3
-tags: ['github',OpenUI,UI components,LLM,React,Svelte,Web Components,OpenAI,Groq,LiteLLM,Gemini,Anthropic,Claude,Ollama,Docker]
+image: https://images.unsplash.com/photo-1668009358366-a09c5ab0da81?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYzOTk4NDV8&ixlib=rb-4.1.0
+tags: ['github',Generative UI, OpenUI Lang, Token Efficiency]
 categories: ['github']
 ---
 
-# [wandb/openui](https://github.com/wandb/openui)
+# [thesysdev/openui](https://github.com/thesysdev/openui)
 
-# OpenUI
+<div align="center">
+
+<a href="https://www.openui.com" target="_blank" rel="noopener noreferrer">
+  <img 
+    src="./assets/banner.png" 
+    alt="OpenUI - The Open Standard for Generative UI" 
+    width="100%" 
+    style="cursor: pointer;"
+  >
+</a>
+
+# OpenUI - The Open Standard for Generative UI
 
 <p align="center">
-  <img src="./assets/openui.png" width="150" alt="OpenUI" />
+  <a href="https://github.com/thesysdev/openui/actions/workflows/build-js.yml"><img alt="Build" src="https://github.com/thesysdev/openui/actions/workflows/build-js.yml/badge.svg"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+  <a href="https://discord.com/invite/Pbv5PsqUSv"><img alt="Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FPbv5PsqUSv%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&label=Discord&suffix=%20online&logo=discord&logoColor=white&color=5865F2"></a>
 </p>
 
-Building UI components can be a slog.  OpenUI aims to make the process fun, fast, and flexible.  It's also a tool we're using at [W&B](https://wandb.com) to test and prototype our next generation tooling for building powerful applications on top of LLM's.
+<a href="https://trendshift.io/repositories/22357" target="_blank"><img src="https://trendshift.io/api/badge/repositories/22357" alt="thesysdev%2Fopenui | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
-## Overview
+</div>
 
+OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces. OpenUI Lang uses up to 67% fewer tokens than JSON.
 
+<div align="center">
 
-OpenUI let's you describe UI using your imagination, then see it rendered live.  You can ask for changes and convert HTML to React, Svelte, Web Components, etc.  It's like [v0](https://v0.dev) but open source and not as polished :stuck_out_tongue_closed_eyes:.
+[Docs](https://openui.com) · [Playground](https://www.openui.com/playground) · [Discord](https://discord.com/invite/Pbv5PsqUSv) · [Contributing](./CONTRIBUTING.md)
 
-## Live Demo
+</div>
 
-[Try the demo](https://openui.fly.dev)
+> **Important:** OpenUI has no official cryptocurrency, token, or coin. Any asset using the OpenUI name is unaffiliated with this project and is not endorsed by its maintainers.
 
-## Running Locally
+---
 
-OpenUI supports [OpenAI](https://platform.openai.com/api-keys), [Groq](https://console.groq.com/keys), and any model [LiteLLM](https://docs.litellm.ai/docs/) supports such as [Gemini](https://aistudio.google.com/app/apikey) or [Anthropic (Claude)](https://console.anthropic.com/settings/keys).  The following environment variables are optional, but need to be set in your environment for alternative models to work:
+## What is OpenUI
 
-- **OpenAI** `OPENAI_API_KEY`
-- **Groq** `GROQ_API_KEY`
-- **Gemini** `GEMINI_API_KEY`
-- **Anthropic** `ANTHROPIC_API_KEY`
-- **Cohere** `COHERE_API_KEY`
-- **Mistral** `MISTRAL_API_KEY`
-- **OpenAI Compatible** `OPENAI_COMPATIBLE_ENDPOINT` and `OPENAI_COMPATIBLE_API_KEY`
+<div align="center">
 
-For example, if you're running a tool like [localai](https://localai.io/) you can set `OPENAI_COMPATIBLE_ENDPOINT` and optionally `OPENAI_COMPATIBLE_API_KEY` to have the models available listed in the UI's model selector under LiteLLM.
+<img src="./assets/demo.gif" alt="OpenUI Demo" width="100%">
+</div>
 
-### Ollama
+At the center of OpenUI is **OpenUI Lang**: a compact, streaming-first language for model-generated UI. Instead of treating model output as only text, OpenUI lets you define components, generate prompt instructions from that component library, and render structured UI as the model streams.
 
-You can also use models available to [Ollama](https://ollama.com).  [Install Ollama](https://ollama.com/download) and pull a model like [Llava](https://ollama.com/library/llava).  If Ollama is not running on http://127.0.0.1:11434, you can set the `OLLAMA_HOST` environment variable to the host and port of your Ollama instance.  For example when running in docker you'll need to point to http://host.docker.internal:11434 as shown below.
+**Core capabilities:**
 
-### Docker (preferred)
+- **OpenUI Lang** - A compact language for structured UI generation designed for streaming output.
+- **Built-in component libraries** - Charts, forms, tables, layouts, and more, ready to use or extend.
+- **Prompt generation from your component library** - Generate model instructions directly from the components you allow.
+- **Streaming renderer** - Parse and render model output progressively in React, Vue, Svelte, or Angular as tokens arrive.
+- **Chat and app surfaces** - Use the same foundation for assistants, copilots, and broader interactive product flows.
 
-The following command would forward the specified API keys from your shell environment and tell Docker to use the Ollama instance running on your machine.
-
-```bash
-export ANTHROPIC_API_KEY=xxx
-export OPENAI_API_KEY=xxx
-docker run --rm --name openui -p 7878:7878 -e OPENAI_API_KEY -e ANTHROPIC_API_KEY -e OLLAMA_HOST=http://host.docker.internal:11434 ghcr.io/wandb/openui
-```
-
-Now you can goto [http://localhost:7878](http://localhost:7878) and generate new UI's!
-
-### From Source / Python
-
-Assuming you have git and [uv](https://github.com/astral-sh/uv) installed:
+## Quick Start
 
 ```bash
-git clone https://github.com/wandb/openui
-cd openui/backend
-uv sync --frozen --extra litellm
-source .venv/bin/activate
-# Set API keys for any LLM's you want to use
-export OPENAI_API_KEY=xxx
-python -m openui
+npx @openuidev/cli@latest create --name genui-chat-app
 ```
 
-## LiteLLM
+This is the fastest way to start with OpenUI. The scaffolded app gives you an end-to-end starting point with streaming, built-in UI, and OpenUI Lang support.
 
-[LiteLLM](https://docs.litellm.ai/docs/) can be used to connect to basically any LLM service available.  We generate a config automatically based on your environment variables.  You can create your own [proxy config](https://litellm.vercel.app/docs/proxy/configs) to override this behavior.  We look for a custom config in the following locations:
+What this gives you:
 
-1. `litellm-config.yaml` in the current directory
-2. `/app/litellm-config.yaml` when running in a docker container
-3. An arbitrary path specified by the `OPENUI_LITELLM_CONFIG` environment variable
+- **OpenUI Lang support** - Start with structured UI generation built into the app flow.
+- **Library-driven prompts** - Generate instructions from your allowed component set.
+- **Streaming support** - Update the UI progressively as output arrives.
+- **Working app foundation** - Start from a ready-to-run example instead of wiring everything manually.
 
-For example to use a custom config in docker you can run:
+## How it works
+
+Your components define what the model can generate.
+
+```mermaid
+flowchart LR
+    A["Component Library"] --> B["System Prompt"]
+    B --> C["LLM"]
+    C --> D["OpenUI Lang Stream"]
+    D --> E["Renderer"]
+    E --> F["Live UI"]
+```
+
+1. Define or reuse a component library.
+2. Generate a system prompt from that library.
+3. Send that prompt to your model.
+4. Stream OpenUI Lang output back to the client.
+5. Render the output progressively with Renderer.
+
+Try it yourself in the [Playground](https://www.openui.com/playground): generate UI live with the default component library.
+
+## Packages
+
+| Package                                                                                                    | Best for                                         | Description                                                                                                  |
+| :--------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| [`@openuidev/lang-core`](./packages/lang-core)                                                             | Framework-agnostic parsing and prompt generation | Core parser, prompt-generation, runtime-evaluation, and type layer with no React, Angular, Vue, or Svelte dependency  |
+| [`@openuidev/langchain`](./packages/langchain)                                                             | LangChain and LangGraph agents                   | Agent transformer and server helpers that stream OpenUI through AG-UI                                        |
+| [`@openuidev/react-lang`](./packages/react-lang)                                                           | React rendering runtimes                         | Define component libraries, generate prompts, and render streamed OpenUI Lang in React                       |
+| [`@openuidev/react-headless`](./packages/react-headless)                                                   | Bring-your-own React chat UI                     | Headless chat state, streaming adapters, and message format converters                                       |
+| [`@openuidev/react-ui`](./packages/react-ui)                                                               | Fastest path to a full React chat experience     | Prebuilt chat layouts, standalone UI primitives, and two built-in component libraries                        |
+| [`@openuidev/react-email`](./packages/react-email)                                                         | Email generation and HTML export                 | React Email component definitions plus prompt options for model-generated emails                             |
+| [`@openuidev/assistant-ui`](./packages/assistant-ui)                                                       | assistant-ui apps                                | Tool UI renderers and instruction wiring for streaming OpenUI Lang inside assistant-ui                       |
+| [`@openuidev/vue-lang`](./packages/vue-lang)                                                               | Vue integrations                                 | Vue 3 bindings for defining model-renderable components and rendering streamed OpenUI Lang                   |
+| [`@openuidev/svelte-lang`](./packages/svelte-lang)                                                         | Svelte integrations                              | Svelte 5 bindings for defining model-renderable components and rendering streamed OpenUI Lang                |
+| [`@openuidev/angular-lang`](./packages/angular-lang)                                                       | Angular integrations                             | Angular bindings for defining component libraries and rendering streamed OpenUI Lang                         |
+| [`@openuidev/browser-bundle`](./packages/browser-bundle)                                                   | CDN, iframe, and no-build embeds                 | Prebuilt browser bundle that ships the renderer, UI library, React, and styles as script + stylesheet assets |
+| [`@openuidev/a2ui`](./packages/a2ui)                                                                       | A2UI with OpenUI Lang component payloads         | Framework-agnostic A2UI v1.0 protocol client with an optional React renderer                                 |
+| [`@openuidev/server`](./packages/server)                                                                   | Server side utilities                            | Server utilities for OpenUI and OpenUI Gateway                                                               |
+| [`@openuidev/observability-cloud`](./packages/observability-cloud)                                         | Hosted observability in the Thesys console       | Cloud sink that batches OpenUI events and ships them to OpenUI Gateway                                       |
+| [`@openuidev/cli`](./packages/openui-cli)                                                                  | Project scaffolding and prompt generation        | CLI for creating new apps and generating system prompts or JSON schema from a library definition             |
+| [`@openuidev/openclaw-os-plugin`](https://github.com/thesysdev/openclaw-os/tree/main/packages/claw-plugin) | OpenClaw workspaces                              | OpenClaw OS plugin for serving OpenUI-powered OpenClaw workspaces                                            |
+
+Common starting points:
 
 ```bash
-docker run -n openui -p 7878:7878 -v $(pwd)/litellm-config.yaml:/app/litellm-config.yaml ghcr.io/wandb/openui
+# React app with OpenUI rendering and prebuilt components
+npm install @openuidev/react-lang @openuidev/react-ui
+
+# Framework-agnostic backend or Edge prompt generation
+npm install @openuidev/lang-core
+
+# LangChain/LangGraph agent and server integration
+npm install @openuidev/langchain @langchain/langgraph
+
+# Vue, Svelte, or Angular runtime
+npm install @openuidev/vue-lang
+npm install @openuidev/svelte-lang
+npm install @openuidev/angular-lang
+
+# A2UI protocol with OpenUI Lang component payloads
+npm install @openuidev/a2ui zod
 ```
 
-To use litellm from source you can run:
+## Why OpenUI Lang
+
+OpenUI Lang is designed for model-generated UI that needs to be both structured and streamable.
+
+- **Streaming output** - Emit UI incrementally as tokens arrive.
+- **Token efficiency** - Up to 67% fewer tokens than equivalent JSON (see [benchmarks](./benchmarks)).
+- **Controlled rendering** - Restrict output to the components you define and register.
+- **Typed component contracts** - Define component props and structure up front with Zod schemas.
+
+### Token efficiency benchmarks
+
+Measured with `tiktoken` (GPT-5 encoder). OpenUI Lang vs two JSON-based streaming formats across seven UI scenarios:
+
+| Scenario           | Vercel JSON-Render | Thesys C1 JSON | OpenUI Lang |  vs Vercel |      vs C1 |
+| ------------------ | -----------------: | -------------: | ----------: | ---------: | ---------: |
+| simple-table       |                340 |            357 |         148 |     -56.5% |     -58.5% |
+| chart-with-data    |                520 |            516 |         231 |     -55.6% |     -55.2% |
+| contact-form       |                893 |            849 |         294 |     -67.1% |     -65.4% |
+| dashboard          |               2247 |           2261 |        1226 |     -45.4% |     -45.8% |
+| pricing-page       |               2487 |           2379 |        1195 |     -52.0% |     -49.8% |
+| settings-panel     |               1244 |           1205 |         540 |     -56.6% |     -55.2% |
+| e-commerce-product |               2449 |           2381 |        1166 |     -52.4% |     -51.0% |
+| **TOTAL**          |          **10180** |       **9948** |    **4800** | **-52.8%** | **-51.7%** |
+
+Full methodology and reproduction steps in [`benchmarks/`](./benchmarks).
+
+## Documentation
+
+Detailed documentation is available at [openui.com](https://openui.com).
+
+## Repository structure
+
+```
+openui/
+├── packages/
+│   ├── react-lang/       # Core runtime (parser, renderer, prompt generation)
+│   ├── react-headless/   # Headless chat state & streaming adapters
+│   ├── react-ui/         # Prebuilt chat layouts & component libraries
+│   ├── react-email/      # React Email component library for generated emails
+│   ├── assistant-ui/     # assistant-ui Tool UI renderers for OpenUI Lang
+│   ├── lang-core/        # Framework-agnostic parser, prompt, and runtime layer
+│   ├── langchain/        # LangChain/LangGraph streaming integration
+│   ├── vue-lang/         # Vue runtime bindings for OpenUI Lang
+│   ├── svelte-lang/      # Svelte runtime bindings for OpenUI Lang
+│   ├── angular-lang/     # Angular runtime bindings for OpenUI Lang
+│   ├── browser-bundle/   # Script-tag bundle for CDN / iframe / no-build embeds
+│   ├── a2ui/             # A2UI protocol with OpenUI Lang component payloads
+│   ├── server/           # Server utilities for OpenUI & OpenUI Gateway
+│   ├── observability/    # Framework-free observability event bus
+│   ├── observability-cloud/ # Cloud sink shipping OpenUI events to Thesys
+│   ├── devtools/         # Dev-only OpenUI Inspect widget
+│   └── openui-cli/       # CLI for scaffolding & prompt generation
+├── examples/             # Cookbooks and integration reference implementations
+│   ├── agent-frameworks/
+│   ├── app-frameworks/
+│   ├── cookbooks/
+│   ├── design-systems/
+│   ├── harnesses/
+│   └── miscellaneous/
+├── docs/                 # Documentation site (openui.com)
+└── benchmarks/           # Token efficiency benchmarks
+```
+
+Good places to start:
+
+- [openui.com](https://openui.com) for the full docs
+- [Quickstart](https://www.openui.com/docs/agent/getting-started/quickstart) to scaffold a working app
+- [`examples/README.md`](./examples/README.md) to find a focused reference implementation
+- [Cookbooks](https://www.openui.com/cookbooks) for complete walkthroughs with [runnable code](./examples/cookbooks)
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) if you want to contribute
+
+## Community
+
+- [Discord](https://discord.com/invite/Pbv5PsqUSv) - Ask questions, share what you're building
+- [GitHub Issues](https://github.com/thesysdev/openui/issues) - Report bugs or request features
+
+## How OpenUI compares
+
+| Feature                |             OpenUI |           json-render (Vercel) |     A2UI (Google) | CopilotKit OpenGenUI |
+| ---------------------- | -----------------: | -----------------------------: | ----------------: | -------------------: |
+| Tokens                 |                 1x |                             3x |                3x |                   4x |
+| Latency (60 tok/s)     |               4.9s |                          14.2s |             14.2s |                 ~20s |
+| Streaming              |                Yes |                            Yes |               Yes |              Partial |
+| Consistent output      |                Yes |                            Yes |               Yes |                   No |
+| Components             |   Library + custom |               Library + custom |       Custom only |                 None |
+| Multi-platform         | Web, mobile, email | Web, mobile, PDF, email, video | Web, iOS, Android |                  Web |
+| Built-in data fetching |                Yes |                             No |                No |                   No |
+| Chat UI included       |                Yes |                             No |                No |                  Yes |
+
+For more details, refer to the official [OpenUI Lang comparison documentation](https://www.openui.com/docs/openui-lang/comparison).
+
+## Adopters
+
+A list of organizations and projects using OpenUI is maintained in [`ADOPTERS.md`](./ADOPTERS.md). If you're using OpenUI, please consider adding your organization; it helps the project gain momentum and helps other adopters find peers using OpenUI in similar contexts.
+
+## Contributing
+
+Contributions are welcome. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for contribution guidelines and ways to get involved.
+
+## Agent Skill
+
+OpenUI ships an [Agent Skill](https://agentskills.io) so AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.) can help you scaffold, build, and debug Generative UI apps using OpenUI Lang.
+
+The skill is maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.
+
+### Install
 
 ```bash
-pip install .[litellm]
-export ANTHROPIC_API_KEY=xxx
-export OPENAI_COMPATIBLE_ENDPOINT=http://localhost:8080/v1
-python -m openui --litellm
+# With the skills CLI (works across all agents)
+npx skills add thesysdev/skills --skill openui
 ```
 
-## Groq
+The skill covers component library design, OpenUI Lang syntax, system prompt generation, the Renderer, SDK packages, and debugging malformed LLM output.
 
-To use the super fast [Groq](https://groq.com) models, set `GROQ_API_KEY` to your Groq api key which you can [find here](https://console.groq.com/keys).  To use one of the Groq models, click the settings icon in the nav bar.
+## Feedback
 
-### Docker Compose
-
-> **DISCLAIMER:** This is likely going to be very slow.  If you have a GPU you may need to change the tag of the `ollama` container to one that supports it.  If you're running on a Mac, follow the instructions above and run Ollama natively to take advantage of the M1/M2.
-
-From the root directory you can run:
+Found a bug or have an idea? [Open an issue](https://github.com/thesysdev/openui/issues), or send anonymous feedback from your terminal:
 
 ```bash
-docker-compose up -d
-docker exec -it openui-ollama-1 ollama pull llava
+npx @openuidev/cli feedback "Describe the problem or idea"
 ```
 
-If you have your OPENAI_API_KEY set in the environment already, just remove `=xxx` from the `OPENAI_API_KEY` line. You can also replace `llava` in the command above with your open source model of choice *([llava](https://ollama.com/library/llava) is one of the only Ollama models that support images currently)*.  You should now be able to access OpenUI at [http://localhost:7878](http://localhost:7878).
+Coding agents using the [OpenUI skill](#agent-skill) can send feedback for you. They remove personal details and code from the message and ask for your approval before sending it.
 
-*If you make changes to the frontend or backend, you'll need to run `docker-compose build` to have them reflected in the service.*
+## License
 
-## Development
-
-A [dev container](https://github.com/wandb/openui/blob/main/.devcontainer/devcontainer.json) is configured in this repository which is the quickest way to get started.
-
-### Codespace
-
-<img src="./assets/codespace.png" alt="New with options..." width="500" />
-
-Choose more options when creating a Codespace, then select **New with options...**.  Select the US West region if you want a really fast boot time.  You'll also want to configure your OPENAI_API_KEY secret or just set it to `xxx` if you want to try Ollama *(you'll want at least 16GB of Ram)*.
-
-Once inside the code space you can run the server in one terminal: `python -m openui --dev`.  Then in a new terminal:
-
-```bash
-cd /workspaces/openui/frontend
-npm run dev
-```
-
-This should open another service on port 5173, that's the service you'll want to visit.  All changes to both the frontend and backend will automatically be reloaded and reflected in your browser.
-
-### Ollama
-
-The codespace installs ollama automaticaly and downloads the `llava` model.  You can verify Ollama is running with `ollama list` if that fails, open a new terminal and run `ollama serve`.  In Codespaces we pull llava on boot so you should see it in the list.  You can select Ollama models from the settings gear icon in the upper left corner of the application.  Any models you pull i.e. `ollama pull llama` will show up in the settings modal.
-
-<img src="./assets/ollama.png" width="500" alt="Select Ollama models" />
-
-### Gitpod
-
-You can easily use Open UI via Gitpod, preconfigured with Open AI.
-
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/wandb/openui)
-
-On launch Open UI is automatically installed and launched.
-
-Before you can use Gitpod:
-
-* Make sure you have a Gitpod account.
-* To use Open AI models set up the `OPENAI_API_KEY` environment variable in your Gitpod [User Account](https://gitpod.io/user/variables). Set the scope to `wandb/openui` (or your repo if you forked it).
-
-> NOTE: Other (local) models might also be used with a bigger Gitpod instance type. Required models are not preconfigured in Gitpod but can easily be added as documented above.
-
-### Resources
-
-See the readmes in the [frontend](./frontend/README.md) and [backend](./backend/README.md) directories.
+This project is available under the terms described in [`LICENSE`](./LICENSE).

@@ -1,9 +1,9 @@
 ---
 title: ciencia-da-computacao
-date: 2025-07-06T15:27:18+08:00
+date: 2026-12-04T23:59:11+08:00
 draft: False
-image: https://images.unsplash.com/photo-1597245877446-bebd50889c61?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NTE3ODY3OTR8&ixlib=rb-4.1.0
-tags: ['github',Computer Science,Curriculum,Education,Online Courses,Brazil,Open Source,Self-Learning,Community,GitHub]
+image: https://images.unsplash.com/photo-1696758405345-d814b95a22c7?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYzOTk4NDV8&ixlib=rb-4.1.0
+tags: ['github',Computer Science, Self-Directed Learning, Open Source Education]
 categories: ['github']
 ---
 
@@ -35,7 +35,7 @@ SOFTWARE.
 -->
 
 <p align="center">
-<img src="https://uploaddeimagens.com.br/images/003/361/136/original/placeholder.jpg">
+<img src="https://raw.githubusercontent.com/Universidade-Livre/imagens/refs/heads/main/outras/placeholder.png">
 </p>
 <p align="center">
 <h3 align="center">Universidade Brasileira Livre</h3>
@@ -60,7 +60,7 @@ SOFTWARE.
   </a>
 	
   <a href="https://www.twitch.tv/universidade_livre">
-    <img alt="LinkedIn" width="25" src="https://github.com/Universidade-Livre/imagens/blob/main/png/twitch.png">
+    <img alt="Twitch" width="25" src="https://github.com/Universidade-Livre/imagens/blob/main/png/twitch.png">
   </a>
 </p>
 
@@ -91,7 +91,7 @@ Levamos em consideração - apesar de não termos implementado completamente con
 em Ciência da Computação. Continuaremos constantemente trabalhando e aceitando sugestões de melhorias para cada vez mais oferecer uma experiência
 melhor para todos os estudantes que seguem nosso guia aberto de conteúdos. Além das referências abaixo, também utilizamos como referência as grades curriculares de outras instituições de ensino superior brasileiras.
 
-- [Referenciais de Formação para os Cursos de Graduação em Computação 2017 (SBC)](https://www.sbc.org.br/documentos-da-sbc/send/131-curriculos-de-referencia/1165-referenciais-de-formacao-para-cursos-de-graduacao-em-computacao-outubro-2017)
+- [Referenciais de Formação para os Cursos de Graduação em Computação 2017 (SBC)](https://books-sol.sbc.org.br/index.php/sbc/catalog/view/134/586/904)
 - [Diretrizes Curriculares de Cursos da Área de Computação e Informática (UFRGS)](https://www.inf.ufrgs.br/site/wp-content/uploads/2016/05/diretrizes_curriculares.pdf)
 
 **Os Cursos devem**:
@@ -102,7 +102,7 @@ melhor para todos os estudantes que seguem nosso guia aberto de conteúdos. Alé
 
 Todas as disciplinas possuem uma lista de leituras recomendadas. É de sua responsabilidade escolher a metodologia mais adequada. Note que os livros, em sua maioria, não são gratuitos.
 
-Cursos de qualidade recomendados que não se encaixam na grade serão adicionados em [cursos extras](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/courses.md). O mesmo ocorrerá quanto aos livros em [livros extras](#).
+Cursos de qualidade recomendados que não se encaixam na grade serão adicionados em [cursos extras](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/courses.md). O mesmo ocorrerá quanto aos livros em [livros extras](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/books.md).
 
 
 **Todos os cursos podem ser completados de forma gratuita.** Porém, alguns cursos têm diplomas, certificados, atividades, ou extras opcionais que são pagos. Observe que o [Coursera](https://learner.coursera.help/hc/en-us/articles/209819033-Apply-for-Financial-Aid) oferece ajuda financeira.
@@ -117,7 +117,7 @@ Apenas publique em seu GitHub e espaços públicos os materiais que seu Curso pe
 
 # Comunidade
 
-- Temos um servidor no Discord! [![Discord](https://img.shields.io/discord/866378348368625704.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/eXUBTY6HAu) Nele, você poderá encontrar e interagir com outros estudantes. Por que não se apresenta lá agora mesmo? [Vem para o Discord](https://discord.gg/eXUBTY6HAu).
+- Temos um servidor no Telegram! [![Telegram](https://telegram-badge.vercel.app/api/telegram-badge?channelId=%40universidadebrasileiralivre&style=social&label=Telegram&color=2AABEE)](https://t.me/universidadebrasileiralivre) Nele, você poderá encontrar e interagir com outros estudantes. Por que não se apresenta lá agora mesmo? [Vem para o Telegram](https://t.me/universidadebrasileiralivre).
 - Você também pode interagir sobre questões a respeito dos problemas do Curso, propor mudanças de Currículo e outras coisas relacionadas por meio das nossas [issues](https://github.com/Universidade-Livre/ciencia-da-computacao/issues). Sinta-se à vontade para abrir discussões lá.
 - Adicione a Universidade Brasileira Livre no seu perfil do [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:6889534067805605889)!
 
@@ -166,7 +166,7 @@ A grade curricular abaixo está dividida em etapas para melhor visualização
 | 1 | [Circuitos Digitais](https://www.youtube.com/playlist?list=PLXyWBo_coJnMYO9Na3t-oYsc2X4kPJBWf) | - | [Livros sobre Circuitos Digitais](extras/bibliography/01_digital_circuits.md) |
 | 1 | [Matemática Discreta](https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS) | - | [Livros sobre Matemática Discreta](extras/bibliography/02_discrete_mathematics.md) |
 | 1 | [Linguagens de Programação](https://www.youtube.com/watch?v=xfDdxqbkiSQ&list=PLnzT8EWpmbka4KukGR184tifzqcuq_ZDv) | - | [Livros sobre Linguagens de Programação](extras/bibliography/03_programming_languages.md) |
-| 1 | [Introdução à Ciência da Computação com Python I](https://www.coursera.org/learn/ciencia-computacao-python-conceitos) | - | [Livros sobre Introdução a CC](extras/bibliography/04_intro_python.md) |
+| 1 | [Introdução à Ciência da Computação com Python I](https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD)  | - | [Livros sobre Introdução a CC](extras/bibliography/04_intro_python.md) |
 | 1 | [Geometria Analítica](https://www.youtube.com/watch?v=ijkDjQT7UPM&list=PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L) | - | [Livros sobre Geometria Analítica](extras/bibliography/05_analytic_geometry.md) |
 
 ---
@@ -177,9 +177,9 @@ A grade curricular abaixo está dividida em etapas para melhor visualização
 | -------- | --------------- | --------------- | -------------------- |
 | 2 | [Cálculo I](https://www.youtube.com/watch?v=WgHUHPlJETs&list=PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx) | [Geometria Analítica](https://www.youtube.com/watch?v=ijkDjQT7UPM&list=PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L) | [Livros de Cálculo I](extras/bibliography/06_intro_calculus.md) |
 | 2 | [Álgebra Linear I](https://www.youtube.com/playlist?list=PLIEzh1OveCVczEZAjhVIVd7Qs-X8ILgnI) | [Geometria Analítica](https://www.youtube.com/watch?v=ijkDjQT7UPM&list=PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L) | [Livros de Álgebra Linear](extras/bibliography/07_intro_linear_algebra.md) |
-| 2 | [Estruturas de Dados](https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW) | [Matemática Discreta](https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS)<br><br>[Introdução à Ciência da Computação com Python I](https://www.coursera.org/learn/ciencia-computacao-python-conceitos) | [Livros de Estruturas de Dados](extras/bibliography/08_data_structure.md) |
-| 2 | [Introdução à Ciência da Computação com Python II](https://www.coursera.org/learn/ciencia-computacao-python-conceitos-2) | [Introdução à Ciência da Computação com Python I](https://www.coursera.org/learn/ciencia-computacao-python-conceitos) | [Livros de Introdução a Programação](extras/bibliography/09_python.md) |
-| 2 | [Laboratório de Programação Orientada a Objetos I](https://pt.coursera.org/learn/lab-poo-parte-1) | [Introdução à Ciência da Computação com Python I](https://www.coursera.org/learn/ciencia-computacao-python-conceitos) | [Livros sobre Orientação a Objetos](extras/bibliography/10_object_orientation.md) |
+| 2 | [Estruturas de Dados](https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW) | [Matemática Discreta](https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS)<br><br>[Introdução à Ciência da Computação com Python I](https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD) | [Livros de Estruturas de Dados](extras/bibliography/08_data_structure.md) |
+| 2 | [Introdução à Ciência da Computação com Python II](https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD) | [Introdução à Ciência da Computação com Python I](https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD) | [Livros de Introdução a Programação](extras/bibliography/09_python.md) |
+| 2 | [Laboratório de Programação Orientada a Objetos I](https://www.youtube.com/playlist?list=PLTeQ2u81sjqfsFNWrUCIoqJZBSJrai8M7) | [Introdução à Ciência da Computação com Python I](https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD) | [Livros sobre Orientação a Objetos](extras/bibliography/10_object_orientation.md) |
 
 
 ---
@@ -227,7 +227,7 @@ A grade curricular abaixo está dividida em etapas para melhor visualização
 |-------|----------------|----------------|---------------------|
 | 6 | [Linguagens Formais e Autômatos](https://www.youtube.com/watch?v=4zMwOozUt9U&list=PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4&pp=iAQB) | [Matemática Discreta](https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS) | [Livros sobre Linguagens Formais e Autômatos](extras/bibliography/26_automata_theory.md) |
 | 6 | [Inteligência Artificial](https://www.youtube.com/watch?v=-T3zDFxngf4&list=PLeejGOroKw_txh7j7S3etF5eudI2WvMx0) | [Estruturas de Dados](https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW)<br><br>[Probabilidade e Estatística](https://www.youtube.com/watch?v=snXf8YT7L3U&list=PLrOyM49ctTx8HWnxWRBtKrfcuf7ew_3nm) | [Livros sobre Inteligência Artificial](extras/bibliography/27_artificial_intelligence.md) |
-| 6 | [Sistemas Distribuídos](https://www.youtube.com/watch?v=TEEy5f46h_Q&list=PLP0bYj2MTFcuXa4-EbBKhvehr-rkxpeR8&index=1) | [Redes de Computadores](https://www.youtube.com/playlist?list=PLvHXLbw-JSPfKp65psX5C9tyNLHHC4uoR) | [Livros sobre Sistemas Distríbuidos](extras/bibliography/28_distributed_computing.md) |
+| 6 | [Sistemas Distribuídos](https://www.youtube.com/watch?v=TEEy5f46h_Q&list=PLP0bYj2MTFcuXa4-EbBKhvehr-rkxpeR8&index=1) | [Redes de Computadores](https://www.youtube.com/playlist?list=PLvHXLbw-JSPfKp65psX5C9tyNLHHC4uoR) | [Livros sobre Sistemas Distribuídos](extras/bibliography/28_distributed_computing.md) |
 | 6 | [Teoria dos Grafos](https://www.youtube.com/watch?v=kfHqZLYHfHU&list=PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX) | [Matemática Discreta](https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS) | [Livros sobre Teoria dos Grafos](extras/bibliography/29_graphs.md) |
 | 6 | [Cálculo III](https://www.youtube.com/watch?v=8mBTfk7s63s&list=PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W) | [Cálculo II](https://www.youtube.com/watch?v=lQdzRBRL9Tw&list=PLAudUnJeNg4sd0TEJ9EG6hr-3d3jqrddN) | [Livros sobre Cálculo III](extras/bibliography/30_multivariable_calculus.md) |
 
@@ -240,7 +240,7 @@ A grade curricular abaixo está dividida em etapas para melhor visualização
 | 7 | [Teoria da Computação](https://www.youtube.com/watch?v=dWRxL30aoes&list=PLYLYA7XrlskNgCeSpJf9PQHHb8Z4WpRm4) | [Linguagens Formais e Autômatos](https://www.youtube.com/watch?v=4zMwOozUt9U&list=PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4&pp=iAQB) | [Livros sobre Teoria da Computação](extras/bibliography/31_theory_of_computation.md) |
 | 7 | [Deep Learning](https://www.youtube.com/watch?v=0VD_2t6EdS4&list=PL9At2PVRU0ZqVArhU9QMyI3jSe113_m2-) | [Inteligência Artificial](https://www.youtube.com/watch?v=-T3zDFxngf4&list=PLeejGOroKw_txh7j7S3etF5eudI2WvMx0) | [Livros sobre Deep Learning](extras/bibliography/32_deep_learning.md) |
 | 7 | [Compiladores](https://youtube.com/playlist?list=PLX6Nyaq0ebfhI396WlWN6WlBm-tp7vDtV&si=LoaU9lzLMuSVikgi) | [Estruturas de Dados](https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW)<br><br>[Teoria dos Grafos](https://www.youtube.com/watch?v=kfHqZLYHfHU&list=PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX) | [Livros sobre Compiladores](extras/bibliography/33_compilers.md) |
-| 7 | [Computação Quantica](https://youtube.com/playlist?list=PLUFcRbu9t-v4peHdmDy4rtG3EnbZNS86R&si=hLYHhS2BTKRgNwMJ) | [Cálculo III](https://www.youtube.com/watch?v=8mBTfk7s63s&list=PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W)<br><br>[Arquitetura de Computadores II](https://www.youtube.com/playlist?list=PLEUHFTHcrJmsqKX-GDD-hBvkF8h2_BfKJ) | [Livros sobre Computação Quântica](extras/bibliography/34_quantum_copmputing.md) |
+| 7 | [Computação Quântica](https://youtube.com/playlist?list=PLUFcRbu9t-v4peHdmDy4rtG3EnbZNS86R&si=hLYHhS2BTKRgNwMJ) | [Cálculo III](https://www.youtube.com/watch?v=8mBTfk7s63s&list=PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W)<br><br>[Arquitetura de Computadores II](https://www.youtube.com/playlist?list=PLEUHFTHcrJmsqKX-GDD-hBvkF8h2_BfKJ) | [Livros sobre Computação Quântica](extras/bibliography/34_quantum_computing.md) |
 | 7 | [Metodologia da Pesquisa](https://youtube.com/playlist?list=PLclUQno6PMpQO0-XrDwWsPzRzEvjwp1__&si=0dXojlZV5EisMB6s)  | \- | [Livros sobre Metodologia de Pesquisa](extras/bibliography/35_methodology.md) |
 <!--
 ## Eletivas
@@ -270,6 +270,20 @@ Especialização     | Áreas de Atuação
 [DevOps](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/devops.md) |  `devops`, `infraestrutura`, `container`, `docker`, `kubernetes`, `CI/CD`, `e mais`
 [Design de Algoritmos](#) | `em breve`
 
+## Ferramentas para auxiliar a praticar
+
+As ferramentas abaixo ajudam a acelerar seu aprendizado com exercícios e trilhas, mas o que mais fortalece seu portfólio e empregabilidade é criar projetos próprios que resolvam problemas reais.
+
+Plataforma | Conteúdos
+:-- | --: 
+[freeCodeCamp](https://www.freecodecamp.org/learn)  | Trilhas com projetos práticos de Web, JS, APIs e dados para montar portfólio.
+[Exercism](https://exercism.org/)                   | Exercícios em dezenas de linguagens com mentoria e CLI para feedback estruturado.
+[Kaggle](https://www.kaggle.com/learn)              | Projetos práticos de Data Science e IA. Oferece cursos, competições e notebooks interativos com Python e SQL.
+[HackerRank](https://www.hackerrank.com/)           | Preparação para entrevistas técnicas. Focado em desafios de algoritmos, estruturas de dados e diversas linguagens como Java e SQL.
+[LeetCode](https://leetcode.com/)                   | Treinamento intensivo para entrevistas de emprego em big techs. Oferece um vasto banco de problemas, planos de estudo e discussões em fóruns.
+[SadServers](https://sadservers.com/)               | Solução de problemas em servidores Linux. Simula cenários reais de erros para praticar administração de sistemas, infraestrutura e análise de logs.
+[SQLZoo](https://sqlzoo.net/)                       | Exercícios progressivos de SQL direto no navegador, ideais para fixar consultas e joins.
+
 ## Como demonstrar o meu progresso?
 
 A melhor forma de demonstrar sua evolução e maturidade ao longo do currículo é por meio de exercícios. Estes exercícios podem ser os encontrados nas leituras recomendadas ou, em caso de disciplinas mais aplicadas, projetos práticos. Compartilhar sobre os projetos que tem feito ao longo do Curso, seja por meio de redes sociais, blogues, tutoriais, streaming... vai demonstrar para as pessoas do meio técnico e de outros meios o quanto você aprendeu e evoluiu ao longo dessa jornada.
@@ -296,12 +310,14 @@ O que fazer após isso? Bem, na verdade as possibilidades são sem limites e int
  ## Time
   - [Camilo Cunha de Azevedo](https://github.com/Camilotk): Fundador da ULivre
   - [Mateus Roveda](https://github.com/mateusrovedaa): Líder de Comunidade
-  - [Leonardo Fiedler](https://github.com/leonardoFiedler): Moderador da Comunidade
-  - [Jefferson Quesado](https://github.com/jeffque): Moderador da Comunidade
   - [Rotfuchs von Vulpes](https://github.com/Rotfuchs-von-Vulpes): Admin da Comunidade
   - [Emanuel Castelo](https://github.com/elvcastelo): Admin da Comunidade 
-  - [Ana Hernandes](https://github.com/anachan01h): Admin da Comunidade
-  - [Christian](https://github.com/Every2): Admin da Comunidade
+  - [Igor Vinoski](https://github.com/igorvinoski): Admin da Comunidade 
+  - [Leonardo Fiedler](https://github.com/leonardoFiedler): Moderador da Comunidade
+  - [Jefferson Quesado](https://github.com/jeffque): Moderador da Comunidade
+  - [Aldair Meneses](https://github.com/aldair-meneses): Moderador da Comunidade
+  - [Gabriel Carvalho](https://github.com/GabrielCASilva): Moderador da Comunidade
+  - [Diego Lucas](https://github.com/DiegoBreeg): Moderador da Comunidade
  
 ## Contribuidores
 Nosso muito obrigado a todas essas pessoas!
