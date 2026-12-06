@@ -1,9 +1,9 @@
 ---
 title: infisical
-date: 2026-12-06T00:23:38+08:00
+date: 2026-12-07T00:26:22+08:00
 draft: False
-image: https://images.unsplash.com/photo-1685990678290-954dc7d5b16c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY0ODc3OTZ8&ixlib=rb-4.1.0
-tags: ['github',infisical, secrets management, security infrastructure]
+image: https://images.unsplash.com/photo-1638093346359-a594b12b235c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY1NzQyNjl8&ixlib=rb-4.1.0
+tags: ['github',Secrets Management, Certificate Management, Privileged Access Management]
 categories: ['github']
 ---
 

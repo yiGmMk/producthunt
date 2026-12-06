@@ -1,9 +1,9 @@
 ---
 title: bitcoin
-date: 2026-12-06T00:25:04+08:00
+date: 2026-12-07T00:25:15+08:00
 draft: False
-image: https://images.unsplash.com/photo-1685516126008-41b3d54786f8?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY0ODc3OTZ8&ixlib=rb-4.1.0
-tags: ['github',Bitcoin Core, Peer-to-Peer Network, Automated Testing]
+image: https://images.unsplash.com/photo-1626338355308-124d9c727cfb?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY1NzQyNjl8&ixlib=rb-4.1.0
+tags: ['github',Bitcoin Core, open source software, automated testing]
 categories: ['github']
 ---
 

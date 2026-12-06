@@ -1,9 +1,9 @@
 ---
 title: openworker
-date: 2026-12-04T23:58:53+08:00
+date: 2026-12-07T00:25:36+08:00
 draft: False
-image: https://images.unsplash.com/photo-1626761191814-a9dc9efd085c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTYzOTk4NDV8&ixlib=rb-4.1.0
-tags: ['github',OpenWorker, AI Desktop App, Agentic SDK]
+image: https://images.unsplash.com/photo-1624628639856-100bf817fd35?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY1NzQyNjl8&ixlib=rb-4.1.0
+tags: ['github',OpenWorker, AI Agents, Desktop App]
 categories: ['github']
 ---
 
