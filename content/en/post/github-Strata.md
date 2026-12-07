@@ -1,9 +1,9 @@
 ---
 title: Strata
-date: 2026-12-07T00:24:52+08:00
+date: 2026-12-08T04:48:58+08:00
 draft: False
-image: https://images.unsplash.com/photo-1624628639856-100bf817fd35?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY1NzQyNjl8&ixlib=rb-4.1.0
-tags: ['github',Strata, local AI, open source]
+image: https://images.unsplash.com/photo-1633151188217-7c4c512f7a76?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY2NzY0OTJ8&ixlib=rb-4.1.0
+tags: ['github',local artificial intelligence, open source software, desktop application]
 categories: ['github']
 ---
 
