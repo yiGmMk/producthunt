@@ -1,9 +1,9 @@
 ---
 title: icm-architect
-date: 2026-12-08T04:48:36+08:00
+date: 2026-12-09T03:35:56+08:00
 draft: False
-image: https://images.unsplash.com/photo-1705339613128-28b8d900fb52?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY2NzY0OTJ8&ixlib=rb-4.1.0
-tags: ['github',ICM Architecture, Agent Skills, Folder Structure]
+image: https://images.unsplash.com/photo-1597639460500-fa229f5275b0?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY3NTg0ODh8&ixlib=rb-4.1.0
+tags: ['github',Interpretable Context Methodology, Agent Skills, Folder Structure]
 categories: ['github']
 ---
 

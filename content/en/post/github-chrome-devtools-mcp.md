@@ -1,9 +1,9 @@
 ---
 title: chrome-devtools-mcp
-date: 2026-11-15T22:49:16+08:00
+date: 2026-12-09T03:35:11+08:00
 draft: False
-image: https://images.unsplash.com/photo-1655821190114-8921ef1ff7c3?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ3NTQwMzl8&ixlib=rb-4.1.0
-tags: ['github',Chrome DevTools, Model Context Protocol, Browser Automation]
+image: https://images.unsplash.com/photo-1596095979727-2d87e017ee6c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY3NTg0ODh8&ixlib=rb-4.1.0
+tags: ['github',chrome devtools, mcp server, browser automation]
 categories: ['github']
 ---
 
@@ -128,21 +128,23 @@ See the [CLI guide][cli] for all commands and options.
 
 The package includes [skills](./skills) that teach your agent how to use Chrome DevTools:
 
-| Skill                                                     | Use it to                                       |
-| --------------------------------------------------------- | ----------------------------------------------- |
-| [`chrome-devtools`](./skills/chrome-devtools)             | Debug and automate pages with the MCP tools.    |
-| [`chrome-devtools-cli`](./skills/chrome-devtools-cli)     | Run the CLI and write shell scripts with it.    |
-| [`a11y-debugging`](./skills/a11y-debugging)               | Audit and fix accessibility issues.             |
-| [`cookie-debugging`](./skills/cookie-debugging)           | Debug cookies, sessions, and authentication.    |
-| [`debug-optimize-lcp`](./skills/debug-optimize-lcp)       | Debug and improve Largest Contentful Paint.     |
-| [`memory-leak-debugging`](./skills/memory-leak-debugging) | Find and fix memory leaks.                      |
-| [`troubleshooting`](./skills/troubleshooting)             | Fix connection problems between MCP and Chrome. |
+| Skill                                                     | Use it to                                         |
+| --------------------------------------------------------- | ------------------------------------------------- |
+| [`chrome-devtools`](./skills/chrome-devtools)             | Debug and automate pages with the MCP tools.      |
+| [`chrome-devtools-cli`](./skills/chrome-devtools-cli)     | Run the CLI and write shell scripts with it.      |
+| [`a11y-debugging`](./skills/a11y-debugging)               | Audit and fix accessibility issues.               |
+| [`cookie-debugging`](./skills/cookie-debugging)           | Debug cookies, sessions, and authentication.      |
+| [`debug-optimize-lcp`](./skills/debug-optimize-lcp)       | Debug and improve Largest Contentful Paint.       |
+| [`inspect-in-devtools`](./skills/inspect-in-devtools)     | Inspect targets and address comments in DevTools. |
+| [`memory-leak-debugging`](./skills/memory-leak-debugging) | Find and fix memory leaks.                        |
+| [`troubleshooting`](./skills/troubleshooting)             | Fix connection problems between MCP and Chrome.   |
 
 ### Install skills as a plugin
 
 A plugin installs the MCP server and all skills, including the CLI skill:
 
 - **Claude Code:** Run `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, then `/plugin install chrome-devtools-mcp@chrome-devtools-plugins`.
+- **Codex:** Run `codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, then `codex plugin add chrome-devtools-mcp@chrome-devtools-plugins`.
 - **Copilot / VS Code:** Run **Chat: Install Plugin From Source** and enter `ChromeDevTools/chrome-devtools-mcp`.
 - **Gemini CLI:** Run `gemini extensions install --auto-update https://github.com/ChromeDevTools/chrome-devtools-mcp`.
 
@@ -188,7 +190,7 @@ For basic browser tasks only, the `--slim` flag exposes a reduced set of tools. 
 
 ## Advanced Usage
 
-For advanced features such as handling concurrent sessions, persistent user data directories, using a custom or non-standard browser path (`--executablePath`), connecting to a running Chrome instance instead of starting a new one, or debugging on Android, see our [Advanced Usage Guide][advanced-usage-guide].
+For advanced features such as handling concurrent sessions, persistent user data directories, using a custom or non-standard browser path (`--executablePath`), enabling Chrome Built-in AI APIs in automated sessions, connecting to a running Chrome instance instead of starting a new one, or debugging on Android, see our [Advanced Usage Guide][advanced-usage-guide].
 
 ## Integrating as a browser subagent
 
