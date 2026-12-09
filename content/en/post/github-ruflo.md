@@ -1,9 +1,9 @@
 ---
 title: ruflo
-date: 2026-12-09T03:36:19+08:00
+date: 2026-12-10T06:24:53+08:00
 draft: False
-image: https://images.unsplash.com/photo-1591235272963-04c27edfd160?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY3NTg0ODh8&ixlib=rb-4.1.0
-tags: ['github',ai agents, swarm orchestration, mcp server]
+image: https://images.unsplash.com/photo-1669900505298-618fdc4378a9?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY4NTQ5NzZ8&ixlib=rb-4.1.0
+tags: ['github',Agent Meta-harness, Swarm Coordination, MCP Server]
 categories: ['github']
 ---
 
