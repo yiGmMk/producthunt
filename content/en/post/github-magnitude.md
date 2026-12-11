@@ -1,9 +1,9 @@
 ---
 title: magnitude
-date: 2026-12-10T06:23:20+08:00
+date: 2026-12-11T08:04:14+08:00
 draft: False
-image: https://images.unsplash.com/photo-1587577801970-837ea2424ceb?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY4NTQ5NzZ8&ixlib=rb-4.1.0
-tags: ['github',AI inference engine, hardware optimization, expert streaming]
+image: https://images.unsplash.com/photo-1644252172153-e916a6cdd781?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY5NDc0MDd8&ixlib=rb-4.1.0
+tags: ['github',open source, inference engine, local AI]
 categories: ['github']
 ---
 
