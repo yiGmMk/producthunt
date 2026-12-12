@@ -1,9 +1,9 @@
 ---
 title: PathOfBuilding-PoE2
-date: 2025-08-31T15:27:20+08:00
+date: 2026-12-13T07:10:25+08:00
 draft: False
-image: https://images.unsplash.com/photo-1630345099947-271d4936bba8?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NTY2MjUxMDd8&ixlib=rb-4.1.0
-tags: ['github',]
+image: https://images.unsplash.com/photo-1552363451-885c4ba31879?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcxMTY5MDl8&ixlib=rb-4.1.0
+tags: ['github',Path of Exile 2, Build Planner, Game Tool]
 categories: ['github']
 ---
 
