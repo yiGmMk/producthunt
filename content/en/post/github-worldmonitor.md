@@ -1,9 +1,9 @@
 ---
 title: worldmonitor
-date: 2026-12-12T08:29:31+08:00
+date: 2026-12-14T06:54:57+08:00
 draft: False
-image: https://images.unsplash.com/photo-1643118933166-3eaab74f75a1?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcwMzUyNzh8&ixlib=rb-4.1.0
-tags: ['github',World Monitor, Global Intelligence Dashboard, AI News Aggregation]
+image: https://images.unsplash.com/photo-1703555508141-4397207fc6d2?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcyMDIzODJ8&ixlib=rb-4.1.0
+tags: ['github',World Monitor, AI News Aggregation, Geopolitical Monitoring]
 categories: ['github']
 ---
 

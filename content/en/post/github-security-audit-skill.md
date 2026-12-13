@@ -1,9 +1,9 @@
 ---
 title: security-audit-skill
-date: 2026-12-12T08:28:51+08:00
+date: 2026-12-14T06:54:10+08:00
 draft: False
-image: https://images.unsplash.com/photo-1643118933166-3eaab74f75a1?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcwMzUyNzh8&ixlib=rb-4.1.0
-tags: ['github',security audit, automated code review, vulnerability detection]
+image: https://images.unsplash.com/photo-1753505889211-9cfbac527474?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcyMDIzODJ8&ixlib=rb-4.1.0
+tags: ['github',security audit, vulnerability detection, threat modeling]
 categories: ['github']
 ---
 
