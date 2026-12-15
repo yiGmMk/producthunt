@@ -1,9 +1,9 @@
 ---
 title: context-mode
-date: 2026-12-14T06:53:28+08:00
+date: 2026-12-15T11:32:56+08:00
 draft: False
-image: https://images.unsplash.com/photo-1600442716034-40e3e96baa2c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcyMDIzODJ8&ixlib=rb-4.1.0
-tags: ['github',Context Window Optimization, Local AI Plugin, Coding Agent Support]
+image: https://images.unsplash.com/photo-1709804889528-66d4e8f269f4?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczMDU1MzF8&ixlib=rb-4.1.0
+tags: ['github',context management, coding agents, local sandbox]
 categories: ['github']
 ---
 
@@ -15,7 +15,7 @@ categories: ['github']
 
 [![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)
 
-**38K GitHub stars · 1.1M npm downloads** (read 2026-12-13, [stats.json](stats.json)) · on the Hacker News front page and GitHub Trending: [charts and sources](#adoption-stars-and-npm-downloads)
+**39K GitHub stars · 1.1M npm downloads** (read 2026-12-14, [stats.json](stats.json)) · on the Hacker News front page and GitHub Trending: [charts and sources](#adoption-stars-and-npm-downloads)
 
 > The Context Mode plugin is free and local, with its source open on GitHub. **Context Mode Gateway** is a separate hosted service with its own account and subscription. It takes the same idea from tool output to the whole conversation: Gateway Recall keeps long sessions searchable, and Gateway Memory shares what your agents learn across sessions and tools. [See how the Gateway works](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)
 
