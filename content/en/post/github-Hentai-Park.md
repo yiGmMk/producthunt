@@ -1,9 +1,9 @@
 ---
 title: Hentai-Park
-date: 2026-12-14T06:54:32+08:00
+date: 2026-12-16T11:07:57+08:00
 draft: False
-image: https://images.unsplash.com/photo-1539075563500-5a6104cea788?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcyMDIzODJ8&ixlib=rb-4.1.0
-tags: ['github',Adult Content Aggregation, Cross Site Search, Open Source Android App]
+image: https://images.unsplash.com/photo-1625247509706-eb8c87b7838a?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczOTAzNjh8&ixlib=rb-4.1.0
+tags: ['github',Adult content aggregator, Cross-platform media client, Open source software]
 categories: ['github']
 ---
 
@@ -29,7 +29,8 @@ categories: ['github']
 
 ## 下载与平台
 
-**[下载](https://github.com/twobirdsfly/Hentai-Park/releases/latest)**
+- **稳定版**：[v0.15.6](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6)
+- **体验版**：[v0.17.1](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1)
 
 HentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。
 

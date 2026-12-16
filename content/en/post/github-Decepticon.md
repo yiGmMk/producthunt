@@ -1,9 +1,9 @@
 ---
 title: Decepticon
-date: 2026-12-10T06:23:42+08:00
+date: 2026-12-16T11:06:35+08:00
 draft: False
-image: https://images.unsplash.com/photo-1621969876254-48e54c6d2e65?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY4NTQ5NzZ8&ixlib=rb-4.1.0
-tags: ['github',autonomous red teaming, ai cybersecurity, penetration testing]
+image: https://images.unsplash.com/photo-1734389481041-fa26afc1267c?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczOTAzNjh8&ixlib=rb-4.1.0
+tags: ['github',Autonomous Red Team, AI Cybersecurity, LLM Agents]
 categories: ['github']
 ---
 

@@ -1,9 +1,9 @@
 ---
 title: horizon
-date: 2026-12-15T11:33:39+08:00
+date: 2026-12-16T11:07:32+08:00
 draft: False
-image: https://images.unsplash.com/photo-1603470269472-395471bb8137?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczMDU1MzF8&ixlib=rb-4.1.0
-tags: ['github',Horizon, Minecraft, Rust]
+image: https://images.unsplash.com/photo-1625247509706-eb8c87b7838a?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczOTAzNjh8&ixlib=rb-4.1.0
+tags: ['github',Minecraft, Rust, game launcher]
 categories: ['github']
 ---
 
