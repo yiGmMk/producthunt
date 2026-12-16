@@ -1,9 +1,9 @@
 ---
 title: hyperframes
-date: 2026-12-16T11:06:57+08:00
+date: 2026-12-17T02:03:21+08:00
 draft: False
-image: https://images.unsplash.com/photo-1716718404996-02dbdf93b797?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTczOTAzNjh8&ixlib=rb-4.1.0
-tags: ['github',AI video editor, open source framework, HTML to video]
+image: https://images.unsplash.com/photo-1643311082086-317eeaa66dcc?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc0NDQxMzV8&ixlib=rb-4.1.0
+tags: ['github',AI video editor, HTML rendering, coding agents]
 categories: ['github']
 ---
 
