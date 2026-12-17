@@ -1,9 +1,9 @@
 ---
 title: rusty-teams
-date: 2026-12-17T02:02:58+08:00
+date: 2026-12-17T22:22:00+08:00
 draft: False
-image: https://images.unsplash.com/photo-1662622844043-ee3124cd0b14?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc0NDQxMzV8&ixlib=rb-4.1.0
-tags: ['github',Rust, Microsoft Teams, Native Client]
+image: https://images.unsplash.com/photo-1697048851717-81d7cbee7ed2?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc1MTcxNjh8&ixlib=rb-4.1.0
+tags: ['github',Microsoft Teams Client, Rust, GPUI]
 categories: ['github']
 ---
 
@@ -35,6 +35,15 @@ categories: ['github']
 ## Install
 
 Download the build for your platform from [Releases](https://github.com/danieldaeschle/rusty-teams/releases) and sign in with your work account.
+
+On macOS you can also install it with Homebrew. `brew upgrade` then picks up new releases:
+
+```sh
+brew tap danieldaeschle/rusty-teams https://github.com/danieldaeschle/rusty-teams
+brew install --cask danieldaeschle/rusty-teams/rusty-teams
+```
+
+The macOS app is not notarized yet ([#876](https://github.com/danieldaeschle/rusty-teams/issues/876)), so on the first start macOS blocks it. Allow it under System Settings > Privacy & Security > Open Anyway.
 
 - Works in company tenants: just sign in with your work account. Nothing to register, it uses the Teams web app your account may already use.
 - Starts from a local cache, then syncs live over the Teams realtime socket.
@@ -125,6 +134,7 @@ After each call, a pseudonymized call report is saved to the app data folder `ca
 - The browser runs headless with its own profile and only shows a window when Teams asks you to sign in.
 - `--endpoint` connects to a Chrome you started yourself.
 - On macOS, if clicking Chrome in the Dock opens no window after Rusty Teams starts, quit both apps and run `open --env TEAMS_CHROME_FIRST=1 -a "Rusty Teams"`. For that run, Rusty Teams starts Google Chrome hidden before its own headless Chrome if Chrome is closed. This can restore personal tabs. The two profiles stay separate.
+- On macOS, the Firefox Dock icon can activate the headless Teams session without opening a window. Run `open -n -a Firefox` to open your regular Firefox window, or pick a different Teams session browser under Settings > General.
 
 </details>
 
@@ -174,7 +184,7 @@ Rusty Teams signs you in through a hidden Teams web page and borrows that page's
 ┌─ Hidden browser page on teams.cloud.microsoft, own profile ──────┐
 │                                                                  │
 │  Windows        embedded WebView2 (crate webview)                │
-│  Linux, macOS   your browser, headless (crate browser)           │
+│  Linux, macOS   your browser, headless, over a pipe (browser)    │
 │                                                                  │
 └─────────────────────────────────┬────────────────────────────────┘
                                   │
@@ -255,14 +265,17 @@ sudo apt install clang mold sccache pkg-config libclang-dev libglib2.0-dev libfo
   libwayland-dev libpipewire-0.3-dev
 ```
 
+Building a macOS `.app` requires the Xcode Command Line Tools and [rustup](https://rustup.rs/). The build script uses `rustup` to add the Rust target for the selected Mac architecture.
+
 | Task | Command |
 |---|---|
 | Tests | `cargo test` |
 | Windows `.exe` from WSL or Linux | `scripts/build-windows.sh crates/app teams` |
-| macOS `.app` for Apple Silicon (Xcode CLT only) | `scripts/build-macos.sh crates/app teams` |
-| macOS `.app` for Intel Macs (Xcode CLT only) | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
+| macOS `.app` for Apple Silicon | `scripts/build-macos.sh crates/app teams` |
+| macOS `.app` for Intel Macs | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
 | Linux packages in `dist/release` (deb and rpm need [nfpm](https://nfpm.goreleaser.com)) | `packaging/linux/package.sh` |
 | Against Chrome on a debug port | `cargo run -p app -- --endpoint http://127.0.0.1:9222` |
+| Sign-in Chrome with its debug port, for `scripts/*.mjs` (any program on the computer can then drive the session) | `TEAMS_DEBUG_PORT=1 cargo run -p app` |
 
 </details>
 

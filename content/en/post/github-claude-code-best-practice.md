@@ -1,9 +1,9 @@
 ---
 title: claude-code-best-practice
-date: 2026-12-17T02:03:47+08:00
+date: 2026-12-17T22:20:37+08:00
 draft: False
-image: https://images.unsplash.com/photo-1492524127540-c9719a1e6cfd?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc0NDQxMzV8&ixlib=rb-4.1.0
-tags: ['github',claude code, best practices, agentic engineering]
+image: https://images.unsplash.com/photo-1675366952252-ac4e0765ce88?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc1MTcxNjh8&ixlib=rb-4.1.0
+tags: ['github',Claude Code, Best Practices, Development Workflows]
 categories: ['github']
 ---
 
