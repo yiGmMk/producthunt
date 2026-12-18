@@ -1,8 +1,8 @@
 ---
 title: skills
-date: 2026-12-17T22:20:11+08:00
+date: 2026-12-18T21:59:44+08:00
 draft: False
-image: https://images.unsplash.com/photo-1601205038022-d83b81409618?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc1MTcxNjh8&ixlib=rb-4.1.0
+image: https://images.unsplash.com/photo-1614867416715-cbba3a318f85?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2MDIzNjN8&ixlib=rb-4.1.0
 tags: ['github',AI coding agents, software engineering, developer productivity]
 categories: ['github']
 ---

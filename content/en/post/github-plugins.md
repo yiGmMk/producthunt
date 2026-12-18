@@ -1,9 +1,9 @@
 ---
 title: plugins
-date: 2026-12-17T22:19:48+08:00
+date: 2026-12-18T22:00:28+08:00
 draft: False
-image: https://images.unsplash.com/photo-1668742090395-dac02c56ea35?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc1MTcxNjh8&ixlib=rb-4.1.0
-tags: ['github',openai, codex, plugins]
+image: https://images.unsplash.com/photo-1588623564705-42b413eb1543?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2MDIzNjN8&ixlib=rb-4.1.0
+tags: ['github',Codex, Plugins, Marketplace]
 categories: ['github']
 ---
 

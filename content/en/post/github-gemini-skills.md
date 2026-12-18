@@ -1,9 +1,9 @@
 ---
 title: gemini-skills
-date: 2026-12-17T22:21:17+08:00
+date: 2026-12-18T22:01:11+08:00
 draft: False
-image: https://images.unsplash.com/photo-1587245884519-3be9c15f3ed1?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc1MTcxNjh8&ixlib=rb-4.1.0
-tags: ['github',]
+image: https://images.unsplash.com/photo-1731000893765-6f99cb45ff09?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2MDIzNjN8&ixlib=rb-4.1.0
+tags: ['github',Gemini API, Agent Skills, Coding Assistants]
 categories: ['github']
 ---
 
