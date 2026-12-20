@@ -1,9 +1,9 @@
 ---
 title: knolo-core
-date: 2026-12-19T21:15:20+08:00
+date: 2026-12-20T21:19:55+08:00
 draft: False
-image: https://images.unsplash.com/photo-1525258060112-d62785b92e62?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2ODYwMjJ8&ixlib=rb-4.1.0
-tags: ['github',Knowledge Images, Verifiable AI, Deterministic Retrieval]
+image: https://images.unsplash.com/photo-1700049775359-6f53cd16114e?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&ixlib=rb-4.1.0
+tags: ['github',Knowledge Image, AI Agent Framework, Verifiable Evidence Retrieval]
 categories: ['github']
 ---
 

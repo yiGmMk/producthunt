@@ -1,9 +1,9 @@
 ---
 title: ag-ui
-date: 2026-11-17T01:02:31+08:00
+date: 2026-12-20T21:20:44+08:00
 draft: False
-image: https://images.unsplash.com/photo-1491328569257-d90d77584e00?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ4NDg1MjZ8&ixlib=rb-4.1.0
-tags: ['github',AG-UI Protocol, AI Agents, Event Streaming]
+image: https://images.unsplash.com/photo-1596883155083-1e13dd58be9f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&ixlib=rb-4.1.0
+tags: ['github',AG-UI, AI Agent Protocol, Event Streaming]
 categories: ['github']
 ---
 
@@ -174,7 +174,7 @@ AG-UI is adopted by Google, Microsoft, Amazon, and Oracle, and built into most a
 </table>
 
 **Protocols:** [A2A](https://docs.copilotkit.ai/a2a-protocol) · [MCP](middlewares/mcp-middleware) · [MCP Apps](https://docs.copilotkit.ai/generative-ui-specs/mcp-apps) · [A2UI](middlewares/a2ui-middleware)\
-**Clients:** [CopilotKit](https://github.com/CopilotKit/CopilotKit) (React, Angular, Vue, React Native) · [Slack & Teams](https://github.com/CopilotKit/channels-sdk) · [Terminal](https://docs.ag-ui.com/quickstart/clients) · [OpenBot](https://open.bot/builders)
+**Clients:** [CopilotKit](https://github.com/CopilotKit/CopilotKit) (React, Angular, Vue, React Native) · [Slack & Teams](https://github.com/CopilotKit/channels-sdk) · [Terminal](https://docs.ag-ui.com/quickstart/clients) · [OpenBot](https://open.bot/builders?utm_source=ag-ui-readme&utm_medium=referral&utm_campaign=openbot&utm_content=readme-clients)
 
 Don't see your framework? [Build an integration →](https://docs.ag-ui.com/quickstart/introduction)
 

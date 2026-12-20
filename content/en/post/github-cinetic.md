@@ -1,8 +1,8 @@
 ---
 title: cinetic
-date: 2026-12-19T21:14:34+08:00
+date: 2026-12-20T21:20:20+08:00
 draft: False
-image: https://images.unsplash.com/photo-1600884540504-337c78addb29?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2ODYwMjJ8&ixlib=rb-4.1.0
+image: https://images.unsplash.com/photo-1596742741797-7794a4157a92?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&ixlib=rb-4.1.0
 tags: ['github',motion design, coding agents, video generation]
 categories: ['github']
 ---
@@ -19,6 +19,10 @@ categories: ['github']
   <a href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4"><b>Watch with sound</b></a> · 60 seconds · 1080p60 ·
   <a href="https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.en.vtt">Captions</a> ·
   <a href="https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md">Credits</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/Leonxlnx"><img src=".github/sponsor.svg" alt="Sponsor Leon Lin on GitHub"></a>
 </p>
 
 **Cinetic v3** is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film **and the code to change it**.
