@@ -1,8 +1,8 @@
 ---
 title: cinetic
-date: 2026-12-20T21:20:20+08:00
+date: 2026-12-22T00:59:04+08:00
 draft: False
-image: https://images.unsplash.com/photo-1596742741797-7794a4157a92?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&ixlib=rb-4.1.0
+image: https://images.unsplash.com/photo-1703504260184-bd5c5b3719c2?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc4NzIzMTB8&ixlib=rb-4.1.0
 tags: ['github',motion design, coding agents, video generation]
 categories: ['github']
 ---

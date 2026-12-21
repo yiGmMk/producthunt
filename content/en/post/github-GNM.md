@@ -1,9 +1,9 @@
 ---
 title: GNM
-date: 2026-12-20T21:19:33+08:00
+date: 2026-12-22T00:59:29+08:00
 draft: False
-image: https://images.unsplash.com/photo-1568216838236-0e791099ba97?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&ixlib=rb-4.1.0
-tags: ['github',Generative Anthropometric Model, 3D Morphable Models, Monocular Inference]
+image: https://images.unsplash.com/photo-1572971443669-3be9a4085180?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc4NzIzMTB8&ixlib=rb-4.1.0
+tags: ['github',Generative Anthropometric Model, 3D Human Modeling, Computer Vision]
 categories: ['github']
 ---
 
