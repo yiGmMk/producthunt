@@ -1,277 +1,340 @@
 ---
 title: skills
-date: 2026-12-19T21:16:03+08:00
+date: 2026-12-22T23:07:14+08:00
 draft: False
-image: https://images.unsplash.com/photo-1525258060112-d62785b92e62?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc2ODYwMjJ8&ixlib=rb-4.1.0
-tags: ['github',AI agent skills, software engineering, domain modeling]
+image: https://images.unsplash.com/photo-1588687078517-9fff9c65ba48?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc5NTE5MTB8&ixlib=rb-4.1.0
+tags: ['github',Agent Skills, Google Cloud, AI Agents]
 categories: ['github']
 ---
 
-# [mattpocock/skills](https://github.com/mattpocock/skills)
+# [google/skills](https://github.com/google/skills)
 
-<p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
-      <img alt="Skills" src="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png" width="369">
-    </picture>
-  </a>
-</p>
+# Agent Skills
 
-# Skills For Real Engineers
+[![Install via skills.sh](https://img.shields.io/badge/skills.sh-install-green)](https://skills.sh/google/skills)
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+This repository contains [Agent Skills](https://agentskills.io/home) for Google
+products and technologies, including [Google Cloud](https://cloud.google.com).
 
-My agent skills that I use every day to do real engineering - not vibe coding.
-
-Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
-
-These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
-
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
-
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
-
-## Installation (30-second setup)
-
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
-
-### 1. Get the skills
-
-<details>
-<summary><strong>Claude Code</strong></summary>
+## Installation
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+npx skills add google/skills
 ```
 
-Updates itself by default.
+When prompted, select specific skills or all skills, the target agents to
+configure, and the installation scope (project or global).
 
-</details>
+If `npx` is not available in your environment, install
+[Node.js](https://nodejs.org/en/download), which includes `npm` and `npx`.
 
-<details>
-<summary><strong>Codex</strong></summary>
+## Updating Skills
+
+To update previously installed skills to the latest versions, run the following
+command.
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+npx skills update
 ```
 
-Updates itself at startup.
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
-
-```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
-```
-
-Then, once, add to `~/.copilot/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
-  }
-}
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
-
-</details>
-
-<details>
-<summary><strong>Gemini CLI</strong> (manual updates)</summary>
-
-```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
-```
-
-Re-run both commands to update.
-
-</details>
-
-<details>
-<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
-
-```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
-```
-
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
-
-To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
-
-```bash
-npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
-```
-
-`skills-lock.json` records the commit it came from.
-
-</details>
-
-### 2. Run `/setup-matt-pocock-skills`
-
-In your agent, run it once per repo. It will:
-
-- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
-- Ask you where you want to save any docs we create
-
-### 3. Bam - you're ready to go.
-
-## Why These Skills Exist
-
-I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.
-
-### #1: The Agent Didn't Do What I Want
-
-> "No-one knows exactly what they want"
->
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
-
-**The Problem**. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all.
-
-This is just the same in the AI age. There is a communication gap between you and the agent. The fix for this is a **grilling session** - getting the agent to ask you detailed questions about what you're building.
-
-**The Fix** is to use:
-
-- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) - for non-code uses
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) - same as [`/grill-me`](./skills/productivity/grill-me/SKILL.md), but adds more goodies (see below)
-
-These are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.
-
-### #2: The Agent Is Way Too Verbose
-
-> With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model.
->
-> Eric Evans, [Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)
-
-**The Problem**: At the start of a project, devs and the people they're building the software for (the domain experts) are usually speaking different languages.
-
-I felt the same tension with my agents. Agents are usually dropped into a project and asked to figure out the jargon as they go. So they use 20 words where 1 will do.
-
-**The Fix** for this is a shared language. It's a document that helps agents decode the jargon used in the project.
-
-<details>
-<summary>
-Example
-</summary>
-
-Here's an example [glossary](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) (still named `CONTEXT.md` at that pinned commit, from before the skills renamed the convention), from my `course-video-manager` repo. Which one is easier to read?
-
-- **BEFORE**: "There's a problem when a lesson inside a section of a course is made 'real' (i.e. given a spot in the file system)"
-- **AFTER**: "There's a problem with the materialization cascade"
-
-This concision pays off session after session.
-
-</details>
-
-This is built into [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md). It's a grilling session, but that helps you build a shared language with the AI, and document hard-to-explain decisions in ADR's.
-
-It's hard to explain how powerful this is. It might be the single coolest technique in this repo. Try it, and see.
-
-> [!TIP]
-> A shared language has many other benefits than reducing verbosity:
->
-> - **Variables, functions and files are named consistently**, using the shared language
-> - As a result, the **codebase is easier to navigate** for the agent
-> - The agent also **spends fewer tokens on thinking**, because it has access to a more concise language
-
-### #3: The Code Doesn't Work
-
-> "Always take small, deliberate steps. The rate of feedback is your speed limit. Never take on a task that’s too big."
->
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
-
-**The Problem**: Let's say that you and the agent are aligned on what to build. What happens when the agent _still_ produces crap?
-
-It's time to look at your feedback loops. Without feedback on how the code it produces actually runs, the agent will be flying blind.
-
-**The Fix**: You need the usual tranche of feedback loops: static types, browser access, and automated tests.
-
-For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test. This helps give the agent a consistent level of feedback that results in far better code.
-
-I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot into any project. It encourages red-green-refactor and gives the agent plenty of guidance on what makes good and bad tests.
-
-For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a disciplined loop, gated phase by phase.
-
-### #4: We Built A Ball Of Mud
-
-> "Invest in the design of the system _every day_."
->
-> Kent Beck, [Extreme Programming Explained](https://www.amazon.co.uk/Extreme-Programming-Explained-Embrace-Change/dp/0321278658)
-
-> "The best modules are deep. They allow a lot of functionality to be accessed through a simple interface."
->
-> John Ousterhout, [A Philosophy Of Software Design](https://www.amazon.co.uk/Philosophy-Software-Design-2nd/dp/173210221X)
-
-**The Problem**: Most apps built with agents are complex and hard to change. Because agents can radically speed up coding, they also accelerate software entropy. Codebases get more complex at an unprecedented rate.
-
-**The Fix** for this is a radical new approach to AI-powered development: caring about the design of the code.
-
-This is built in to every layer of these skills:
-
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you're touching before creating a spec
-
-And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.
-
-### Summary
-
-Software engineering fundamentals matter more than ever. These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career. Enjoy.
-
-## Reference
-
-These split on one axis: who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
-
-### Engineering
-
-Skills I use daily for code work.
-
-**User-invoked**
-
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
-- **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
-- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
-- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
-- **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
-
-**Model-invoked**
-
-- **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
-- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
-- **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
-- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
-- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
-- **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
-- **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
-
-### Productivity
-
-General workflow tools, not code-specific.
-
-**User-invoked**
-
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
-- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
-- **[teach](./skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can, filled in async, or together over a meeting. It grills you about the send (who it's for, what you need back), not the subject.
-- **[wait-what](./skills/productivity/wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
-
-**Model-invoked**
-
-- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
-- **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+This command gives you an option to also remove obsolete skills.
+
+## Available Skills
+
+<!-- BEGIN SKILLS -->
+- **Getting started with Google Cloud**
+  - [**Authenticating and Authorizing to Google Cloud (IAM)**](./skills/cloud/google-cloud-recipe-auth)
+  - [**Google Cloud Recipe: Foundation Builder**](./skills/cloud/google-cloud-recipe-foundation-builder)
+  - [**Onboarding to Google Cloud**](./skills/cloud/google-cloud-recipe-onboarding)
+- **Multi-product solution skills**
+  - [**Google Cloud solution-architecture workflow**](./skills/cloud/google-cloud-solution-architecture)
+  - [**Agent Gateway multi-agent security**](./skills/cloud/google-cloud-solution-multi-agent-security)
+  - [**Agentic analytics across cloud providers and data types**](./skills/cloud/google-cloud-solution-agentic-analytics-spark-knowledge-catalog)
+  - [**Borderless open data lakehouse agentic AI system**](./skills/cloud/google-cloud-solution-agentic-ai-borderless-data-lakehouse)
+  - [**Build and deploy AI agents on Google Cloud**](./skills/cloud/google-cloud-solution-build-deploy-agents)
+  - [**Dynamic Hybrid Search using AlloyDB**](./skills/cloud/google-cloud-solution-hybrid-search-alloydb)
+  - [**Event-driven decoupling with Pub/Sub**](./skills/cloud/google-cloud-solution-event-driven-decoupling)
+  - [**Google Skill Finder**](./skills/developers/finding-google-skills)
+  - [**Graph machine learning (GNN) on Google Cloud**](./skills/cloud/google-cloud-solution-graph-ml)
+  - [**Live bidirectional multimodal streaming agentic AI solution**](./skills/cloud/google-cloud-solution-agentic-ai-bidirectional-streaming)
+  - [**Migrate AI Workloads to GKE Inference**](./skills/cloud/google-cloud-solution-guided-gke-ai-migration)
+  - [**RAG for enterprise search using GKE and AlloyDB**](./skills/cloud/google-cloud-solution-rag-enterprise-search-gke-sqldb)
+  - [**Secure n-tier serverless web application with strict private application tiers**](./skills/cloud/google-cloud-solution-n-tier-serverless-web-app)
+  - [**Telco Network Digital Twin Data Readiness**](./skills/cloud/google-cloud-solution-telco-dtwin-readiness)
+- **AI/ML**
+  - [**Agent Access Audit**](./skills/cloud/agent-platform-access-audit)
+  - [**Agent Platform Alert Configuration**](./skills/cloud/agent-platform-alert-configuration)
+  - [**Agent Platform Autorater Customization**](./skills/cloud/agent-platform-autorater-customization)
+  - [**Agent Platform Endpoint Management**](./skills/cloud/agent-platform-endpoint-management)
+  - [**Agent Platform Eval Flywheel Skill**](./skills/cloud/agent-platform-eval-flywheel)
+  - [**Agent Platform GenAI Inference Skill**](./skills/cloud/agent-platform-inference)
+  - [**Agent Platform Model Garden Deploy Skill**](./skills/cloud/agent-platform-deploy)
+  - [**Agent Platform Model Registry Management**](./skills/cloud/agent-platform-model-registry)
+  - [**Agent Platform Model Tuning**](./skills/cloud/agent-platform-tuning)
+  - [**Agent Platform Prompt Management**](./skills/cloud/agent-platform-prompt-management)
+  - [**Agent Platform RAG Engine Management**](./skills/cloud/agent-platform-rag-engine-management)
+  - [**Agent Platform Troubleshooting**](./skills/cloud/agent-platform-troubleshooting)
+  - [**Agent Platform Tuning Management**](./skills/cloud/agent-platform-tuning-management)
+  - [**Analyze Google Cloud ML Diagnostics Runs**](./skills/cloud/mldiagnostics-run-analysis)
+  - [**API Gateway Remote MCP Server (Public Preview)**](./skills/cloud/api-gateway-mcp-server)
+  - [**Apigee as an Agent Gateway Service Extension**](./skills/cloud/apigee-agent-gateway-governance)
+  - [**BigQuery AI & ML**](./skills/cloud/bigquery-ai-ml)
+  - [**Capture Live Google Cloud ML Diagnostics Profiles**](./skills/cloud/mldiagnostics-profile-capture)
+  - [**Discover Google Cloud ML Diagnostics Runs**](./skills/cloud/mldiagnostics-mlrun-discovery)
+  - [**Gemini API in Gemini platform**](./skills/cloud/gemini-api)
+  - [**Gemini Enterprise Agent Platform - Managed Agents API Skill**](./skills/cloud/gemini-agents-api)
+  - [**Gemini Interactions API Skill**](./skills/cloud/gemini-interactions-api)
+  - [**Gemini platform Architecture and Engineering Guide**](./skills/cloud/agent-platform-architecture)
+  - [**Genkit Dart**](./skills/cloud/developing-genkit-dart)
+  - [**Genkit Go**](./skills/cloud/developing-genkit-go)
+  - [**Genkit JS**](./skills/cloud/developing-genkit-js)
+  - [**Genkit Python**](./skills/cloud/developing-genkit-python)
+  - [**Google Cloud Agent Registry**](./skills/cloud/agent-platform-agent-registry)
+  - [**Graph Neural Networks with Graph Flow (dgf)**](./skills/cloud/graph-flow-gnn)
+  - [**Import Bring-Your-Own (BYO) Profiles into Google Cloud ML Diagnostics**](./skills/cloud/mldiagnostics-byo-profile)
+  - [**LiteRT on Google Tensor: compile, benchmark, package for apps**](./skills/platform-devices/litert-google-tensor)
+  - [**LiveAPI Service Skill**](./skills/cloud/gemini-live-api)
+  - [**Migrating from Gemini API in AI Studio to Agent Platform**](./skills/cloud/agent-platform-migrate-from-ai-studio)
+  - [**Pathways on Cloud Workload Debugging Skill**](./skills/cloud/pathways-workload)
+  - [**Set Up Google Cloud ML Diagnostics Infrastructure**](./skills/cloud/mldiagnostics-infra-setup)
+  - [**Skill Registry**](./skills/cloud/agent-platform-skill-registry)
+- **Infrastructure**
+  - [**Cloud Network Insights**](./skills/cloud/cloud-network-insights)
+  - [**Cloud Storage Basics**](./skills/cloud/google-cloud-storage-basics)
+  - [**Cloud Storage Bucket Architect**](./skills/cloud/google-cloud-storage-bucket-architect)
+  - [**Cloud Storage Diagnostic**](./skills/cloud/google-cloud-storage-diagnostic)
+  - [**Cloud Storage FUSE**](./skills/cloud/google-cloud-storage-fuse)
+  - [**Compute Engine Future Reservations & Calendar-Mode Feasibility**](./skills/cloud/compute-future-reservations)
+  - [**Compute Engine Managed Instance Group (MIG) Autoscaling Troubleshooting**](./skills/cloud/compute-mig-autoscaling-troubleshooting)
+  - [**Compute Engine Managed Instance Group (MIG) Health Check Troubleshooting**](./skills/cloud/compute-mig-healthcheck-troubleshooting)
+  - [**Compute Engine On-Demand Reservations**](./skills/cloud/compute-on-demand-reservations)
+  - [**Compute Engine Resource Availability and Stockout Troubleshooting**](./skills/cloud/compute-resource-availability-troubleshooting)
+  - [**Compute Engine Spot Capacity Advice**](./skills/cloud/compute-spot-capacity-advice)
+  - [**Compute Engine VM Creation**](./skills/cloud/compute-vm-creation)
+  - [**Compute Engine VM Host Events & Infrastructure Crash Troubleshooting**](./skills/cloud/compute-host-events-troubleshooting)
+  - [**Compute Engine VM log troubleshooting and observability**](./skills/cloud/compute-log-troubleshooting)
+  - [**Designing and Deploying GCP Infrastructure with Application Design Center**](./skills/cloud/application-design-center-design-deploy)
+  - [**Filestore Auditing Skill**](./skills/cloud/google-cloud-filestore-auditing)
+  - [**Filestore Autoscale**](./skills/cloud/google-cloud-filestore-autoscale)
+  - [**Filestore Log-Based Troubleshooting**](./skills/cloud/google-cloud-filestore-log-troubleshooting)
+  - [**Filestore NFS File Browser**](./skills/cloud/google-cloud-filestore-nfs-browser)
+  - [**GKE AI/ML Inference**](./skills/cloud/gke-inference)
+  - [**GKE Alert Configuration**](./skills/cloud/gke-alert-configuration)
+  - [**GKE App Onboarding**](./skills/cloud/gke-app-onboarding)
+  - [**GKE Backup & Disaster Recovery**](./skills/cloud/gke-backup-dr)
+  - [**GKE Basics & Critical Gotchas**](./skills/cloud/gke-basics)
+  - [**GKE Batch & HPC Workloads**](./skills/cloud/gke-batch-hpc)
+  - [**GKE Cluster Autoscaler**](./skills/cloud/gke-cluster-autoscaler)
+  - [**GKE Cluster Creation**](./skills/cloud/gke-cluster-creation)
+  - [**GKE ComputeClasses**](./skills/cloud/gke-compute-classes)
+  - [**GKE Golden Base Image Discovery Expert**](./skills/cloud/gke-custom-golden-image-discovery)
+  - [**GKE Golden Path Configuration**](./skills/cloud/gke-golden-path)
+  - [**GKE JobSet Interruption Troubleshooting**](./skills/cloud/gke-ai-troubleshooting-jobset-interruption)
+  - [**GKE Kueue troubleshooting**](./skills/cloud/gke-kueue-troubleshooting)
+  - [**GKE Manifest Generation Skill**](./skills/cloud/gke-manifest-generation)
+  - [**GKE Multi-Tenancy**](./skills/cloud/gke-multitenancy)
+  - [**GKE Networking**](./skills/cloud/gke-networking)
+  - [**GKE Node NotReady Troubleshooting Skill**](./skills/cloud/gke-node-notready)
+  - [**GKE Productionize Skill**](./skills/cloud/gke-productionize)
+  - [**GKE Reliability**](./skills/cloud/gke-reliability)
+  - [**GKE Service Networking Skill**](./skills/cloud/gke-service-networking)
+  - [**GKE StatefulSet without readiness probes**](./skills/cloud/gke-statefulset-without-probes)
+  - [**GKE Storage**](./skills/cloud/gke-storage)
+  - [**GKE Storage Troubleshooting Skill**](./skills/cloud/gke-storage-troubleshooting)
+  - [**GKE TPU Dynamic Slices Monitoring & Management**](./skills/cloud/gke-ai-troubleshooting-tpu-dynamic-slices-monitoring)
+  - [**GKE TPU Metrics Monitoring Guide**](./skills/cloud/gke-ai-troubleshooting-tpu-metrics-monitoring)
+  - [**GKE unprotected StatefulSet skill**](./skills/cloud/gke-unprotected-statefulset)
+  - [**GKE Upgrades & Maintenance**](./skills/cloud/gke-upgrades)
+  - [**GKE Workload Scaling**](./skills/cloud/gke-workload-scaling)
+  - [**GKE Workload Scaling Troubleshooting Skill**](./skills/cloud/gke-workload-scaling-troubleshooting)
+  - [**GKE Workload Troubleshooting Skill**](./skills/cloud/gke-workload-troubleshooting)
+  - [**Google Cloud global external Application Load Balancer Configuration Skill**](./skills/cloud/google-cloud-global-frontend-configuration)
+  - [**Google Cloud Networking Observability Expert**](./skills/cloud/google-cloud-networking-observability)
+  - [**Handle Disruption on GPUs and TPUs Troubleshooting**](./skills/cloud/gke-ai-troubleshooting-handle-disruption-gpu-tpu)
+  - [**TPU Connection Failure and VBAR OOM Troubleshooting**](./skills/cloud/gke-ai-troubleshooting-tpu-vbar-oom)
+  - [**Triage GKE capacity constraints for a Pending workload**](./skills/cloud/gke-capacity-triage)
+  - [**Troubleshoot GKE TPU multi-slice hangs with the MXLA Hang Analyzer**](./skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang)
+  - [**Troubleshoot GKE TPU performance degradation with ML Diagnostics Workload Monitoring**](./skills/cloud/gke-ai-troubleshooting-tpu-performance-degradation)
+  - [**Troubleshoot GKE TPU reservation stockouts caused by leaked node pool capacity**](./skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout)
+  - [**Troubleshoot GKE TPU slice creation blocked by an unstable MIG**](./skills/cloud/gke-ai-troubleshooting-tpu-slice-mig-stuck-updating)
+  - [**Troubleshoot GKE TPU VMs stuck in Compute Engine repair (`REPAIRING`)**](./skills/cloud/gke-ai-troubleshooting-tpu-vm-repair-stuck)
+  - [**Troubleshoot TPU slice creation failures caused by partition overlap**](./skills/cloud/gke-ai-troubleshooting-tpu-partition-overlap)
+  - [**Troubleshoot unresponsive GKE TPU and GPU nodes (`NodeStatusUnknown`)**](./skills/cloud/gke-ai-troubleshooting-node-unresponsive-timeout)
+- **Databases and analytics**
+  - [**AlloyDB Basics**](./skills/cloud/alloydb-basics)
+  - [**BigFrames (BigQuery DataFrame) basics**](./skills/cloud/bigquery-bigframes)
+  - [**BigQuery Asset Impact Analysis**](./skills/cloud/datalineage-bigquery-asset-impact-analysis)
+  - [**BigQuery Basics**](./skills/cloud/bigquery-basics)
+  - [**BigQuery Migration Data Exporter**](./skills/cloud/bigquery-migration-data-exporter)
+  - [**BigQuery Migration Data Loader**](./skills/cloud/bigquery-migration-data-loader)
+  - [**BigQuery Migration Metadata Extraction**](./skills/cloud/bigquery-migration-metadata-extractor)
+  - [**BigQuery Migration Service SQL Translator**](./skills/cloud/bigquery-migration-sql-translator)
+  - [**BigQuery Migration Validator**](./skills/cloud/bigquery-migration-validator)
+  - [**BigQuery Observability**](./skills/cloud/bigquery-observability)
+  - [**BigQuery Optimization Workflow**](./skills/cloud/bigquery-optimization)
+  - [**BigQuery Search**](./skills/cloud/bigquery-search)
+  - [**BigQuery Troubleshooting**](./skills/cloud/bigquery-troubleshooting)
+  - [**BigQuery User-Defined Functions (UDFs)**](./skills/cloud/bigquery-udfs)
+  - [**Bigtable Basics**](./skills/cloud/bigtable-basics)
+  - [**Cloud SQL Basics**](./skills/cloud/cloud-sql-basics)
+  - [**Data Lineage Summary**](./skills/cloud/datalineage-summary)
+  - [**dbt Snowflake to BigQuery Translator**](./skills/cloud/dbt-sf-to-bq-translator)
+  - [**Earth Engine Basics**](./skills/cloud/earth-engine-basics)
+  - [**GCP Managed Airflow DAG Authoring Guide**](./skills/cloud/managed-airflow-dag-authoring)
+  - [**Google Cloud Database Onboarding Skill**](./skills/cloud/cloud-databases-onboarding)
+  - [**Managed Service for Apache Airflow (formerly Cloud Composer) DAG troubleshooting guide**](./skills/cloud/managed-airflow-dag-troubleshooting)
+  - [**Managed Service for Apache Airflow (formerly Cloud Composer) Migration Guide**](./skills/cloud/managed-airflow-migrations)
+  - [**Managed Service for Apache Airflow (formerly Cloud Composer) recommendations**](./skills/cloud/managed-airflow-recommendations)
+  - [**Spanner Basics**](./skills/cloud/spanner-basics)
+  - [**Spanner Graph Query Tuning Best Practices**](./skills/cloud/spanner-graph-query-tuning)
+  - [**Spanner Graph Schema Design & Topology Best Practices**](./skills/cloud/spanner-graph-schema-best-practices)
+  - [**Spanner Relational-to-Property-Graph Schema Conversion**](./skills/cloud/spanner-relational-to-graph)
+- **Developer tools**
+  - [**Artifact Registry Troubleshooting**](./skills/cloud/artifact-registry-troubleshooting)
+  - [**Cloud Build Basics**](./skills/cloud/cloud-build-basics)
+  - [**Cloud Deploy Pipelines**](./skills/cloud/google-cicd-release-orchestration)
+  - [**Developer Device Platform Device Run**](./skills/cloud/developer-device-platform-device-run)
+  - [**Developer Device Platform Device Streaming**](./skills/cloud/developer-device-platform-device-streaming)
+  - [**gcloud CLI Skill for AI Agents**](./skills/cloud/gcloud)
+  - [**Gerrit Code Review**](./skills/developers/gerrit-code-review)
+  - [**Google Agents CLI Onboarding**](./skills/cloud/google-agents-cli-onboarding)
+  - [**Google Cloud CI/CD Deployment**](./skills/cloud/google-cicd-deploy)
+  - [**Google Cloud CI/CD Pipeline Design**](./skills/cloud/google-cicd-pipeline-design)
+  - [**Google Cloud operator**](./skills/cloud/cloud-operator)
+  - [**Google Cloud Release Radar**](./skills/cloud/google-cloud-release-radar)
+  - [**Google Developer Knowledge**](./skills/developers/retrieving-developer-knowledge)
+  - [**Set up Google Cloud operator for an organization**](./skills/cloud/cloud-operator-admin-setup)
+  - [**Set up the operator agent**](./skills/cloud/cloud-operator-setup)
+  - [**Share existing Google Cloud context with the operator agent**](./skills/cloud/cloud-operator-share-context)
+  - [**Terraform GCP Skill**](./skills/cloud/google-cicd-terraform)
+- **Application development**
+  - [**API Gateway OpenAPI Spec Authoring**](./skills/cloud/api-gateway-openapi-spec-authoring)
+  - [**Application Integration Authoring**](./skills/cloud/application-integration-authoring)
+  - [**Application Integration Basics**](./skills/cloud/application-integration-basics)
+  - [**Application Integration Troubleshooting**](./skills/cloud/application-integration-troubleshooting)
+  - [**Integration Connectors Network Troubleshooting**](./skills/cloud/integration-connectors-network-troubleshooting)
+  - [**Integration Connectors Troubleshooting**](./skills/cloud/integration-connectors-troubleshooting)
+  - [**Migrate Legacy Codebases to Safe Rust**](./skills/developers/migrate-to-rust)
+- **Management tools**
+  - [**Cloud Logging Finops**](./skills/cloud/cloud-logging-finops)
+  - [**Cloud Monitoring Chart Generation Skill (`cloud-monitoring-chart-generation`)**](./skills/cloud/cloud-monitoring-chart-generation)
+  - [**Cloud Monitoring ListTimeSeries Request Generator**](./skills/cloud/cloud-monitoring-list-time-series-request)
+  - [**Cloud Monitoring Metric Anomaly Detection**](./skills/cloud/cloud-monitoring-metric-anomaly)
+  - [**Cloud Monitoring Notification Channels Configuration**](./skills/cloud/cloud-monitoring-notification-channels-configuration)
+  - [**Cloud Monitoring PromQL Generator**](./skills/cloud/cloud-monitoring-promql-query)
+  - [**Cloud Trace Querying Skill (`cloud-trace-querying`)**](./skills/cloud/cloud-trace-querying)
+  - [**Configure Cloud Monitoring Alerts**](./skills/cloud/cloud-monitoring-alert-configuration)
+  - [**Configuring Cloud Logging**](./skills/cloud/cloud-logging-configuration-basics)
+  - [**Configuring Cross-Project Logging**](./skills/cloud/cloud-logging-cross-project-configuration)
+  - [**Generate Logging Query Language queries**](./skills/cloud/cloud-logging-query-generation)
+  - [**GKE Cost Analysis**](./skills/cloud/gke-cost-analysis)
+  - [**GKE Cost Optimization**](./skills/cloud/gke-cost-optimization)
+  - [**GKE Observability**](./skills/cloud/gke-observability)
+  - [**Metric Selection (Service Query & Local Keyword Filtering)**](./skills/cloud/cloud-monitoring-metric-selection)
+  - [**Personalized Service Health incident correlation**](./skills/cloud/servicehealth-incident-correlation)
+  - [**SLO Alert Configuration Setup Wizard**](./skills/cloud/google-cloud-slo-alert-configuration)
+  - [**Workload Manager Basics**](./skills/cloud/workload-manager-basics)
+- **Well-Architected Framework**
+  - [**Google Cloud Well-Architected Framework skill for the Cost Optimization pillar**](./skills/cloud/google-cloud-waf-cost-optimization)
+  - [**Google Cloud Well-Architected Framework skill for the Operational Excellence pillar**](./skills/cloud/google-cloud-waf-operational-excellence)
+  - [**Google Cloud Well-Architected Framework skill for the Performance Optimization pillar**](./skills/cloud/google-cloud-waf-performance-optimization)
+  - [**Google Cloud Well-Architected Framework skill for the Reliability pillar**](./skills/cloud/google-cloud-waf-reliability)
+  - [**Google Cloud Well-Architected Framework skill for the Security, Privacy, and Compliance pillar**](./skills/cloud/google-cloud-waf-security)
+  - [**Google Cloud Well-Architected Framework skill for the Sustainability pillar**](./skills/cloud/google-cloud-waf-sustainability)
+- **Security and identity**
+  - [**API Gateway Backend Security and Rate Limiting**](./skills/cloud/api-gateway-backend-security-and-rate-limiting)
+  - [**Assured Workloads Violation Assessor**](./skills/cloud/assuredworkloads-violation-assessor)
+  - [**Assured Workloads violation remediation**](./skills/cloud/assuredworkloads-violation-remediation)
+  - [**Cloud Armor OWASP Rule Upgrader (CRS 3.0/3.3 -> 4.22)**](./skills/cloud/cloud-armor-crs-rule-upgrader)
+  - [**Compliance Environment Assessor Skill**](./skills/cloud/assuredworkloads-environment-assessor)
+  - [**Custom Resource Authoring & Synthesis Skill (`assuredworkloads-frameworks-author`)**](./skills/cloud/assuredworkloads-frameworks-author)
+  - [**Data Boundary Framework Navigator (`assuredworkloads-frameworks-navigator`)**](./skills/cloud/assuredworkloads-frameworks-navigator)
+  - [**DPoP Adoption & Identity Security Architecture**](./skills/identity/dpop-adoption)
+  - [**GKE Platform Security**](./skills/cloud/gke-platform-security)
+  - [**GKE Workload Identity Federation Troubleshooting Skill**](./skills/cloud/gke-workload-identity)
+  - [**GKE Workload Security**](./skills/cloud/gke-workload-security)
+  - [**Google Cloud Assured Workloads Basics (V1 GA)**](./skills/cloud/assured-workloads-basics)
+  - [**Google Cloud Security Command Center Remediation**](./skills/cloud/google-cloud-scc-remediation)
+  - [**Google SecOps Case Management Skill for AI Agents**](./skills/cloud/secops-cases)
+  - [**Google SecOps Detection Engineering Skill**](./skills/cloud/secops-detection-engineering)
+  - [**Google SecOps Incident & Entity Investigation Skill**](./skills/cloud/secops-investigate)
+  - [**Google SecOps Logging Best Practices**](./skills/cloud/secops-logging-best-practices)
+  - [**Google SecOps Security Alert Triage Specialist**](./skills/cloud/secops-triage)
+  - [**Google SecOps SIEM Data Architecture**](./skills/cloud/secops-siem-data-architecture)
+  - [**Google SecOps Threat Hunting Skill**](./skills/cloud/secops-hunt)
+  - [**IAM Access Troubleshooter & Remediation Orchestrator on Google Cloud**](./skills/cloud/iam-helper-for-troubleshooting)
+  - [**IAM Helper for Code Aware Access**](./skills/cloud/iam-helper-for-code-aware-access)
+  - [**IAM Helper for Policy Management**](./skills/cloud/iam-helper-for-policy-management)
+  - [**IAM Policy Simulator (v1 Allow)**](./skills/cloud/iam-helper-for-policy-simulator)
+  - [**IAP troubleshooting for Gemini Enterprise Agent Platform**](./skills/cloud/iap-agent-platform-troubleshooting)
+  - [**Privileged Access Manager (PAM)**](./skills/cloud/iam-helper-for-privileged-access-management)
+  - [**SecOps Detection Coverage Skill**](./skills/cloud/detection-engineering-coverage-evaluation)
+  - [**Security Command Center Query Skill on Google Cloud**](./skills/cloud/google-cloud-scc-query)
+  - [**Sign In With Google (SiwG) Integration & Security Architecture**](./skills/identity/sign-in-with-google-web)
+- **Web and app hosting**
+  - [**API Gateway Troubleshooting**](./skills/cloud/api-gateway-troubleshooting)
+  - [**Cloud Run Alert Configuration**](./skills/cloud/cloud-run-alert-configuration)
+  - [**Cloud Run Basics**](./skills/cloud/cloud-run-basics)
+  - [**Firebase Basics**](./skills/cloud/firebase-basics)
+- **Advertising**
+  - [**AI Migration Agent Instructions for the Google Mobile Ads SDK**](./skills/ads/google-mobile-ads-android-migrate-to-next-gen)
+  - [**Data Manager API Audience Ingestion**](./skills/ads/data-manager-api-audience-ingestion)
+  - [**Data Manager API Event Ingestion**](./skills/ads/data-manager-api-event-ingestion)
+  - [**Data Manager API Setup**](./skills/ads/data-manager-api-setup)
+  - [**Data Manager API Troubleshooting**](./skills/ads/data-manager-api-troubleshooting)
+  - [**Google Ads API Account Performance Diagnostics Skill**](./skills/ads/google-ads-api-account-diagnostics)
+  - [**Google Ads API MCP Server Installation**](./skills/ads/google-ads-api-mcp-setup)
+  - [**Google Ads API Quickstart**](./skills/ads/google-ads-api-quickstart)
+  - [**Google Ads iOS App Promotion Developer**](./skills/ads/google-ads-ios-app-promotion-developer)
+  - [**Google Mobile Ads SDK - Banner Ads**](./skills/ads/google-mobile-ads-banner)
+  - [**Google Mobile Ads SDK - Install**](./skills/ads/google-mobile-ads-get-started)
+  - [**Google Mobile Ads SDK - Interstitial Ads**](./skills/ads/google-mobile-ads-interstitial)
+  - [**Google Mobile Ads SDK - Rewarded Ads**](./skills/ads/google-mobile-ads-rewarded)
+  - [**IMA DAI SDK**](./skills/ads/ima-dai-sdk)
+  - [**IMA SDK client-side**](./skills/ads/ima-sdk-client-side)
+  - [**Migrate Google Publisher Tag configuration to setConfig and getConfig**](./skills/ads/google-publisher-tag-migrate-to-setconfig)
+  - [**Validate Google Mobile Ads SDK Integration**](./skills/ads/google-mobile-ads-validate)
+- **Others**
+  - [**Getting Started with Google Analytics Admin API**](./skills/analytics/google-analytics-admin-api-basics)
+  - [**Getting Started with Google Analytics Data API**](./skills/analytics/google-analytics-data-api-basics)
+<!-- END SKILLS -->
+
+## Additional Google skills
+
+-   [**Advanced Google Cloud Storage Skills**](https://github.com/gemini-cli-extensions/google-cloud-storage)
+-   [**Agent Development Kit (ADK) Skills**](https://github.com/google/agents-cli)
+-   [**Android Skills**](https://github.com/android/skills)
+-   [**Dart Skills**](https://github.com/dart-lang/skills)
+-   [**Firestore Skills**](https://github.com/firebase/agent-skills/tree/main/skills/firebase-firestore)
+-   [**Flutter Skills**](https://github.com/flutter/skills)
+-   [**Google Maps Platform Skills**](https://github.com/googlemaps/agent-skills)
+
+## Plugins
+
+This repo also bundles Google product plugins (Skills + MCP servers) for agent harnesses.
+
+| Agent harness | Install |
+| :--- | :--- |
+| **Claude Code** | `claude plugin marketplace add google/skills`, then `claude plugin install <plugin>@google-plugins` |
+| **Codex** | `codex plugin marketplace add google/skills`, then install from the `/plugins` browser |
+| **Antigravity CLI** | `agy plugin install https://github.com/google/skills/<plugin-path>` |
+
+## Support
+
+If you need help or encounter issues with these skills, search for existing
+issues or open a new one in the
+[GitHub Issue Tracker](https://github.com/google/skills/issues).
+
+## Contributing
+
+We welcome contributions to improve our skills. You can help by:
+
+*   [Reporting bugs or inaccuracies](https://github.com/google/skills/issues) in
+    the skill Markdown files.
+*   Suggesting new skills to add to this repository (for example, Google
+    technologies or recipes) by filing a feature request.
+
+## License
+
+You are free to copy, modify, and distribute these skills under the terms of the
+Apache 2.0 license. See the `LICENSE` file for details.
