@@ -1,9 +1,9 @@
 ---
 title: GNM
-date: 2026-12-22T23:06:04+08:00
+date: 2026-12-23T23:01:05+08:00
 draft: False
-image: https://images.unsplash.com/photo-1618556658017-fd9c732d1360?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc5NTE5MTB8&ixlib=rb-4.1.0
-tags: ['github',Generative Anthropometric Model, 3D Parametric Human Model, Head Prediction]
+image: https://images.unsplash.com/photo-1590594839953-b2e2eceea95f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwMzc5Nzl8&ixlib=rb-4.1.0
+tags: ['github',GNM, parametric human model, 3D morphable model]
 categories: ['github']
 ---
 

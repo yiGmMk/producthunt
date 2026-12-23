@@ -1,9 +1,9 @@
 ---
 title: NOCA
-date: 2026-12-22T23:05:45+08:00
+date: 2026-12-23T23:00:19+08:00
 draft: False
-image: https://images.unsplash.com/photo-1594380711123-3677496ab874?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc5NTE5MTB8&ixlib=rb-4.1.0
-tags: ['github',AI agents, computer use automation, sandbox security]
+image: https://images.unsplash.com/photo-1667578181464-cd30fa0cec8f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwMzc5Nzl8&ixlib=rb-4.1.0
+tags: ['github',]
 categories: ['github']
 ---
 
