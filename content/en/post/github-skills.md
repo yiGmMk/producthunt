@@ -1,9 +1,9 @@
 ---
 title: skills
-date: 2026-12-23T23:01:57+08:00
+date: 2026-12-24T22:53:59+08:00
 draft: False
-image: https://images.unsplash.com/photo-1508791573065-57c595096106?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwMzc5Nzl8&ixlib=rb-4.1.0
-tags: ['github',Agent Skills, Google Cloud, Artificial Intelligence]
+image: https://images.unsplash.com/photo-1622228389110-88e593d17a3f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgxMjM5ODF8&ixlib=rb-4.1.0
+tags: ['github',Agent Skills, Google Cloud, AI Agents]
 categories: ['github']
 ---
 
