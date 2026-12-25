@@ -1,9 +1,9 @@
 ---
 title: ui-ux-pro-max-skill
-date: 2026-12-24T22:53:18+08:00
+date: 2026-12-25T22:53:40+08:00
 draft: False
-image: https://images.unsplash.com/photo-1792588939457-6788e5296825?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgxMjM5ODF8&ixlib=rb-4.1.0
-tags: ['github',UI UX Design, AI Design System, Cross Platform Development]
+image: https://images.unsplash.com/photo-1643758579488-0dbdc4913ed9?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyMTAyOTh8&ixlib=rb-4.1.0
+tags: ['github',UI UX Design, AI Design Assistant, Design System Generation]
 categories: ['github']
 ---
 

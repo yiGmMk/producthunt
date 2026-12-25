@@ -1,9 +1,9 @@
 ---
 title: demolab
-date: 2026-12-24T22:53:34+08:00
+date: 2026-12-25T22:52:26+08:00
 draft: False
-image: https://images.unsplash.com/photo-1622228389110-88e593d17a3f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgxMjM5ODF8&ixlib=rb-4.1.0
-tags: ['github',Gemini, Agent Skills, AI Coding]
+image: https://images.unsplash.com/photo-1534794048419-48e110dca88e?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyMTAyOTh8&ixlib=rb-4.1.0
+tags: ['github',Gemini skills, AI coding agents, frontend design]
 categories: ['github']
 ---
 
