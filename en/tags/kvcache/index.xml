@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>KVCache on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/kvcache/</link>
+        <description>Recent content in KVCache on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Wed, 23 Dec 2026 23:01:30 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/kvcache/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>3FS</title>
+        <link>https://producthunt.programnotes.cn/en/p/3fs/</link>
+        <pubDate>Wed, 23 Dec 2026 23:01:30 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/3fs/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1667578181464-cd30fa0cec8f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwMzc5Nzl8&amp;ixlib=rb-4.1.0" alt="Featured image of post 3FS" /&gt;&lt;h1 id=&#34;deepseek-ai3fs&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/deepseek-ai/3FS&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;deepseek-ai/3FS&lt;/a&gt;
+&lt;/h1&gt;&lt;h1 id=&#34;fire-flyer-file-system-3fs&#34;&gt;Fire-Flyer File System (3FS)
+&lt;/h1&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;&lt;img src=&#34;https://img.shields.io/badge/LICENSE-MIT-blue.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;License&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;docs/3fs_paper.pdf&#34; &gt;&lt;img src=&#34;https://img.shields.io/badge/Paper-PDF-b31b1b.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Paper&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!NOTE]
+Compared with &lt;code&gt;main&lt;/code&gt;, this &lt;code&gt;vnext&lt;/code&gt; branch adds &lt;strong&gt;erasure coding (EC)&lt;/strong&gt; support and a dedicated &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/kvcache/lib/README.md&#34; &gt;KVCache client&lt;/a&gt;&lt;/strong&gt;. Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The Fire-Flyer File System (3FS) is a high-performance distributed file system designed to address the challenges of AI training and inference workloads. It leverages modern SSDs and RDMA networks to provide a shared storage layer that simplifies development of distributed applications. Key features and benefits of 3FS include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Performance and Usability&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Disaggregated Architecture&lt;/strong&gt;: Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes, enabling applications to access storage resources in a locality-oblivious manner.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Strong Consistency&lt;/strong&gt;: Implements Chain Replication with Apportioned Queries (CRAQ) for strong consistency, making application code simple and easy to reason about.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;File Interfaces&lt;/strong&gt;: Develops stateless metadata services backed by a transactional key-value store (e.g., FoundationDB). The file interface is well known and used everywhere. There is no need to learn a new storage API.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;High-Performance I/O Interfaces&lt;/strong&gt;: Provides FUSE and USRBIO (user-space ring-based I/O) interfaces, as well as native filesystem and blob clients for applications that need direct access without a FUSE mount.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Diverse Workloads&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Preparation&lt;/strong&gt;: Organizes outputs of data analytics pipelines into hierarchical directory structures and manages a large volume of intermediate outputs efficiently.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dataloaders&lt;/strong&gt;: Eliminates the need for prefetching or shuffling datasets by enabling random access to training samples across compute nodes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Checkpointing&lt;/strong&gt;: Supports high-throughput parallel checkpointing for large-scale training.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;KVCache for Inference&lt;/strong&gt;: Provides a cost-effective alternative to DRAM-based caching, offering high throughput and significantly larger capacity.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/3fs_architecture.png&#34; alt=&#34;3FS Architecture&#34; width=&#34;600&#34;&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;documentation&#34;&gt;Documentation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/3fs_paper.pdf&#34; &gt;3FS Paper (PDF)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/fs/README.md&#34; &gt;Native Filesystem Client&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/lib/py/README.md&#34; &gt;Python USRBIO and FUSE I/O Bindings&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/kvcache/lib/README.md&#34; &gt;KVCache Client SDK&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/blob_kv/README.md&#34; &gt;Blob KV Client&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/storage/chunk_engine/README.md&#34; &gt;Chunk Engine&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/hf3fs-webui/README.md&#34; &gt;WebUI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;src/client/trash_cli/README.md&#34; &gt;Trash CLI&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;hf3fs_utils/README.md&#34; &gt;hf3fs_cli Utilities&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;deploy/data_placement/README.md&#34; &gt;Data Placement&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docker/README.md&#34; &gt;Running 3FS Containers&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Additional component documentation can be found under &lt;code&gt;src/&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;performance&#34;&gt;Performance
+&lt;/h2&gt;&lt;h3 id=&#34;1-cluster-scale-bandwidth&#34;&gt;1. Cluster-scale bandwidth
+&lt;/h3&gt;&lt;p&gt;The following figure shows the cluster-wide read and write bandwidth over one day on a 240-node production 3FS cluster while post-training and evaluation jobs run concurrently. Each storage node is equipped with a 96-core CPU, 12×96GB DDR5 6400 MHz RAM, 20×30.72TB PCIe 5.0×4 SSDs, and 2×400Gbps RDMA NICs. Aggregate read bandwidth averages 0.96 TiB/s and peaks at 4.67 TiB/s, while aggregate write bandwidth averages 0.25 TiB/s and peaks at 3.23 TiB/s; every 20 minutes, write bandwidth bursts to around 3 TiB/s for about 6 seconds during checkpoint writes.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/cluster_scale_bandwidth.png&#34; alt=&#34;Cluster-scale read and write bandwidth over one day&#34; width=&#34;600&#34;&gt;
+&lt;/p&gt;
+&lt;p&gt;To benchmark a 3FS mount with fio, see the &lt;a class=&#34;link&#34; href=&#34;benchmarks/fio_usrbio/README.md&#34; &gt;USRBIO fio engine&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;2-kvcache&#34;&gt;2. KVCache
+&lt;/h3&gt;&lt;p&gt;KVCache is a technique used to optimize the LLM inference process. It avoids redundant computations by caching the key and value vectors of previous tokens in the decoder layers.&lt;/p&gt;
+&lt;p&gt;In our production LLM serving deployment, a dedicated 300-node 3FS instance stores ~100 PiB of KVCache. Over one day, it sustains an average aggregate read bandwidth of 6.3 TiB/s (peaking at 10.8 TiB/s) and an average write bandwidth of 530 GiB/s (peaking at 858 GiB/s) with a 14.7 ms median read latency per request. The large dedicated capacity maintains high KVCache hit rates (averaging ~95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro) and day-level TTLs (at least 2.7 days for API and 7.7 days for chatbot) across a full week.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/kvcache_bw_latency.png&#34; alt=&#34;KVCache aggregate read/write bandwidth and latency over one day&#34; width=&#34;600&#34;&gt;
+&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/kvcache_hit_ttl_week.png&#34; alt=&#34;KVCache hit rate and observed TTL lower bound over one week&#34; width=&#34;600&#34;&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;check-out-source-code&#34;&gt;Check out source code
+&lt;/h2&gt;&lt;p&gt;After cloning the repository, check out the submodules:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git submodule update --init --recursive
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;install-dependencies&#34;&gt;Install dependencies
+&lt;/h2&gt;&lt;p&gt;Target hosts require SSE4.2 and AVX2 on x86_64, or ARMv8-A with LSE on ARM64.&lt;/p&gt;
+&lt;h3 id=&#34;docker-build-environment-recommended&#34;&gt;Docker build environment (recommended)
+&lt;/h3&gt;&lt;p&gt;The repository includes a reproducible Ubuntu 24.04 build environment in &lt;code&gt;docker/Dockerfile.build-env&lt;/code&gt;. It provides clang-18/lld-18, CMake, Ninja, Meson, Rust 1.100.1, &lt;code&gt;uv&lt;/code&gt;, &lt;code&gt;nasm&lt;/code&gt;, and the system libraries required by 3FS and its third-party dependencies.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker run --rm -it -v &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$PWD&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;:/workspace -w /workspace 3fs-build-env:dev bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The Dockerfile supports &lt;code&gt;BASE_IMAGE&lt;/code&gt;, &lt;code&gt;RUSTUP_INIT_URL&lt;/code&gt;, &lt;code&gt;RUSTUP_DIST_SERVER&lt;/code&gt;, &lt;code&gt;RUSTUP_UPDATE_ROOT&lt;/code&gt;, &lt;code&gt;RUST_VERSION&lt;/code&gt;, &lt;code&gt;UV_RELEASE_URL&lt;/code&gt;, and &lt;code&gt;UV_VERSION&lt;/code&gt; build arguments (for example, to use a different base image or release mirror). Build-tree binaries embed &lt;code&gt;$ORIGIN&lt;/code&gt;-relative &lt;code&gt;RUNPATH&lt;/code&gt; entries (&lt;code&gt;CMAKE_BUILD_RPATH_USE_ORIGIN&lt;/code&gt;) for bundled &lt;code&gt;libfdb_c.so&lt;/code&gt; and &lt;code&gt;libjemalloc.so.2&lt;/code&gt;, but running container-built binaries directly on the host still requires compatible host glibc and system libraries (matching Ubuntu 24.04); otherwise run them inside the container or build natively.&lt;/p&gt;
+&lt;h3 id=&#34;native-prerequisites-ubuntu-2404&#34;&gt;Native prerequisites (Ubuntu 24.04)
+&lt;/h3&gt;&lt;p&gt;To build outside Docker, install the packages listed in &lt;a class=&#34;link&#34; href=&#34;docker/Dockerfile.build-env&#34; &gt;docker/Dockerfile.build-env&lt;/a&gt; (or equivalents for your distribution). Key requirements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Clang/LLVM 18 (&lt;code&gt;clang-18&lt;/code&gt;, &lt;code&gt;clang++-18&lt;/code&gt;, &lt;code&gt;lld-18&lt;/code&gt;, &lt;code&gt;g++&lt;/code&gt; for &lt;code&gt;libstdc++&lt;/code&gt;, plus &lt;code&gt;clang-format-18&lt;/code&gt;, &lt;code&gt;clang-tidy-18&lt;/code&gt;, &lt;code&gt;libclang-rt-18-dev&lt;/code&gt;, and &lt;code&gt;llvm-18&lt;/code&gt; for formatting, sanitizers, and coverage)&lt;/li&gt;
+&lt;li&gt;CMake 3.25+, Ninja or Unix Makefiles, Meson, &lt;code&gt;make&lt;/code&gt;, autotools (&lt;code&gt;autoconf&lt;/code&gt;, &lt;code&gt;automake&lt;/code&gt;, &lt;code&gt;libtool&lt;/code&gt;, &lt;code&gt;m4&lt;/code&gt;), pkg-config, Git, &lt;code&gt;python3-dev&lt;/code&gt;, and &lt;code&gt;nasm&lt;/code&gt; (on x86_64)&lt;/li&gt;
+&lt;li&gt;Rust 1.95+ (the build image uses Rust 1.100.1)&lt;/li&gt;
+&lt;li&gt;System libraries from &lt;code&gt;docker/Dockerfile.build-env&lt;/code&gt; (Boost, gflags, and glog are built from source by CMake, so their system packages are unnecessary)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;During configure, CMake automatically downloads the pinned Boost 1.83.0 archive and FoundationDB client package (plus &lt;code&gt;fdbserver&lt;/code&gt; and &lt;code&gt;fdbcli&lt;/code&gt; for test builds). For offline or mirrored builds, pass &lt;code&gt;-DHF3FS_BOOST_URL&lt;/code&gt; for Boost and &lt;code&gt;-DHF3FS_FDB_ROOT&lt;/code&gt; (local prefix) or &lt;code&gt;-DHF3FS_FDB_RELEASE_URL&lt;/code&gt; (mirror) for FoundationDB; see &lt;a class=&#34;link&#34; href=&#34;cmake/Boost.cmake&#34; &gt;cmake/Boost.cmake&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;cmake/FoundationDB.cmake&#34; &gt;cmake/FoundationDB.cmake&lt;/a&gt; for details. libfuse, Apache Arrow, and (if needed) libpqxx are also downloaded and compiled during the build.&lt;/p&gt;
+&lt;h2 id=&#34;build-3fs&#34;&gt;Build 3FS
+&lt;/h2&gt;&lt;p&gt;For a full &lt;code&gt;RelWithDebInfo&lt;/code&gt; build with tests enabled and 8 parallel jobs, plan for roughly &lt;strong&gt;32 GiB of RAM and 60 GiB of free disk space&lt;/strong&gt;. Check available resources with &lt;code&gt;free -h&lt;/code&gt; and &lt;code&gt;df -h .&lt;/code&gt;. Reduce &lt;code&gt;jobs&lt;/code&gt; if the host or container has less memory. Allow extra disk space for Docker images, caches and additional build presets.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nv&#34;&gt;jobs&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;8&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake -S . -B build &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;      -DCMAKE_CXX_COMPILER&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;clang++-18 -DCMAKE_C_COMPILER&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;clang-18 &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;      -DCMAKE_BUILD_TYPE&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;ON &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;      -DHF3FS_DEPENDENCY_BUILD_JOBS&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$jobs&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;      -DHF3FS_SHUFFLE_METHOD&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;g++10
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build -j &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$jobs&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The main build and nested dependency builds can run concurrently. If you run out of memory, set &lt;code&gt;jobs=4&lt;/code&gt; and rerun both CMake commands with the same &lt;code&gt;build/&lt;/code&gt; directory to reuse completed work. If you don&amp;rsquo;t need tests, add &lt;code&gt;-DBUILD_TESTING=OFF&lt;/code&gt; to the configure command to save disk space.&lt;/p&gt;
+&lt;p&gt;C++ component binaries are built under &lt;code&gt;build/bin/&lt;/code&gt; (&lt;code&gt;storage_main&lt;/code&gt;, &lt;code&gt;meta_main&lt;/code&gt;, &lt;code&gt;mgmtd_main&lt;/code&gt;, &lt;code&gt;admin_cli&lt;/code&gt;, &lt;code&gt;hf3fs_fuse_main&lt;/code&gt;, &lt;code&gt;hf3fs_fuse_ro_main&lt;/code&gt;, &lt;code&gt;gc_worker_main&lt;/code&gt;, &lt;code&gt;ec_worker_main&lt;/code&gt;, &lt;code&gt;meta_cache_directory_main&lt;/code&gt;, &lt;code&gt;monitor_collector_main&lt;/code&gt;), and Rust binaries (&lt;code&gt;hf3fs-webui&lt;/code&gt;, &lt;code&gt;trash_cli&lt;/code&gt;, &lt;code&gt;trash_cleaner&lt;/code&gt;) under &lt;code&gt;build/cargo-target/&amp;lt;profile&amp;gt;/&lt;/code&gt; (override with &lt;code&gt;-DHF3FS_CARGO_TARGET_DIR=&amp;lt;dir&amp;gt;&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;cmake --install build --prefix &amp;lt;dir&amp;gt;&lt;/code&gt; installs binaries, bundled &lt;code&gt;libjemalloc.so.2&lt;/code&gt;/&lt;code&gt;libfdb_c.so&lt;/code&gt;, and default configs into a dedicated prefix such as &lt;code&gt;/opt/hf3fs&lt;/code&gt; (default: &lt;code&gt;build/install&lt;/code&gt;; avoid &lt;code&gt;/usr&lt;/code&gt; or &lt;code&gt;/usr/local&lt;/code&gt; so bundled libraries and &lt;code&gt;fusermount3&lt;/code&gt; do not shadow system packages).&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;CMakePresets.json&#34; &gt;CMakePresets.json&lt;/a&gt; also defines &lt;code&gt;release&lt;/code&gt;, &lt;code&gt;dev&lt;/code&gt;, &lt;code&gt;asan&lt;/code&gt;, and &lt;code&gt;tsan&lt;/code&gt; Ninja presets that build under &lt;code&gt;build/&amp;lt;preset&amp;gt;&lt;/code&gt; (for example, &lt;code&gt;cmake --preset release -DHF3FS_DEPENDENCY_BUILD_JOBS=8 &amp;amp;&amp;amp; cmake --build --preset release -j 8&lt;/code&gt;). The &lt;code&gt;release&lt;/code&gt; preset sets &lt;code&gt;BUILD_TESTING=OFF&lt;/code&gt; (skipping tests and &lt;code&gt;fdbserver&lt;/code&gt;/&lt;code&gt;fdbcli&lt;/code&gt; downloads). The other presets enable tests by default.&lt;/p&gt;
+&lt;h3 id=&#34;cmake-options&#34;&gt;CMake options
+&lt;/h3&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;cmake/Options.cmake&#34; &gt;cmake/Options.cmake&lt;/a&gt; defines all project options (pass as &lt;code&gt;-DNAME=value&lt;/code&gt; at configure time). Common options:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;BUILD_TESTING=OFF&lt;/code&gt;: skip tests and test-only dependencies (enabled by default).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_BUILD_BENCHMARKS=ON&lt;/code&gt; / &lt;code&gt;HF3FS_BUILD_TOOLS=OFF&lt;/code&gt;: toggle microbenchmarks (&lt;code&gt;benchmarks/&lt;/code&gt;) and development tools (&lt;code&gt;tools/&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_DEPENDENCY_BUILD_JOBS=&amp;lt;n&amp;gt;&lt;/code&gt;: parallelism for nested dependency builds (defaults to CPU count capped at 48; Arrow also honors &lt;code&gt;HF3FS_ARROW_BUILD_JOBS&lt;/code&gt;, Cargo honors &lt;code&gt;CARGO_BUILD_JOBS&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_ENABLE_CLANG_TIDY=ON&lt;/code&gt; / &lt;code&gt;HF3FS_ENABLE_COVERAGE=ON&lt;/code&gt; / &lt;code&gt;HF3FS_ENABLE_FRAME_POINTER=ON&lt;/code&gt;: enable clang-tidy, coverage, or frame pointers (&lt;code&gt;perf record --call-graph fp&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_ENABLE_LTO=ON&lt;/code&gt;: enable IPO/ThinLTO for optimized 3FS targets without sanitizers (default &lt;code&gt;OFF&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_ENABLE_ASSERTIONS=AUTO|ON|OFF&lt;/code&gt;: control assertions (&lt;code&gt;AUTO&lt;/code&gt; enables them for &lt;code&gt;Debug&lt;/code&gt; and &lt;code&gt;FastDebug&lt;/code&gt; only).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_SANITIZER=OFF|ASAN|MSAN|UBSAN|TSAN&lt;/code&gt;: select a sanitizer (default &lt;code&gt;OFF&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_ALLOCATOR_MODE=DEFAULT|OVERRIDE|OVERRIDE_WITH_SIZE&lt;/code&gt;: configure the global C++ allocator (keep &lt;code&gt;DEFAULT&lt;/code&gt; for the C++ SDKs).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;HF3FS_ROCKSDB_PORTABLE=OFF&lt;/code&gt;: let RocksDB use &lt;code&gt;-march=native&lt;/code&gt; on x86_64 instead of portable builds.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache&lt;/code&gt;: enable optional &lt;code&gt;ccache&lt;/code&gt; caching.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;hf3fs_shuffle_method&#34;&gt;HF3FS_SHUFFLE_METHOD
+&lt;/h3&gt;&lt;p&gt;Binaries built with different implementations of &lt;code&gt;std::shuffle&lt;/code&gt; may be &lt;a class=&#34;link&#34; href=&#34;https://github.com/deepseek-ai/3FS/issues/368&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;incompatible&lt;/a&gt;. Set &lt;code&gt;HF3FS_SHUFFLE_METHOD&lt;/code&gt; to &lt;code&gt;g++10&lt;/code&gt; (the default), &lt;code&gt;g++11&lt;/code&gt;, or &lt;code&gt;stdshuffle&lt;/code&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;For existing clusters, match the shuffle algorithm used at deployment.&lt;/li&gt;
+&lt;li&gt;For new clusters, choose &lt;code&gt;g++10&lt;/code&gt; or &lt;code&gt;g++11&lt;/code&gt; and keep that choice for all future builds.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;build-component-runtime-images&#34;&gt;Build component runtime images
+&lt;/h3&gt;&lt;p&gt;For preset builds, use &lt;code&gt;build/&amp;lt;preset&amp;gt;&lt;/code&gt; (for example, &lt;code&gt;build/release&lt;/code&gt;) wherever the commands below use &lt;code&gt;build&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;To build all component runtime images from a native build on a host with Docker installed:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker/build-components.sh --build-dir build --tag dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Pass component names (see &lt;code&gt;docker/build-components.sh --help&lt;/code&gt;) to build a subset, and use &lt;code&gt;--base-image&lt;/code&gt;, &lt;code&gt;--registry&lt;/code&gt;, and &lt;code&gt;--push&lt;/code&gt; to customize the base image and publishing. For example, to build only &lt;code&gt;storage&lt;/code&gt; and &lt;code&gt;trash-cli&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker/build-components.sh --build-dir build --tag dev storage trash-cli
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If you built inside &lt;code&gt;docker/Dockerfile.build-env&lt;/code&gt; (which does not include a Docker CLI), collect the runtime files inside the build container first, then build the images on the Docker host (pass the same component names to both commands when building a subset):&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Inside the build container&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker/collect-runtime.sh --build-dir build --output runtime
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# On the Docker host&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker/build-components.sh --runtime-dir runtime --tag dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Each directory under &lt;a class=&#34;link&#34; href=&#34;docker/components&#34; &gt;docker/components&lt;/a&gt; contains one component&amp;rsquo;s &lt;code&gt;Dockerfile&lt;/code&gt;. &lt;a class=&#34;link&#34; href=&#34;docker/collect-runtime.sh&#34; &gt;docker/collect-runtime.sh&lt;/a&gt; installs the binaries, bundled libraries, and config templates into a runtime directory and strips debug sections from the installed executables and jemalloc (pass &lt;code&gt;--keep-debug&lt;/code&gt; to keep them, or set &lt;code&gt;STRIP&lt;/code&gt; to select a different strip executable). &lt;a class=&#34;link&#34; href=&#34;docker/build-components.sh&#34; &gt;docker/build-components.sh&lt;/a&gt; streams each component&amp;rsquo;s &lt;code&gt;Dockerfile&lt;/code&gt; and runtime files into &lt;code&gt;docker build&lt;/code&gt;; with &lt;code&gt;--runtime-dir&lt;/code&gt;, the build host requires only Bash, GNU tar, and Docker.&lt;/p&gt;
+&lt;h3 id=&#34;foundationdb-runtime-image&#34;&gt;FoundationDB runtime image
+&lt;/h3&gt;&lt;p&gt;The component images do not include FoundationDB. For containerized deployments, run the official &lt;a class=&#34;link&#34; href=&#34;https://hub.docker.com/r/foundationdb/foundationdb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;foundationdb/foundationdb&lt;/code&gt;&lt;/a&gt; image matching the version pinned in &lt;a class=&#34;link&#34; href=&#34;cmake/FoundationDB.cmake&#34; &gt;cmake/FoundationDB.cmake&lt;/a&gt; (&lt;code&gt;7.1.11&lt;/code&gt; on x86_64, &lt;code&gt;7.3.68&lt;/code&gt; on ARM64) as a dedicated container sharing the same &lt;code&gt;fdb.cluster&lt;/code&gt; file. See &lt;a class=&#34;link&#34; href=&#34;docker/README.md&#34; &gt;docker/README.md&lt;/a&gt; for container run flags and the &lt;a class=&#34;link&#34; href=&#34;docker/docker-compose.yml&#34; &gt;docker/docker-compose.yml&lt;/a&gt; template.&lt;/p&gt;
+&lt;h3 id=&#34;development-commands&#34;&gt;Development commands
+&lt;/h3&gt;&lt;p&gt;Tests are built by default (&lt;code&gt;BUILD_TESTING=ON&lt;/code&gt;). Integration and end-to-end suites may require RDMA, FoundationDB (&lt;code&gt;FDB_UNITTEST_CLUSTER&lt;/code&gt;; see &lt;code&gt;tests/scripts/fdb_loopback.sh&lt;/code&gt;), FUSE, &lt;code&gt;libjerasure2&lt;/code&gt;/&lt;code&gt;libgf-complete1t64&lt;/code&gt; (&lt;code&gt;test_erasure_coding&lt;/code&gt;), or a local PostgreSQL test database &lt;code&gt;hf3fs_test&lt;/code&gt; on &lt;code&gt;127.0.0.1:30432&lt;/code&gt; (&lt;code&gt;test_sql&lt;/code&gt;, &lt;code&gt;test_migration&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;Storage tests (&lt;code&gt;test_storage_store&lt;/code&gt; and other &lt;code&gt;test_storage*&lt;/code&gt; suites), &lt;code&gt;TestLibUring&lt;/code&gt; (&lt;code&gt;test_common&lt;/code&gt;), and integration suites that start storage services also require &lt;code&gt;io_uring&lt;/code&gt; (&lt;code&gt;sysctl kernel.io_uring_disabled=0&lt;/code&gt;). Docker&amp;rsquo;s default seccomp profile blocks &lt;code&gt;io_uring_setup&lt;/code&gt;, &lt;code&gt;io_uring_enter&lt;/code&gt;, and &lt;code&gt;io_uring_register&lt;/code&gt;; when running these tests in a container, use a custom seccomp profile allowing those syscalls, or pass &lt;code&gt;--security-opt seccomp=unconfined&lt;/code&gt; to a disposable test container (see &lt;a class=&#34;link&#34; href=&#34;docker/README.md&#34; &gt;docker/README.md&lt;/a&gt;).&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Build and run a single lightweight unit test (works inside the build container)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build --target test_monitor_collector -j &lt;span class=&#34;m&#34;&gt;8&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ctest --test-dir build --output-on-failure -R test_monitor_collector
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Run the full test suite (or use `ctest --preset dev` for a preset build)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ctest --test-dir build --output-on-failure
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Run Rust workspace tests (chunk_engine tests auto-raise soft nofile; pass `-- --test-threads=8` if the hard limit is low)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cargo &lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt; --workspace
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Build and test with AddressSanitizer or ThreadSanitizer presets&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --preset asan -DHF3FS_DEPENDENCY_BUILD_JOBS&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; cmake --build --preset asan -j &lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; ctest --preset asan
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --preset tsan -DHF3FS_DEPENDENCY_BUILD_JOBS&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; cmake --build --preset tsan -j &lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; ctest --preset tsan
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Format C++ code / check formatting (requires clang-format-18)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build --target format
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build --target check-format
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Run clang-tidy (requires clang-tidy-18)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build --target clang-tidy
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Regenerate default server configs under configs/&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cmake --build build --target dump-config -j &lt;span class=&#34;m&#34;&gt;8&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;configuration-and-deployment&#34;&gt;Configuration and deployment
+&lt;/h2&gt;&lt;p&gt;Choose a deployment guide or single-host demo:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;deploy/demo/fs/README.md&#34; &gt;Filesystem demo&lt;/a&gt;: mount 3FS with FUSE and try two file layouts.&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;deploy/demo/kvcache/README.md&#34; &gt;KVCache demo&lt;/a&gt;: write and read values with chain replication and erasure coding.&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docker/README.md&#34; &gt;Docker and Docker Compose&lt;/a&gt;: run component containers and the single-host &lt;a class=&#34;link&#34; href=&#34;docker/docker-compose.yml&#34; &gt;docker/docker-compose.yml&lt;/a&gt; demo.&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;deploy/systemd/README.md&#34; &gt;systemd deployment&lt;/a&gt;: bare-metal deployments managed by systemd.&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;deploy/grafana/README.md&#34; &gt;Grafana dashboards&lt;/a&gt; for monitoring servers and clients with ClickHouse.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;code&gt;dump-config&lt;/code&gt; target regenerates the full defaults in &lt;code&gt;configs/&lt;/code&gt;. See &lt;a class=&#34;link&#34; href=&#34;deploy/data_placement/README.md&#34; &gt;Data Placement&lt;/a&gt; for multi-host layouts, and initialize ClickHouse metric tables for &lt;code&gt;monitor_collector&lt;/code&gt; with &lt;a class=&#34;link&#34; href=&#34;deploy/sql/monitor_tables.sql&#34; &gt;deploy/sql/monitor_tables.sql&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;report-issues&#34;&gt;Report issues
+&lt;/h2&gt;&lt;p&gt;Please use the repository issue tracker to report bugs.&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;3FS is released under the &lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;MIT License&lt;/a&gt;.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>

@@ -1,0 +1,855 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>AI Agent Framework on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/ai-agent-framework/</link>
+        <description>Recent content in AI Agent Framework on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Sun, 20 Dec 2026 21:19:55 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/ai-agent-framework/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>knolo-core</title>
+        <link>https://producthunt.programnotes.cn/en/p/knolo-core/</link>
+        <pubDate>Sun, 20 Dec 2026 21:19:55 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/knolo-core/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1700049775359-6f53cd16114e?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3NzI3NDd8&amp;ixlib=rb-4.1.0" alt="Featured image of post knolo-core" /&gt;&lt;h1 id=&#34;hiveforensics-aiknolo-core&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/HiveForensics-AI/knolo-core&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;HiveForensics-AI/knolo-core&lt;/a&gt;
+&lt;/h1&gt;&lt;h1 id=&#34;knolo&#34;&gt;Knolo
+&lt;/h1&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/sponsors/HiveForensics-AI&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/badge/Sponsor-HiveForensics--AI-ea4aaa?logo=githubsponsors&amp;amp;logoColor=white&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Sponsor&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Knolo is the open framework AI agents use to share knowledge with one
+another: pack it into a portable Knowledge Image, pin it by digest, mount
+it locally, and prove what was used.&lt;/p&gt;
+&lt;p&gt;One agent packs knowledge into a file. Another agent mounts that file on
+its own machine. The pin is the digest. A query returns a receipt id and
+the state root. The receipt file stays on the machine that ran the query.
+It is an integrity check. It does not mean a claim is proven. The next
+agent checks the mounted image against its pin. Knolo does not call a
+model, and it does not run the agent. The short guide is
+&lt;a class=&#34;link&#34; href=&#34;docs/guides/agents-sharing-knowledge.md&#34; &gt;two agents sharing knowledge&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Knowledge should be an asset you can inspect, verify, migrate, and run—not opaque context trapped inside an application.&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;V6 · KAR · V5 Knowledge Images · V4 compatible · Local-first · Deterministic · Verifiable&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;current-release&#34;&gt;Current release
+&lt;/h2&gt;&lt;p&gt;This tree is Knolo 6.2.0. V6 adds &lt;a class=&#34;link&#34; href=&#34;docs/kar/README.md&#34; &gt;KAR&lt;/a&gt;: deterministic retrieval of a minimum evidence set from a V5 Knowledge Image and a Committed Evidence Graph. 6.1.0 adds &lt;a class=&#34;link&#34; href=&#34;docs/composition/README.md&#34; &gt;verifiable composition&lt;/a&gt;. 6.2.0 adds &lt;a class=&#34;link&#34; href=&#34;docs/cortex/README.md&#34; &gt;Knolo Cortex&lt;/a&gt;: bounded evidence retrieval with a verifiable trace. The host owns any model. Verification does not mean an answer is true. Lexical retrieval, V5 images, and V4 packs stay in place.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-ts&#34; data-lang=&#34;ts&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;createKarSession&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;evaluateKar&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;verifyKar&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;explainKarResult&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;createKarDossier&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;createKarCoverage&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;kr&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;@knolo/core/kar&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The root &lt;code&gt;@knolo/core&lt;/code&gt; entry does not load KAR. &lt;code&gt;@knolo/core/experimental/kar&lt;/code&gt; remains a compatibility entry for this cycle. &lt;code&gt;SATISFIED&lt;/code&gt; means the declared evidence requirements were met. It does not mean a claim is proven. &lt;code&gt;UNSATISFIED_EVIDENCE_REQUIREMENTS&lt;/code&gt; means those requirements were not met. It does not mean the claim is false.&lt;/p&gt;
+&lt;p&gt;Published &lt;code&gt;@knolo/core&lt;/code&gt; is &lt;code&gt;6.2.6&lt;/code&gt;. This tree&amp;rsquo;s core package file is &lt;code&gt;6.2.6&lt;/code&gt;. &lt;code&gt;6.2.1&lt;/code&gt; adds optional &lt;code&gt;textQuery&lt;/code&gt; plans: a kept term matches as a whole word. An EQL &lt;code&gt;SEARCH&lt;/code&gt; plan without &lt;code&gt;textQuery&lt;/code&gt; still requires every term as a substring, in object id order. &lt;code&gt;@knolo/langchain&lt;/code&gt;, &lt;code&gt;@knolo/llamaindex&lt;/code&gt;, &lt;code&gt;@knolo/semantic-ollama&lt;/code&gt;, and &lt;code&gt;create-knolo-app&lt;/code&gt; stay &lt;code&gt;6.2.1&lt;/code&gt; and depend on &lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.0.0&lt;/code&gt;. This tree&amp;rsquo;s &lt;code&gt;@knolo/cli&lt;/code&gt; package file is &lt;code&gt;6.2.12&lt;/code&gt; and depends on &lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.2.3&lt;/code&gt; and &lt;code&gt;@knolo/exchange&lt;/code&gt; &lt;code&gt;^0.1.1&lt;/code&gt;. npm &lt;code&gt;latest&lt;/code&gt; for the CLI is &lt;code&gt;6.2.12&lt;/code&gt;. &lt;code&gt;6.2.10&lt;/code&gt; includes &lt;code&gt;knolo persona&lt;/code&gt;, &lt;code&gt;knolo ask&lt;/code&gt;, and &lt;code&gt;knolo compose&lt;/code&gt;. &lt;code&gt;6.2.11&lt;/code&gt; adds &lt;code&gt;knolo receipt export&lt;/code&gt;, &lt;code&gt;knolo receipt verify&lt;/code&gt;, &lt;code&gt;knolo receipt cite&lt;/code&gt;, and &lt;code&gt;knolo outdated&lt;/code&gt;. &lt;code&gt;@knolo/cli@6.2.8&lt;/code&gt; has no &lt;code&gt;ask.mjs&lt;/code&gt; and no &lt;code&gt;--category&lt;/code&gt;. It includes &lt;code&gt;knolo kite&lt;/code&gt;, &lt;code&gt;knolo research verify&lt;/code&gt;, and &lt;code&gt;knolo exchange relay&lt;/code&gt;. &lt;code&gt;@knolo/cli@6.2.7&lt;/code&gt; includes &lt;code&gt;knolo kite&lt;/code&gt; and does not include research verify or the relay. &lt;code&gt;@knolo/cli@6.2.5&lt;/code&gt; does not include &lt;code&gt;knolo kite&lt;/code&gt;. npm &lt;code&gt;latest&lt;/code&gt; for &lt;code&gt;@knolo/exchange&lt;/code&gt; is &lt;code&gt;0.1.2&lt;/code&gt;. &lt;code&gt;@knolo/exchange@0.1.0&lt;/code&gt; has no relay. &lt;code&gt;@knolo/tools&lt;/code&gt; is &lt;code&gt;0.2.4&lt;/code&gt; and depends on &lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.2.3&lt;/code&gt;. &lt;code&gt;@knolo/tools@0.2.1&lt;/code&gt; has no KITE evaluate or verify tools. This tree&amp;rsquo;s &lt;code&gt;@knolo/mcp&lt;/code&gt; is &lt;code&gt;0.2.5&lt;/code&gt; and depends on &lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.2.1&lt;/code&gt; and &lt;code&gt;@knolo/tools&lt;/code&gt; &lt;code&gt;^0.2.2&lt;/code&gt;. npm &lt;code&gt;latest&lt;/code&gt; for MCP is &lt;code&gt;0.2.5&lt;/code&gt;. &lt;code&gt;@knolo/mcp@0.2.3&lt;/code&gt; has no KITE tools. &lt;code&gt;@knolo/ai-sdk&lt;/code&gt; is &lt;code&gt;0.1.2&lt;/code&gt; and depends on &lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.2.3&lt;/code&gt; and &lt;code&gt;@knolo/tools&lt;/code&gt; &lt;code&gt;^0.2.2&lt;/code&gt;. &lt;code&gt;@knolo/ai-sdk@0.1.0&lt;/code&gt; does not include the KITE host tools. npm &lt;code&gt;latest&lt;/code&gt; for &lt;code&gt;@knolo/box&lt;/code&gt; is &lt;code&gt;0.1.3&lt;/code&gt; and includes &lt;code&gt;export&lt;/code&gt;. &lt;code&gt;@knolo/box@0.1.1&lt;/code&gt; includes &lt;code&gt;ensure-fresh&lt;/code&gt; and has no &lt;code&gt;export&lt;/code&gt; command. &lt;code&gt;@knolo/code&lt;/code&gt; is &lt;code&gt;0.1.2&lt;/code&gt;. &lt;code&gt;@knolo/reflex&lt;/code&gt; stays &lt;code&gt;0.2.1&lt;/code&gt;. &lt;code&gt;@knolo/evidence-gate&lt;/code&gt; stays &lt;code&gt;0.1.1&lt;/code&gt;. Rust and the ICP canister stay &lt;code&gt;5.5.1&lt;/code&gt;. Rust evaluates public KAR V5 and replays a KITE certificate. It does not implement Cortex or composition. This tree&amp;rsquo;s Python package is &lt;code&gt;5.6.0&lt;/code&gt;. It evaluates and verifies public KAR V5 and replays a KITE certificate. It does not implement a pack builder, Cortex, or composition. The ICP canister does not implement KAR, Cortex, or composition. The bundled contracts, policy, and operations Domain Packs are &lt;code&gt;review-required&lt;/code&gt;. The local tag &lt;code&gt;v6.0.0&lt;/code&gt; stays on the 6.0.0 commit. The local tag &lt;code&gt;v6.1.0&lt;/code&gt; stays on the 6.1.0 commit. Do not republish these versions.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;description&lt;/code&gt; fields in this tree name the sharing job above. npm still shows the previous descriptions until a later publish.&lt;/p&gt;
+&lt;p&gt;Start with the &lt;a class=&#34;link&#34; href=&#34;docs/kar/README.md&#34; &gt;KAR guide&lt;/a&gt;, the &lt;a class=&#34;link&#34; href=&#34;docs/composition/README.md&#34; &gt;composition guide&lt;/a&gt;, the &lt;a class=&#34;link&#34; href=&#34;docs/cortex/README.md&#34; &gt;Cortex guide&lt;/a&gt;, the &lt;a class=&#34;link&#34; href=&#34;docs/releases/v6.2.0.md&#34; &gt;6.2.0 release notes&lt;/a&gt;, &lt;a class=&#34;link&#34; href=&#34;examples/kar-v6/README.md&#34; &gt;&lt;code&gt;examples/kar-v6&lt;/code&gt;&lt;/a&gt;, &lt;a class=&#34;link&#34; href=&#34;examples/kar-coverage/README.md&#34; &gt;&lt;code&gt;examples/kar-coverage&lt;/code&gt;&lt;/a&gt;, &lt;a class=&#34;link&#34; href=&#34;examples/composition-v1/README.md&#34; &gt;&lt;code&gt;examples/composition-v1&lt;/code&gt;&lt;/a&gt;, and &lt;a class=&#34;link&#34; href=&#34;examples/cortex-v1/README.md&#34; &gt;&lt;code&gt;examples/cortex-v1&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;the-opportunity&#34;&gt;The opportunity
+&lt;/h2&gt;&lt;p&gt;The next generation of AI products will compete on the quality and trustworthiness of their knowledge layer. Models may change quickly; durable value accumulates in the evidence, policies, retrieval behavior, runtime state, and operational history surrounding them.&lt;/p&gt;
+&lt;p&gt;Knolo provides a neutral substrate for that layer:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Portable knowledge&lt;/strong&gt; — package a knowledge base as a self-contained Knowledge Image rather than a proprietary database export.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verifiable state&lt;/strong&gt; — every V5 image has deterministic encodings, domain-separated SHA-256 roots, bounded sections, and a commit history.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Traceable answers&lt;/strong&gt; — preserve source, chunk, claim, citation, and evidence identity through retrieval and agent execution.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reproducible behavior&lt;/strong&gt; — use deterministic query plans, receipts, migration records, and runtime diagnostics to make results inspectable.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Composable infrastructure&lt;/strong&gt; — keep storage, verification, retrieval, policy, and agent execution separate so products can adopt only what they need.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This is the strategic thesis behind Knolo: a trusted knowledge runtime can become shared infrastructure beneath many AI applications, agents, and enterprise workflows.&lt;/p&gt;
+&lt;h2 id=&#34;why-knolo&#34;&gt;Why Knolo
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Conventional AI knowledge layer&lt;/th&gt;
+          &lt;th&gt;Knolo&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Context assembled opaquely at request time&lt;/td&gt;
+          &lt;td&gt;A mounted, inspectable Knowledge Image&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Retrieval changes with hidden indexes and environment state&lt;/td&gt;
+          &lt;td&gt;Deterministic plans, roots, and receipts&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Evidence is often discarded after generation&lt;/td&gt;
+          &lt;td&gt;Stable identities and provenance remain queryable&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Data is coupled to one application or vendor&lt;/td&gt;
+          &lt;td&gt;Portable artifacts with compatibility paths&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Audit is added after the product ships&lt;/td&gt;
+          &lt;td&gt;Verification and bounded validation are core contracts&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Runtime state is difficult to reproduce&lt;/td&gt;
+          &lt;td&gt;Immutable segments, commits, snapshots, and diagnostics&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Knolo does not try to be another model provider or another chat application. It is the knowledge and runtime foundation those products can build on.&lt;/p&gt;
+&lt;h2 id=&#34;what-exists-today&#34;&gt;What exists today
+&lt;/h2&gt;&lt;p&gt;The repository contains the V6 KAR surface on the V5 Knowledge Image foundation, alongside the unchanged V4 reference path.&lt;/p&gt;
+&lt;h3 id=&#34;knowledge-images&#34;&gt;Knowledge Images
+&lt;/h3&gt;&lt;p&gt;V5 defines a minimum verifiable container with:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;dual superblocks with generation-based recovery and an active commit pointer;&lt;/li&gt;
+&lt;li&gt;immutable object and event segments;&lt;/li&gt;
+&lt;li&gt;a commit record containing parent, object, event, view, schema, policy, runtime, and sequence roots;&lt;/li&gt;
+&lt;li&gt;per-section bounds and digests;&lt;/li&gt;
+&lt;li&gt;fail-closed validation for required sections, offsets, overlaps, duplicate sections, integer overflow, and digest mismatches;&lt;/li&gt;
+&lt;li&gt;forward-compatible handling of unknown optional sections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The result is a bounded byte artifact that can be mounted, inspected, verified, copied, and compared across runtimes. V5 &lt;code&gt;stateRoot&lt;/code&gt; identifies the image. KAR&amp;rsquo;s &lt;code&gt;knowledgeRoot&lt;/code&gt; is a different digest.&lt;/p&gt;
+&lt;h3 id=&#34;kar&#34;&gt;KAR
+&lt;/h3&gt;&lt;p&gt;KAR asks for the minimum applicable evidence set required to evaluate a proposition under a declared plan. Support, opposition, qualification, temporal applicability, and authority stay typed by that plan. The evaluation is replayable. It is not a ranked-passage search and it does not replace &lt;code&gt;query()&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;A Committed Evidence Graph is compiled from editable CEG Source. &lt;code&gt;compileCegSource()&lt;/code&gt; is the writer of those bytes. Authoring imports come from &lt;code&gt;@knolo/core/kar/authoring&lt;/code&gt;. A coverage report says which supplied evidence requirements are met, which are gaps, and which plans did not decide. The worked demos are &lt;a class=&#34;link&#34; href=&#34;examples/kar-v6/README.md&#34; &gt;&lt;code&gt;examples/kar-v6&lt;/code&gt;&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;examples/kar-coverage/README.md&#34; &gt;&lt;code&gt;examples/kar-coverage&lt;/code&gt;&lt;/a&gt;. Public vectors are &lt;a class=&#34;link&#34; href=&#34;conformance/kar/v1/README.md&#34; &gt;&lt;code&gt;conformance/kar/v1&lt;/code&gt;&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;conformance/kar/coverage-v1/README.md&#34; &gt;&lt;code&gt;conformance/kar/coverage-v1&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Contracts, policy, and operations Domain Packs can propose CEG Source. Their maturity is &lt;code&gt;review-required&lt;/code&gt; in &lt;a class=&#34;link&#34; href=&#34;domains/v6-catalog.json&#34; &gt;&lt;code&gt;domains/v6-catalog.json&lt;/code&gt;&lt;/a&gt;. Human review is still required before those proposals are treated as validated semantics. KAR evaluates an already committed graph either way.&lt;/p&gt;
+&lt;p&gt;Paper: &lt;a class=&#34;link&#34; href=&#34;https://www.researchgate.net/publication/415581037_KAR-1_Frontier-Constrained_Minimum_Evidence_Retrieval_over_Committed_Knowledge_Images_Deterministic_Support_Opposition_Qualification_Temporal_and_Authority_Frontiers_with_Replayable_Evidence_Certifica&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;KAR-1: Frontier-Constrained Minimum Evidence Retrieval over Committed Knowledge Images&lt;/a&gt; (preprint).&lt;/p&gt;
+&lt;h3 id=&#34;deterministic-contracts&#34;&gt;Deterministic contracts
+&lt;/h3&gt;&lt;p&gt;Rust and TypeScript share golden vectors for the core byte and root contracts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;deterministic CBOR encoding;&lt;/li&gt;
+&lt;li&gt;domain-separated &lt;code&gt;knolo:&amp;lt;domain&amp;gt;:v1&lt;/code&gt; SHA-256 digests;&lt;/li&gt;
+&lt;li&gt;object, event, commit, and state roots;&lt;/li&gt;
+&lt;li&gt;superblock selection and torn-write recovery;&lt;/li&gt;
+&lt;li&gt;section directory and digest validation;&lt;/li&gt;
+&lt;li&gt;migration receipts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;v4-migration&#34;&gt;V4 migration
+&lt;/h3&gt;&lt;p&gt;Existing V1–V4 artifacts remain readable. A V4 artifact can be verified first and then migrated deterministically into a V5 genesis image. The migration imports sources, chunks, claims, agents, and metadata; maps legacy block identifiers to stable evidence identities; and emits a receipt containing the source digest, destination root, and identity mappings.&lt;/p&gt;
+&lt;h3 id=&#34;read-only-runtime-foundation&#34;&gt;Read-only runtime foundation
+&lt;/h3&gt;&lt;p&gt;The current V5 kernel supports the primitives needed to build trustworthy knowledge products:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;content-addressed objects and immutable events;&lt;/li&gt;
+&lt;li&gt;snapshot readers with a single-writer concurrency profile;&lt;/li&gt;
+&lt;li&gt;bounded EQL query planning and deterministic result receipts;&lt;/li&gt;
+&lt;li&gt;query indexes and history;&lt;/li&gt;
+&lt;li&gt;policy evaluation, authority sessions, signed envelopes, and key rotation;&lt;/li&gt;
+&lt;li&gt;sync summaries, fast-forward exchange, merge planning, and replay;&lt;/li&gt;
+&lt;li&gt;durable agent runs with host-controlled execution boundaries;&lt;/li&gt;
+&lt;li&gt;runtime health and diagnostics;&lt;/li&gt;
+&lt;li&gt;a read-only Studio management snapshot contract, KIP-0026;&lt;/li&gt;
+&lt;li&gt;native Rust verification and migration foundations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Transactions, authority mutation workflows, network orchestration, model inference, and the Studio UI/service remain deliberate follow-on layers.&lt;/p&gt;
+&lt;h2 id=&#34;a-simple-architecture&#34;&gt;A simple architecture
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Sources, claims, agents, metadata
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       Build or migrate deterministically
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       ┌──────────────────────────┐
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       │     V5 Knowledge Image    │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       │ objects · events · commit │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       │ roots · policy · runtime  │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       └──────────────────────────┘
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          ▼          ▼          ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;       Verify      Query     CEG Source
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │   Committed Evidence Graph
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │         KAR
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          │          │          │
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          └──────────┼──────────┘
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                     ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;          Agents, products, dossiers, and Studio
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The boundary is intentional. Knolo owns the artifact, identity, evidence, roots, validation, deterministic planning, and bounded runtime state. Host applications own networking, credentials, model inference, external side effects, and deployment choices.&lt;/p&gt;
+&lt;h2 id=&#34;product-surface&#34;&gt;Product surface
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Layer&lt;/th&gt;
+          &lt;th&gt;Role&lt;/th&gt;
+          &lt;th&gt;Current path&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Knowledge artifact&lt;/td&gt;
+          &lt;td&gt;Portable sources, chunks, claims, agents, metadata, objects, and events&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Verification&lt;/td&gt;
+          &lt;td&gt;Container validation, roots, digests, receipts, and recovery&lt;/td&gt;
+          &lt;td&gt;TypeScript and Rust&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Retrieval&lt;/td&gt;
+          &lt;td&gt;Lexical V4 retrieval plus bounded V5 query planning and indexes&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;KAR&lt;/td&gt;
+          &lt;td&gt;Minimum evidence set under a declared plan&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core/kar&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;CEG authoring&lt;/td&gt;
+          &lt;td&gt;Compile CEG Source into a Committed Evidence Graph&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core/kar/authoring&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Domain Packs&lt;/td&gt;
+          &lt;td&gt;Review-required rules, vocabulary, and plan templates&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;domains/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Agent boundary&lt;/td&gt;
+          &lt;td&gt;Durable runs, evidence-aware context, policy, and authority primitives&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Evidence Gate&lt;/td&gt;
+          &lt;td&gt;Claim-level support, conflict, abstention, and offline certificate checks&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/evidence-gate&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Operations&lt;/td&gt;
+          &lt;td&gt;Health, diagnostics, Studio snapshot, sync, merge, and replay&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/core&lt;/code&gt; and &lt;code&gt;@knolo/cli&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Application integration&lt;/td&gt;
+          &lt;td&gt;LangChain, LlamaIndex, Python, ICP, and starter workspace paths&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;examples/&lt;/code&gt;, &lt;code&gt;packages/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Behavior packs&lt;/td&gt;
+          &lt;td&gt;Deterministic scoped procedures, constraints, context selection, and receipts&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;@knolo/reflex&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;quickstart&#34;&gt;Quickstart
+&lt;/h2&gt;&lt;h3 id=&#34;create-a-compatible-application&#34;&gt;Create a compatible application
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npx create-knolo-app my-knowledge-app
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; my-knowledge-app
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm install
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The starter workspace gives an application a V4-compatible retrieval path while leaving room to adopt V5 artifacts incrementally.&lt;/p&gt;
+&lt;h3 id=&#34;inspect-and-verify-a-v5-image&#34;&gt;Inspect and verify a V5 image
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run knolo -- v5 info ./dist/knowledge.v5
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run knolo -- v5 health ./dist/knowledge.v5
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run knolo -- v5 studio ./dist/knowledge.v5
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;discover-and-install-a-hub-pack&#34;&gt;Discover and install a Hub pack
+&lt;/h3&gt;&lt;p&gt;The CLI can discover published packs at the production Hub and install one
+only after verifying its manifest, Blob bytes, digest, size, and local V4/V5
+Knowledge Image structure:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm install -g @knolo/cli
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo search &lt;span class=&#34;s2&#34;&gt;&amp;#34;refund policy&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo info acme/refund-policy
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo add acme/refund-policy@1.2.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo ask &lt;span class=&#34;s2&#34;&gt;&amp;#34;what is the refund window?&amp;#34;&lt;/span&gt; --model llama3.2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;knolo search&lt;/code&gt; reads the pack list with this rule. &lt;code&gt;knolo skill list&lt;/code&gt; and
+&lt;code&gt;knolo skill search&lt;/code&gt; use the same rule for skills. Skill search filters the
+combined catalog on this machine and does not send the query.&lt;/p&gt;
+&lt;p&gt;Reads GET /api/v1/packs one page at a time. Each request sends limit=100
+and the same filters. When the response includes nextCursor, the next
+request sends that value as cursor. The command stops when nextCursor is
+absent, null, or empty. A registry that omits nextCursor returns that
+single response. At most 100 pages are read. A longer catalog exits with
+an error and does not print a partial list. A 400 invalid_cursor does the
+same. Retry the command. A cursor is only valid with the same filters and
+sort as the request that produced it.&lt;/p&gt;
+&lt;p&gt;Reads GET /api/v1/skills one page at a time. Each request sends limit=100
+and the same filters. When the response includes nextCursor, the next
+request sends that value as cursor. The command stops when nextCursor is
+absent, null, or empty. A registry that omits nextCursor returns that
+single response. At most 100 pages are read. A longer catalog exits with
+an error and does not print a partial list. A 400 invalid_cursor does the
+same. Retry the command. A cursor is only valid with the same filters and
+sort as the request that produced it.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;knolo ask&lt;/code&gt; grounds that model in Hub excerpts. The model is the engine you
+already run: Ollama by default at &lt;code&gt;http://127.0.0.1:11434/v1&lt;/code&gt;, or any
+OpenAI-compatible endpoint in &lt;code&gt;KNOLO_MODEL_BASE_URL&lt;/code&gt; (a cloud gateway such as
+&lt;code&gt;https://api.x.ai/v1&lt;/code&gt; included). The model key stays in &lt;code&gt;KNOLO_MODEL_API_KEY&lt;/code&gt;
+and is not sent to Hub. &lt;code&gt;--evidence&lt;/code&gt; prints the cited excerpts and skips the
+model.&lt;/p&gt;
+&lt;p&gt;Installs are content-addressed and recorded in &lt;code&gt;knolo.lock.json&lt;/code&gt;. Use
+&lt;code&gt;KNOLO_HUB_URL&lt;/code&gt; or &lt;code&gt;--registry&lt;/code&gt; when testing a local or partner Hub.&lt;/p&gt;
+&lt;p&gt;Hub write APIs accept dashboard &lt;code&gt;kno_…&lt;/code&gt; tokens with the required
+&lt;code&gt;Authorization: Bearer kno_…&lt;/code&gt; header. &lt;code&gt;knolo login&lt;/code&gt; stores the raw secret
+locally; GitHub sign-in is needed only to mint a token at
+&lt;a class=&#34;link&#34; href=&#34;https://hub.knolo.dev/dashboard/tokens&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://hub.knolo.dev/dashboard/tokens&lt;/a&gt;. &lt;code&gt;knolo publish&lt;/code&gt; uses that token to ask
+Hub for a public Blob PUT grant, uploads bytes to the grant URL (never with
+the &lt;code&gt;kno_…&lt;/code&gt; token), then completes with the public pack URL. Do not set
+&lt;code&gt;PACKS_READ_WRITE_TOKEN&lt;/code&gt; in the CLI — that is Hub’s store secret.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo login --token kno_…
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo publish ./dist/knowledge.knolo --slug refund-policy &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  --version 1.2.0 --license Apache-2.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;knolo yank acme/refund-policy@1.2.0
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The CLI uses pathname &lt;code&gt;sha256/&amp;lt;64-lowercase-hex&amp;gt;.knolo&lt;/code&gt;. It rejects private
+Blob hosts because Hub verification must fetch the artifact. It never sends
+the &lt;code&gt;kno_…&lt;/code&gt; token to Blob, in query strings, cookies, or pack bytes. A 401
+normally means the &lt;code&gt;Bearer&lt;/code&gt; word is missing or the token was revoked—not that
+Hub requires a GitHub browser session. To smoke-test the stored credential,
+use:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -sS -H &lt;span class=&#34;s2&#34;&gt;&amp;#34;Authorization: Bearer kno_…&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -H &lt;span class=&#34;s2&#34;&gt;&amp;#34;Accept: application/json&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  https://hub.knolo.dev/api/v1/account
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;POST /api/v1/tokens&lt;/code&gt; is not a CLI login endpoint; it is dashboard/session
+token minting only.&lt;/p&gt;
+&lt;h3 id=&#34;serve-a-pinned-image-over-mcp&#34;&gt;Serve a pinned image over MCP
+&lt;/h3&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;packages/mcp/README.md&#34; &gt;&lt;code&gt;@knolo/mcp&lt;/code&gt;&lt;/a&gt; is a read-only stdio MCP server for a
+pinned V5 Knowledge Image. Pin the image and write &lt;code&gt;knolo-mcp.json&lt;/code&gt; as shown
+in &lt;a class=&#34;link&#34; href=&#34;packages/mcp/llms-install.md&#34; &gt;llms-install.md&lt;/a&gt;, then register the server
+with Claude Code:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;claude mcp add knolo -- npx -y @knolo/mcp@0.2.5 --config /absolute/knolo-mcp.json
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;claude mcp list&lt;/code&gt; shows the server. Claude Desktop, Cursor, VS Code, and other
+clients are in the &lt;a class=&#34;link&#34; href=&#34;packages/mcp/README.md#clients&#34; &gt;MCP package guide&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;use-the-v5-kernel-directly&#34;&gt;Use the V5 kernel directly
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-ts&#34; data-lang=&#34;ts&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;migrateV4ToV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;mountKnowledgeImageV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;verifyKnowledgeImageV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;kr&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;@knolo/core&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;const&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;receipt&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;migrateV4ToV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;v4Bytes&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;const&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;verification&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;verifyKnowledgeImageV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;const&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;mounted&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;mountKnowledgeImageV5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;console&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;log&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;({&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;verified&lt;/span&gt;: &lt;span class=&#34;kt&#34;&gt;verification.valid&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;stateRoot&lt;/span&gt;: &lt;span class=&#34;kt&#34;&gt;mounted.commit.stateRoot&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nx&#34;&gt;migratedFrom&lt;/span&gt;: &lt;span class=&#34;kt&#34;&gt;receipt.sourceDigest&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;});&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The V5 APIs are additive. Existing V4 retrieval APIs and behavior remain the compatibility default for ordinary search.&lt;/p&gt;
+&lt;h3 id=&#34;evaluate-a-committed-graph-with-kar&#34;&gt;Evaluate a committed graph with KAR
+&lt;/h3&gt;&lt;p&gt;From a checkout:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run build --workspace @knolo/core
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;node examples/kar-v6/run.mjs
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;knolo kar demo&lt;/code&gt; runs the same script. &lt;code&gt;knolo kar conformance&lt;/code&gt; checks the public vectors. The &lt;a class=&#34;link&#34; href=&#34;docs/kar/quickstart.md&#34; &gt;KAR quickstart&lt;/a&gt; covers the session, the dossier, and verification.&lt;/p&gt;
+&lt;h3 id=&#34;add-deterministic-behavior-with-reflex&#34;&gt;Add deterministic behavior with Reflex
+&lt;/h3&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;packages/reflex/README.md&#34; &gt;&lt;code&gt;@knolo/reflex&lt;/code&gt;&lt;/a&gt; is a separate public package for
+building and running verifiable behavior packs above &lt;code&gt;@knolo/core&lt;/code&gt;. Reflex
+packs contain scoped atoms, procedures, constraints, and renderable bundles.
+At runtime, Reflex selects bounded context for a request and returns a receipt
+with the selected IDs, roots, and token accounting. Model inference remains
+under the host application&amp;rsquo;s control.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm install @knolo/reflex @knolo/core
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-ts&#34; data-lang=&#34;ts&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;openReflexSessionV1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;selectReflexContextV1&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;kr&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;@knolo/reflex&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;const&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;session&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;openReflexSessionV1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;packBytes&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;kr&#34;&gt;namespace&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;support&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;});&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;const&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;selection&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;selectReflexContextV1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;session&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;account recovery provider&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;selection&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;disposition&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;===&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;ready&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;c1&#34;&gt;// Give selection.context to the model and retain selection.receipt.
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The package is independently versioned as &lt;code&gt;0.2.0&lt;/code&gt;, compatible with
+&lt;code&gt;@knolo/core&lt;/code&gt; &lt;code&gt;^6.0.0&lt;/code&gt;, and includes an optional adapter for a local Ollama
+server. See the &lt;a class=&#34;link&#34; href=&#34;packages/reflex/README.md&#34; &gt;Reflex package guide&lt;/a&gt; for the CLI,
+verification, evaluation, optimization, distillation, and security details.&lt;/p&gt;
+&lt;p&gt;The current Reflex 0.2 development line adds frozen teacher provenance,
+behavior-signature clusters, calibrated MRS selection, offline Pareto frontiers,
+and a split-aware benchmark harness. These additions remain experimental until
+the larger frozen evaluation set, conformance review, and release gates are
+complete.&lt;/p&gt;
+&lt;h2 id=&#34;trust-and-engineering-proof&#34;&gt;Trust and engineering proof
+&lt;/h2&gt;&lt;p&gt;Knolo’s trust model is expressed in executable contracts rather than marketing language. Run the repository checks locally:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm ci
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run release:check
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm &lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npm run trustbench:test
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cargo &lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt; --manifest-path packages/core-rust/Cargo.toml
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The release check covers TypeScript build and tests, CLI compatibility, Rust tests, conformance fixtures, documentation formatting, and the V5 verification path. Cross-runtime fixtures are maintained under &lt;a class=&#34;link&#34; href=&#34;conformance/v5/README.md&#34; &gt;&lt;code&gt;conformance/v5&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Corruption is treated as a normal operating condition to test: truncation, invalid offsets, overlapping or duplicate sections, malformed required sections, invalid generations, oversized declarations, and digest mismatches must fail closed. Unknown optional sections are accepted for forward compatibility.&lt;/p&gt;
+&lt;h2 id=&#34;built-for-more-than-one-runtime&#34;&gt;Built for more than one runtime
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Runtime&lt;/th&gt;
+          &lt;th&gt;Role&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;TypeScript&lt;/td&gt;
+          &lt;td&gt;V4 reference implementation and complete V5 foundation APIs&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Rust&lt;/td&gt;
+          &lt;td&gt;Native V5 byte contracts, verification, migration, and future embedded kernel&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Python&lt;/td&gt;
+          &lt;td&gt;Read-only V5 verifier/query, public KAR V5, and KITE certificate replay&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Internet Computer&lt;/td&gt;
+          &lt;td&gt;Legacy compatibility profile with a synchronized Rust template&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;LangChain / LlamaIndex&lt;/td&gt;
+          &lt;td&gt;Adapter examples for application adoption&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;CLI&lt;/td&gt;
+          &lt;td&gt;Human and automation entry point for artifact inspection and diagnostics&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The architecture is host-neutral: an agent can use Knolo as its knowledge substrate regardless of which model, orchestration framework, deployment target, or UI surrounds it.&lt;/p&gt;
+&lt;h2 id=&#34;who-it-is-for&#34;&gt;Who it is for
+&lt;/h2&gt;&lt;p&gt;Knolo is designed for teams building:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;enterprise knowledge systems where every answer needs evidence and provenance;&lt;/li&gt;
+&lt;li&gt;private, on-device, edge, or offline AI where data must remain portable;&lt;/li&gt;
+&lt;li&gt;agent runtimes that need durable state without surrendering control to a hosted black box;&lt;/li&gt;
+&lt;li&gt;regulated workflows that require deterministic exports, verification, and migration records;&lt;/li&gt;
+&lt;li&gt;multi-product platforms that want one knowledge asset shared across applications and runtimes;&lt;/li&gt;
+&lt;li&gt;AI infrastructure products whose differentiation depends on trust, not only model output.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;roadmap&#34;&gt;Roadmap
+&lt;/h2&gt;&lt;p&gt;The active roadmap is maintained in &lt;a class=&#34;link&#34; href=&#34;docs/ROADMAP.md&#34; &gt;&lt;code&gt;docs/ROADMAP.md&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;delivered-foundation&#34;&gt;Delivered foundation
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;V5 container, roots, deterministic encoding, and fail-closed validation;&lt;/li&gt;
+&lt;li&gt;V1–V4 migration with deterministic receipts;&lt;/li&gt;
+&lt;li&gt;shared Rust/TypeScript conformance vectors;&lt;/li&gt;
+&lt;li&gt;read-only retrieval, indexes, history, policy, authority, key rotation, sync, merge, replay, and durable runs;&lt;/li&gt;
+&lt;li&gt;runtime diagnostics and the KIP-0026 Studio snapshot;&lt;/li&gt;
+&lt;li&gt;CLI inspection, health, and Studio management commands;&lt;/li&gt;
+&lt;li&gt;preserved V4 compatibility;&lt;/li&gt;
+&lt;li&gt;KAR evaluation, explanation, verification, Evidence Dossiers, and evidence coverage reports;&lt;/li&gt;
+&lt;li&gt;CEG Source compilation and public KAR conformance vectors;&lt;/li&gt;
+&lt;li&gt;offline composition records, bounded excerpts, and Ed25519 attestation envelopes;&lt;/li&gt;
+&lt;li&gt;contracts, policy, and operations Domain Packs at maturity &lt;code&gt;review-required&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;still-ahead&#34;&gt;Still ahead
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;publish &lt;code&gt;6.1.0&lt;/code&gt; and run the registry smoke;&lt;/li&gt;
+&lt;li&gt;human validation before a Domain Pack is treated as validated;&lt;/li&gt;
+&lt;li&gt;KAR on the ICP canister, which stays at &lt;code&gt;5.5.1&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;host-owned extensions for model providers and external tools.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;V5 remains the portable image and verification layer. V6 adds KAR on that layer. Domain Pack extraction is not a validated automatic semantic layer.&lt;/p&gt;
+&lt;h2 id=&#34;documentation&#34;&gt;Documentation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/README.md&#34; &gt;Documentation index&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/kar/README.md&#34; &gt;KAR&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/kar/quickstart.md&#34; &gt;KAR quickstart&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/releases/v6.2.0.md&#34; &gt;Knolo 6.2.0 release notes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/releases/v6.1.0.md&#34; &gt;Knolo 6.1.0 release notes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/cortex/README.md&#34; &gt;Cortex&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/releases/v6.0.0.md&#34; &gt;Knolo 6.0.0 release notes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/composition/README.md&#34; &gt;Composition&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/ROADMAP.md&#34; &gt;V5 roadmap&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/RELEASE.md&#34; &gt;V5 release guide&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/VQF1_FORMAT_FREEZE.md&#34; &gt;VQF-1 format freeze boundary&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/VQF1_LEXICAL_STATUS.md&#34; &gt;VQF-1 lexical status&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/VQF1_NEXT_PHASES.md&#34; &gt;VQF-1 phase handoff&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;spec/README.md&#34; &gt;V5 specification index&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;packages/core/README.md&#34; &gt;TypeScript core&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;packages/cli/README.md&#34; &gt;CLI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;packages/core-rust/README.md&#34; &gt;Rust kernel&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;conformance/README.md&#34; &gt;Conformance fixtures&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;examples/langchain-basic/README.md&#34; &gt;Examples&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;docs/README.md&#34; &gt;Architecture and design materials&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;repository-layout&#34;&gt;Repository layout
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/core/       TypeScript runtime, including `@knolo/core/kar`, `@knolo/core/composition`, and `@knolo/core/cortex`
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/core-rust/  Native Rust V5 kernel and verifier (5.5.1), including public KAR V5 evaluate/verify. No Cortex, authoring, coverage, or composition
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/cli/        Knolo command-line interface, including `knolo kar`, `knolo compose`, and `knolo cortex`
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/core-python/ Python V5 verifier/query package (5.6.0), including public KAR V5 evaluate/verify and KITE certificate replay. No pack builder, Cortex, or composition
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/icp-canister/ Internet Computer compatibility package (5.5.1, no KAR or Cortex)
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/mcp/        `@knolo/mcp` read-only stdio MCP server for a pinned Knowledge Image (0.2.5)
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;packages/reflex/     `@knolo/reflex` verifiable behavior packs (0.2.1)
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;domains/             Review-required Domain Packs
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;examples/kar-v6/     Redistributable KAR demos
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;examples/cortex-v1/  Cortex find / abstain / verify demo
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;examples/            Framework and product integration examples
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;spec/                KIP contracts, including KAR-1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;conformance/kar/v1/  Public KAR vectors
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;conformance/kar/coverage-v1/  Evidence coverage vectors
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;conformance/composition/v1/  Composition and attestation vectors
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;conformance/cortex/v1/  Cortex trace vectors
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;conformance/         Cross-runtime fixtures and acceptance tests
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docs/kar/            KAR, CEG, dossiers, and the V6 release notes
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docs/composition/    Offline composition and attestation
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docs/cortex/         Knolo Cortex reasoned evidence retrieval
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;status-and-contribution&#34;&gt;Status and contribution
+&lt;/h2&gt;&lt;p&gt;Knolo 6.2.0 is the product line in this repository. V5 Knowledge Images remain the evidence container. V4 retrieval remains the compatibility path for ordinary search. KAR semantics stay &lt;code&gt;kar-1-research-1&lt;/code&gt;. Composition cites those artifacts and does not change their roots. Cortex retrieves over them and does not change their roots. Domain Packs stay review-required until a person validates them.&lt;/p&gt;
+&lt;p&gt;Before opening a change, read &lt;a class=&#34;link&#34; href=&#34;CONTRIBUTING.md&#34; &gt;CONTRIBUTING.md&lt;/a&gt;, then run the relevant package tests and &lt;code&gt;npm run release:check&lt;/code&gt;. Changes to byte formats, digest domains, identity rules, or required sections must include updated specification text and cross-runtime fixtures.&lt;/p&gt;
+&lt;h2 id=&#34;sponsor-knolo&#34;&gt;Sponsor Knolo
+&lt;/h2&gt;&lt;p&gt;Knolo is open source under Apache-2.0, built under Hive Forensics AI Inc. Corp R&amp;amp;D. Sponsorship funds ongoing maintenance, security fixes, Knolo Hub, and documentation.&lt;/p&gt;
+&lt;p&gt;Sponsor through GitHub Sponsors: &lt;a class=&#34;link&#34; href=&#34;https://github.com/sponsors/HiveForensics-AI&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://github.com/sponsors/HiveForensics-AI&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Tiers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Supporter, $5 a month&lt;/li&gt;
+&lt;li&gt;Backer, $25 a month: your name in this README&lt;/li&gt;
+&lt;li&gt;Company, $250 a month: your logo on knolo.dev and in this README&lt;/li&gt;
+&lt;li&gt;Partner, $1,000 a month: logo placement plus issue priority (sponsor issues are triaged first; this is not a commitment to ship specific features)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;sponsors&#34;&gt;Sponsors
+&lt;/h3&gt;&lt;p&gt;Partners: (your logo here)
+Companies: (your logo here)
+Backers: (your name here)&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;See &lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;&lt;code&gt;LICENSE&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>e2e</title>
+        <link>https://producthunt.programnotes.cn/en/p/e2e/</link>
+        <pubDate>Tue, 06 Oct 2026 22:13:32 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/e2e/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1593429978083-45632b61d842?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTEyOTU5ODl8&amp;ixlib=rb-4.1.0" alt="Featured image of post e2e" /&gt;&lt;h1 id=&#34;tester-armye2e&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/tester-army/e2e&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;tester-army/e2e&lt;/a&gt;
+&lt;/h1&gt;&lt;p&gt;&lt;a href=&#34;https://tester.army/e2e?utm_source=e2e&amp;utm_medium=github&amp;utm_campaign=readme_banner&#34;&gt;&lt;img src=&#34;./.github/assets/readme-banner.png&#34; alt=&#34;e2e, the open source AI testing framework by TesterArmy&#34; width=&#34;100%&#34; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;a href=&#34;https://tester.army?utm_source=e2e&amp;utm_medium=github&amp;utm_campaign=readme_badge&#34;&gt;&lt;img alt=&#34;Made by TesterArmy&#34; src=&#34;./.github/assets/made-by-testerarmy.svg&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://www.npmjs.com/package/e2e&#34;&gt;&lt;img alt=&#34;npm version&#34; src=&#34;https://img.shields.io/npm/v/e2e.svg?style=for-the-badge&amp;labelColor=000000&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;./LICENSE&#34;&gt;&lt;img alt=&#34;License: Apache-2.0&#34; src=&#34;https://img.shields.io/badge/license-Apache--2.0-green.svg?style=for-the-badge&amp;labelColor=000000&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://tester.army/discord&#34;&gt;&lt;img alt=&#34;Join the community on Discord&#34; src=&#34;https://img.shields.io/badge/Join%20the%20community-5865F2.svg?style=for-the-badge&amp;logo=discord&amp;logoColor=white&amp;labelColor=000000&#34; /&gt;&lt;/a&gt;
+&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;a href=&#34;https://www.star-history.com/tester-army/e2e&#34;&gt;&lt;picture&gt;&lt;source media=&#34;(prefers-color-scheme: dark)&#34; srcset=&#34;https://api.star-history.com/badge?repo=tester-army/e2e&amp;type=trending&amp;theme=dark&#34; /&gt;&lt;img alt=&#34;GitHub Trending Repository of the Day&#34; src=&#34;https://api.star-history.com/badge?repo=tester-army/e2e&amp;type=trending&#34; /&gt;&lt;/picture&gt;&lt;/a&gt;
+&lt;/p&gt;
+&lt;h1 id=&#34;e2e&#34;&gt;e2e
+&lt;/h1&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://tester.army/e2e?utm_source=e2e&amp;amp;utm_medium=github&amp;amp;utm_campaign=readme_intro&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;e2e&lt;/a&gt; is an end-to-end testing framework for web and mobile apps. Describe a goal in natural language and an agent drives the app to reach it. Check the result with locators and assertions in the same test.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-ts&#34; data-lang=&#34;ts&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;// tests/checkout.e2e.ts
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kr&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;test&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;expect&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;kr&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;e2e&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;test&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;a member upgrades to Pro&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kr&#34;&gt;async&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;({&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;app&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;agent&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;screen&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;})&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;app&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;open&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;/settings/billing&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;agent&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;act&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;upgrade the workspace to the Pro plan&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;agent&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;assert&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;the invoice preview shows a prorated amount&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;k&#34;&gt;await&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;expect&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;screen&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;getByRole&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;status&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)).&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;toContainText&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;Pro&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;});&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;An agent step that a later assertion verifies records its actions, and the
+next run replays them with no model calls until the app changes. Tests
+without agent steps need no model. Bring your own subscription, API key, or
+local model.&lt;/p&gt;
+&lt;h2 id=&#34;quick-start&#34;&gt;Quick start
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;npx e2e init
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;init&lt;/code&gt; asks for an engine, web or mobile, and a model provider, then writes a
+config and an example test. The
+&lt;a class=&#34;link&#34; href=&#34;https://e2e.tester.army/docs/quickstart&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;quickstart&lt;/a&gt; covers the rest.&lt;/p&gt;
+&lt;p&gt;To see a finished setup in your stack, open
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/tester-army/e2e/tree/main/examples&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;examples/&lt;/code&gt;&lt;/a&gt;:
+Vite, Next.js, Expo, and SwiftUI, each a standalone project with a passing
+suite.&lt;/p&gt;
+&lt;h2 id=&#34;packages&#34;&gt;Packages
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Package&lt;/th&gt;
+          &lt;th&gt;What it does&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/e2e&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;e2e&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;The SDK, runner, and CLI.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/@e2e-dev/web&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/web&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;Browser engine: Chromium, Firefox, and WebKit through Playwright.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/@e2e-dev/mobile&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/mobile&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;iOS and Android engine: simulators and emulators through agent-device.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/@e2e-dev/github&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/github&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;Reporter that posts results as a pull request comment.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/@e2e-dev/kernel&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/kernel&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;Kernel hosted browsers for the web engine.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.npmjs.com/package/@e2e-dev/eas&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/eas&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;EAS Simulators hosted iOS simulators and Android emulators for the mobile engine.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://e2e.tester.army/docs/decision-models&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;code&gt;@e2e-dev/decision&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;Decision-model executors for bounded semantic actions and assertions.&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;documentation&#34;&gt;Documentation
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://e2e.tester.army/docs&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;e2e.tester.army/docs&lt;/a&gt;. The &lt;code&gt;e2e&lt;/code&gt; package ships
+every page, so coding agents can read them offline in &lt;code&gt;node_modules/e2e/docs&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;contributing&#34;&gt;Contributing
+&lt;/h2&gt;&lt;p&gt;See &lt;a class=&#34;link&#34; href=&#34;./CONTRIBUTING.md&#34; &gt;CONTRIBUTING.md&lt;/a&gt;. Questions go to
+&lt;a class=&#34;link&#34; href=&#34;https://tester.army/discord&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Discord&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;security&#34;&gt;Security
+&lt;/h2&gt;&lt;p&gt;Please don&amp;rsquo;t open public issues for security vulnerabilities. Follow
+&lt;a class=&#34;link&#34; href=&#34;./SECURITY.md&#34; &gt;SECURITY.md&lt;/a&gt; and report them to
+&lt;a class=&#34;link&#34; href=&#34;mailto:security@tester.army&#34; &gt;security@tester.army&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;telemetry&#34;&gt;Telemetry
+&lt;/h2&gt;&lt;p&gt;The CLI sends anonymous usage data, such as which commands and engines run and
+where runs fail, but no test content, app content, or credentials. Opt out with
+&lt;code&gt;npx e2e telemetry disable&lt;/code&gt; or &lt;code&gt;E2E_TELEMETRY_DISABLED=1&lt;/code&gt;.
+&lt;a class=&#34;link&#34; href=&#34;https://e2e.tester.army/docs/telemetry&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Telemetry&lt;/a&gt; lists every field.&lt;/p&gt;
+&lt;h2 id=&#34;status&#34;&gt;Status
+&lt;/h2&gt;&lt;blockquote&gt;
+&lt;p&gt;[!NOTE]
+e2e is in active development on the way to 1.0. APIs and config can still
+change between minor releases.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;made-by-testerarmy&#34;&gt;Made by TesterArmy
+&lt;/h2&gt;&lt;p&gt;e2e is built by &lt;a class=&#34;link&#34; href=&#34;https://tester.army/?utm_source=e2e&amp;amp;utm_medium=github&amp;amp;utm_campaign=readme_footer&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TesterArmy&lt;/a&gt;,
+the agentic testing platform that runs natural language tests on web and mobile
+apps, on every pull request or on a schedule.&lt;/p&gt;
+&lt;p&gt;Apache-2.0.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>

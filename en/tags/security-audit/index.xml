@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Security Audit on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/security-audit/</link>
+        <description>Recent content in Security Audit on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Mon, 14 Dec 2026 06:54:10 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/security-audit/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>security-audit-skill</title>
+        <link>https://producthunt.programnotes.cn/en/p/security-audit-skill/</link>
+        <pubDate>Mon, 14 Dec 2026 06:54:10 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/security-audit-skill/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1753505889211-9cfbac527474?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcyMDIzODJ8&amp;ixlib=rb-4.1.0" alt="Featured image of post security-audit-skill" /&gt;&lt;h1 id=&#34;cloudflaresecurity-audit-skill&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/cloudflare/security-audit-skill&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;cloudflare/security-audit-skill&lt;/a&gt;
+&lt;/h1&gt;&lt;h1 id=&#34;security-audit&#34;&gt;security-audit
+&lt;/h1&gt;&lt;p&gt;A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox.&lt;/p&gt;
+&lt;p&gt;This is the skill that seeded Cloudflare&amp;rsquo;s vulnerability discovery harness, described in &lt;a class=&#34;link&#34; href=&#34;https://blog.cloudflare.com/build-your-own-vulnerability-harness&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Build your own vulnerability harness&lt;/a&gt;. The harness grew into a multi-stage, fleet-wide system; this skill is the single-repo starting point it evolved from.&lt;/p&gt;
+&lt;p&gt;The first part is for the people who use the skill. The second part is for the agent that installs and runs it, and for anyone who wants the details.&lt;/p&gt;
+&lt;h2 id=&#34;for-humans&#34;&gt;For humans
+&lt;/h2&gt;&lt;p&gt;Ask your coding agent, in the repository you want to check:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit this codebase
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security review of this branch against main
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;write a threat model file for this repository
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The agent picks the workflow, reads the repository, and tells you what it plans to run, how many agents, how long, and what it will cost. It asks before it starts agents, before it sends public package names to an advisory database, and before it fetches dependency source. Your code goes only to the model provider of your harness.&lt;/p&gt;
+&lt;p&gt;What you get: a report of security defects, each with the attack path through the code, the impact, a fix, and the verdict of a second, independent check. Questions that only code outside the repository can answer are listed for the owners.&lt;/p&gt;
+&lt;p&gt;What to expect:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A full audit of a medium repository takes about 1-2.5 hours and $17-51 at effort &lt;code&gt;medium&lt;/code&gt;; a small one 20-40 minutes.&lt;/li&gt;
+&lt;li&gt;Findings are strong leads from reading the code, not proof: the default audit runs no code. Confirm them before you act.&lt;/li&gt;
+&lt;li&gt;Two runs find different defects. For important code, let the agent run it twice; it merges both runs into one report.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Needs: a coding agent with sub-agents (OpenCode, Claude Code, Codex, or Pi / oh-my-pi; see the table under Install), Node.js 18 or later, and git.&lt;/p&gt;
+&lt;p&gt;To install it, give your agent this README and ask it to install the skill (&lt;code&gt;For agents&lt;/code&gt;, &lt;code&gt;Install&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;Questions and feedback: &lt;a class=&#34;link&#34; href=&#34;mailto:security-ai-research@cloudflare.com&#34; &gt;security-ai-research@cloudflare.com&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;for-agents&#34;&gt;For agents
+&lt;/h2&gt;&lt;h3 id=&#34;install&#34;&gt;Install
+&lt;/h3&gt;&lt;p&gt;Clone the repository:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Copy the skill directory into the skills directory of your harness. Copy it, with links resolved, rather than linking to the clone: a skill that changes during an audit mixes two versions (&lt;code&gt;plan-units.cjs&lt;/code&gt; warns about a symlink or uncommitted changes).&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Harness&lt;/th&gt;
+          &lt;th&gt;Skills directory&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;OpenCode&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;~/.config/opencode/skills/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Claude Code&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;~/.claude/skills/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Codex&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;~/.codex/skills/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Pi / oh-my-pi (&lt;code&gt;omp&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;~/.omp/agent/skills/&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nv&#34;&gt;SKILLS&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;~/.config/opencode/skills   &lt;span class=&#34;c1&#34;&gt;# the directory of your harness, from the table&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;mkdir -p &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$SKILLS&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;rm -rf &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;${&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;SKILLS&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:?&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;}&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;/security-audit&amp;#34;&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; cp -rL ~/src/security-audit-skill/skills/security-audit &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$SKILLS&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;/security-audit&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ls &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$SKILLS&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;/security-audit/SKILL.md&amp;#34;&lt;/span&gt;   &lt;span class=&#34;c1&#34;&gt;# check: the harness reads this file&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If your harness version uses another directory, check its documentation; then start a new session and ask the agent which skills it has: &lt;code&gt;security-audit&lt;/code&gt; must be in the list. To update, pull and copy again. The scripts need Node 18 or later and git; they have no other dependencies.&lt;/p&gt;
+&lt;p&gt;Tested on one small repository (5 units), with &lt;code&gt;gpt-6.1-sol&lt;/code&gt; and &lt;code&gt;claude-opus-5-5&lt;/code&gt; at effort &lt;code&gt;medium&lt;/code&gt;, every step from the unit review to the final report, reviewers started by &lt;code&gt;delegate/run-agents.cjs&lt;/code&gt;:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Harness&lt;/th&gt;
+          &lt;th&gt;Version&lt;/th&gt;
+          &lt;th&gt;gpt-6.1-sol&lt;/th&gt;
+          &lt;th&gt;claude-opus-5-5&lt;/th&gt;
+          &lt;th&gt;Setup&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;OpenCode&lt;/td&gt;
+          &lt;td&gt;1.18.34&lt;/td&gt;
+          &lt;td&gt;done, 40 min&lt;/td&gt;
+          &lt;td&gt;done, 36 min&lt;/td&gt;
+          &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Claude Code&lt;/td&gt;
+          &lt;td&gt;2.1.318&lt;/td&gt;
+          &lt;td&gt;done, 19 min&lt;/td&gt;
+          &lt;td&gt;done, 18 min&lt;/td&gt;
+          &lt;td&gt;none&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Codex&lt;/td&gt;
+          &lt;td&gt;0.166.0&lt;/td&gt;
+          &lt;td&gt;done, 26 min&lt;/td&gt;
+          &lt;td&gt;not tested yet&lt;/td&gt;
+          &lt;td&gt;driver with &lt;code&gt;--sandbox danger-full-access&lt;/code&gt;; see &lt;code&gt;DELEGATION.md&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Pi / oh-my-pi (&lt;code&gt;omp&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;18.16.0&lt;/td&gt;
+          &lt;td&gt;done, 37 min&lt;/td&gt;
+          &lt;td&gt;not tested yet&lt;/td&gt;
+          &lt;td&gt;this run started the reviewers with &lt;code&gt;run-agents.cjs --harness opencode&lt;/code&gt;; use the native OMP reviewers of &lt;code&gt;DELEGATION.md&lt;/code&gt; instead&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;All finished runs found the same core defects. Run time and findings vary between runs.&lt;/p&gt;
+&lt;p&gt;Settings: any capable model. Reasoning effort &lt;code&gt;high&lt;/code&gt; gives the most depth; &lt;code&gt;medium&lt;/code&gt; cuts the cost and the time. Use the same model and effort for the driver and every agent. &lt;code&gt;DELEGATION.md&lt;/code&gt; (&lt;code&gt;Notes for each harness&lt;/code&gt;) lists what to check in each harness before a large audit.&lt;/p&gt;
+&lt;h3 id=&#34;what-it-does&#34;&gt;What it does
+&lt;/h3&gt;&lt;p&gt;The agent chooses the mode from the request (&lt;code&gt;SKILL.md&lt;/code&gt;, &lt;code&gt;Choose a workflow&lt;/code&gt;). A security question or a focused review uses guidance mode: the agent reads the parts of the skill that fit and writes no audit files. A request for a threat model file gets one draft (&lt;code&gt;THREAT-MODEL.md&lt;/code&gt;). The other three are workflows. The first two are one design: they share the reviewer rules, the finding contract, and the repository&amp;rsquo;s threat model, and each uses the output of the other.&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Workflow&lt;/th&gt;
+          &lt;th&gt;Use&lt;/th&gt;
+          &lt;th&gt;Agents&lt;/th&gt;
+          &lt;th&gt;Output&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Full audit: unit review (&lt;code&gt;UNIT-REVIEW.md&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;The default audit of a codebase or a part of one. A pipeline: the review of each unit, the second check of every finding, the cross-unit pass, and the passes that &lt;code&gt;advise.cjs&lt;/code&gt; lists for the repository (dependency check, lifecycle, entry points, history, variants, chains)&lt;/td&gt;
+          &lt;td&gt;One read-only reviewer for each unit of files, in parallel, then a few agents for each later step&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;FINAL-REPORT.md&lt;/code&gt;, &lt;code&gt;final.json&lt;/code&gt;, &lt;code&gt;findings.json&lt;/code&gt;, SARIF, and &lt;code&gt;baseline.json&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Diff review (&lt;code&gt;DIFF-REVIEW.md&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;One change, in CI or in a session&lt;/td&gt;
+          &lt;td&gt;One read-only reviewer, one pass&lt;/td&gt;
+          &lt;td&gt;A merge request comment, SARIF or Code Quality reports, and the pipeline status&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Six-phase audit (&lt;code&gt;SKILL.md&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;A deeper audit of a scope: sandboxed reproduction, coverage ledger, independent verification&lt;/td&gt;
+          &lt;td&gt;A parent with isolated hunters, critics, and verifiers&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;REPORT.md&lt;/code&gt;, &lt;code&gt;FINDINGS-DETAIL.md&lt;/code&gt;, &lt;code&gt;NEEDS-VALIDATION.md&lt;/code&gt;, &lt;code&gt;findings.json&lt;/code&gt;, &lt;code&gt;coverage-ledger.json&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;How the first two work together:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The unit review reads the code that exists and writes a baseline: the content id of each reviewed file and the findings.&lt;/li&gt;
+&lt;li&gt;The diff review reads each change. With the baseline, it does not report again a defect that the audit already listed in the files of the change, and it never blocks a merge on one.&lt;/li&gt;
+&lt;li&gt;The next unit review reads only the units whose files changed. A finding that is still present keeps its id.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;which-workflow-finds-what&#34;&gt;Which workflow finds what
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Workflow&lt;/th&gt;
+          &lt;th&gt;Finds&lt;/th&gt;
+          &lt;th&gt;Cost (measured)&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Diff review&lt;/td&gt;
+          &lt;td&gt;defects that one change brings&lt;/td&gt;
+          &lt;td&gt;1 agent&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Unit review&lt;/td&gt;
+          &lt;td&gt;defects inside a few files&lt;/td&gt;
+          &lt;td&gt;one agent per unit (about 12 files each)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ second unit pass&lt;/td&gt;
+          &lt;td&gt;what one pass missed (one third of the units, ranked by &lt;code&gt;advise.cjs --second-pass&lt;/code&gt;, or all)&lt;/td&gt;
+          &lt;td&gt;one agent per unit again&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ second check&lt;/td&gt;
+          &lt;td&gt;false positives, a severity that is off, and primitives, for the findings of every step&lt;/td&gt;
+          &lt;td&gt;1 agent per 10 findings&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ cross-unit pass&lt;/td&gt;
+          &lt;td&gt;answers to the questions of the units; defects that need another repository or a dependency (round 2)&lt;/td&gt;
+          &lt;td&gt;7-9 agents&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ lifecycle pass&lt;/td&gt;
+          &lt;td&gt;ended, expired, or rebound states that are still accepted; other paths that skip a check&lt;/td&gt;
+          &lt;td&gt;about 20 agents&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ dependency check&lt;/td&gt;
+          &lt;td&gt;known defects of locked dependency versions that this code reaches (OSV advisories, then a reachability decision)&lt;/td&gt;
+          &lt;td&gt;1 network step, a few agents&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ entry-point pass&lt;/td&gt;
+          &lt;td&gt;a route that lacks the check of its peers, in any unit&lt;/td&gt;
+          &lt;td&gt;about 1 + 10-25 agents&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ variant search&lt;/td&gt;
+          &lt;td&gt;other places with the root cause of each confirmed finding of severity medium or above&lt;/td&gt;
+          &lt;td&gt;one agent per finding, up to 10&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;+ history lens, stated invariants&lt;/td&gt;
+          &lt;td&gt;the root cause of a past security fix in other places; a path where a property that the docs state does not hold&lt;/td&gt;
+          &lt;td&gt;up to 3 agents; none without git history&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Six-phase audit&lt;/td&gt;
+          &lt;td&gt;broad coverage by attack class, reproduction when the code can run&lt;/td&gt;
+          &lt;td&gt;120-150 agents, 6-9 h&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;advise.cjs --repo &amp;lt;dir&amp;gt;&lt;/code&gt; reads a repository and prints which steps to run, the estimate, and what to ask the user. &lt;code&gt;SKILL.md&lt;/code&gt; (&lt;code&gt;Choose a workflow&lt;/code&gt;) gives the rules.&lt;/p&gt;
+&lt;h3 id=&#34;which-setup-to-use&#34;&gt;Which setup to use
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;When&lt;/th&gt;
+          &lt;th&gt;Run&lt;/th&gt;
+          &lt;th&gt;What it reads&lt;/th&gt;
+          &lt;th&gt;Cost&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Each merge request or pull request&lt;/td&gt;
+          &lt;td&gt;Diff review, with the baseline of the last audit&lt;/td&gt;
+          &lt;td&gt;the change&lt;/td&gt;
+          &lt;td&gt;1 agent&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Each push to the default branch, or each night&lt;/td&gt;
+          &lt;td&gt;Incremental audit: the unit review with &lt;code&gt;--baseline&lt;/code&gt; and &lt;code&gt;--stale-only&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;the units whose files changed since the baseline; the findings of the other units are carried over&lt;/td&gt;
+          &lt;td&gt;in our runs, about 13% of the units and 16-20% of the tokens of a full audit&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Before a release, after a large feature, or each week&lt;/td&gt;
+          &lt;td&gt;Full audit&lt;/td&gt;
+          &lt;td&gt;every unit and every pass&lt;/td&gt;
+          &lt;td&gt;the measured audits below&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;High-stakes code&lt;/td&gt;
+          &lt;td&gt;Full audit with a second unit pass, or two full audits merged with &lt;code&gt;--also&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;every unit, two times&lt;/td&gt;
+          &lt;td&gt;up to 2 times a full audit&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;One part of the repository&lt;/td&gt;
+          &lt;td&gt;Full audit with &lt;code&gt;--scope&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;the units in the scope; every later pass stays in the scope&lt;/td&gt;
+          &lt;td&gt;in proportion to the scope&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Start with a full audit: it writes the baseline that the diff review and the incremental audit use. The examples in &lt;code&gt;diff-review/examples/&lt;/code&gt; and &lt;code&gt;unit-review/examples/&lt;/code&gt; set up the first three rows in CI: the diff review, the incremental unit review on each push, and every unit on a schedule. The unit review examples do not run the second check or the later passes; add them from &lt;code&gt;UNIT-REVIEW.md&lt;/code&gt;. Keep the report and the baseline private: they list defects that are not fixed yet. &lt;code&gt;--scope&lt;/code&gt; is not an incremental audit: a defect between a file in the scope and a file outside it can need the cross-unit pass of the whole repository. For the changes since the last audit, use the incremental audit.&lt;/p&gt;
+&lt;p&gt;Measured full audits (all steps that &lt;code&gt;advise.cjs&lt;/code&gt; listed, one model at effort &lt;code&gt;medium&lt;/code&gt;, 3-6 agents at a time): about $17 and 1-1.7 h for a service of 47 units, about $20 and 2 h for one of 65 units, about $31 and 2.6 h for one of 56 units with much session and token code, and 225 agents, about $51 and 2.5 h for a framework of 183 units. A single run finds roughly half of what repeated runs find in total: for a high-stakes target, run it twice or add the second unit pass.&lt;/p&gt;
+&lt;h3 id=&#34;usage&#34;&gt;Usage
+&lt;/h3&gt;&lt;p&gt;Start your coding agent in (or pointed at) the codebase you want to audit, then ask it to do a security audit:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit this codebase
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;find security vulnerabilities in ./src
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;do a security review, output to ~/audits/my-project
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To review one change:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security review of this branch against main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To get a first version of the threat model file, which the owners then correct:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;write a threat model file for this repository
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Options of a full audit, in plain words:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit of ./services/auth only                 # --scope: a part of the repository
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit this codebase, with a second unit pass  # more coverage for high-stakes code
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit this codebase at medium effort          # lower cost and time; high is the default
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit this codebase, the agents may read ../auth-service   # a repository that this code trusts
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;security audit of the changes since the last audit, baseline ~/audits/my-project/report/baseline.json   # incremental audit
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Before it starts agents, the agent runs &lt;code&gt;advise.cjs&lt;/code&gt; and shows you the steps, the number of agents, the time, and its questions. It asks before it starts agents, before the dependency check sends public package names and versions to OSV, and before it fetches the source of a dependency. Your code goes to the model provider of your harness and nowhere else.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Run it more than once for important code.&lt;/strong&gt; One reviewer of one unit does not find everything, and two runs find different defects: in our runs one run found about half of what repeated runs found together. The second unit pass does this inside one audit: after the first unit review, new reviewers read the third of the units that the first pass left most open (or all units), and the merge joins both results before the later steps. The ranked third costs about a third of a full pass. To repeat every step, ask the agent to run the audit again: it runs a second full audit into another directory, at the cost of a full audit, and merges both into one report with &lt;code&gt;final-report.cjs --out &amp;lt;first dir&amp;gt; --also &amp;lt;second dir&amp;gt;&lt;/code&gt;. The merged report keeps one finding for each defect, names the runs that found it, and counts how many findings all runs found and how many only one run found.&lt;/p&gt;
+&lt;p&gt;The skill activates automatically when the request matches its trigger (security audit, find vulnerabilities, pen-test the code, etc.). A direct codebase audit or pen-test request uses full audit mode: the unit review by default, and the six-phase audit when you ask for it or for sandboxed reproduction, a coverage ledger, or its report files. A request to review a diff, branch, or merge request uses diff review mode. A request for a threat model file gets one draft file, written by the procedure in &lt;code&gt;THREAT-MODEL.md&lt;/code&gt;. Security questions and focused vulnerability work use guidance mode unless you request report artifacts. In a six-phase audit, an unspecified output directory defaults to &lt;code&gt;~/security-audit-skill/&amp;lt;repo-name&amp;gt;/run-&amp;lt;N&amp;gt;&lt;/code&gt;. The workflow writes inside the target repository only when you explicitly select a directory that version control ignores.&lt;/p&gt;
+&lt;h3 id=&#34;reading-the-report&#34;&gt;Reading the report
+&lt;/h3&gt;&lt;p&gt;A full audit ends with &lt;code&gt;FINAL-REPORT.md&lt;/code&gt; (and &lt;code&gt;final.json&lt;/code&gt;) in the output directory. Its header says which steps ran, which did not, and every gap. It has four sections:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Findings&lt;/strong&gt;, ranked by the severity of the second check. Each has the attacker, the path through the code, the missing control, the impact, a fix, and the verdict of the second check: &lt;code&gt;confirmed&lt;/code&gt;, or &lt;code&gt;unclear&lt;/code&gt; (marked). A finding marked &lt;strong&gt;conditional&lt;/strong&gt; holds if one fact outside the repository is true (&lt;code&gt;Holds if: ...&lt;/code&gt;); its severity is the one it has when that fact favours the attacker.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Primitives&lt;/strong&gt;: real weaknesses that need another defect to do harm. The chain step looks for such pairs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Facts for the owners&lt;/strong&gt;: questions that only code or settings outside the repository can answer. Each names the fact and the place. Answer them, or give the agents the repository that holds the answer, and run the cross-unit pass again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refuted and not security&lt;/strong&gt;, with the reason, so that you can check the checker.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Every finding is a model&amp;rsquo;s claim from reading the source, checked by a second model; no code ran. Treat findings as strong leads and confirm them before you act. In our measurements most high findings were real, and about half of the medium and low ones were noise or overstated.&lt;/p&gt;
+&lt;h3 id=&#34;requirements-and-dependencies&#34;&gt;Requirements and dependencies
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;A coding agent with a model that supports tool use and parallel sub-agents (diff review mode needs tool use only, and one agent; unit review needs one read-only agent for each unit)&lt;/li&gt;
+&lt;li&gt;Node.js for the zero-dependency validators, the packet builder, and the gate&lt;/li&gt;
+&lt;li&gt;For diff review mode in CI: git history back to the merge base, and a headless agent command that can run with read-only tools&lt;/li&gt;
+&lt;li&gt;For the six-phase audit: an OS-enforced sandbox for target-controlled builds, tests, processes, browsers, emulators, fuzzers, and fixtures. It must disable external networking, use a sanitized allowlisted environment, enforce resource limits, and allow writes only to assigned scratch paths. Without these controls, the workflow keeps the lead as &lt;code&gt;needs_validation&lt;/code&gt; instead of executing target code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;design-principles&#34;&gt;Design principles
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Only confirm established boundary failures.&lt;/strong&gt; Keep a source-grounded blocked lead as &lt;code&gt;needs_validation&lt;/code&gt; with its exact unresolved fact.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Adversarial validation.&lt;/strong&gt; The agent that checks a finding is never the agent that found it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Severity requires impact.&lt;/strong&gt; Likelihood x impact, not deviation from a checklist.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Defense-in-depth gaps are not vulnerabilities.&lt;/strong&gt; If Layer A prevents the attack, the absence of Layer B is a hardening note.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multiple runs improve coverage.&lt;/strong&gt; In our test runs, a single run found roughly half of the vulnerabilities that repeated runs found in total.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;unit-review-mode&#34;&gt;Unit review mode
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;unit-review/plan-units.cjs&lt;/code&gt; divides the files into units and writes one review packet for each unit. Each packet holds the ordinary attack classes and up to 6 KB of the companion class files and More blocks that fit the code of the unit.&lt;/li&gt;
+&lt;li&gt;One agent with read-only tools reads each unit completely and returns one JSON object. The units are independent and run in parallel.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;unit-review/merge-units.cjs&lt;/code&gt; checks each object and writes the report, the findings, and the baseline.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;unit-review/cross-unit.cjs&lt;/code&gt; gives the merged results to a few agents that read the whole repository. They resolve the leads and open conditions, check the security properties that the documents of the repository state, group root causes, and report the defects that need two units to see. With &lt;code&gt;--history&lt;/code&gt;, it gives the past security fixes of the git history to up to 3 agents, which look for the same root cause in other places.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Each reviewer makes two passes: one from the inputs to the operations that they reach, and one from the controls that the code must have to the control that is absent or that one path does not apply. It does not execute code. See &lt;code&gt;UNIT-REVIEW.md&lt;/code&gt; for the steps, the incremental audit, and the optional second check of the findings. &lt;code&gt;unit-review/examples/&lt;/code&gt; holds pipeline definitions that run the audit on the default branch and keep the baseline for the next audit and for diff review.&lt;/p&gt;
+&lt;h3 id=&#34;diff-review-mode&#34;&gt;Diff review mode
+&lt;/h3&gt;&lt;p&gt;For one change (a merge request, a pull request, a branch, or uncommitted work) the skill has a small workflow that is made for CI:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;diff-review/build-packet.cjs&lt;/code&gt; builds one prompt from the review rules, the attack classes with the companion sections that the changed files select, the repository&amp;rsquo;s threat model, the diff, and (with &lt;code&gt;--baseline&lt;/code&gt;) the findings that the last unit review has in the changed files.&lt;/li&gt;
+&lt;li&gt;One agent with read-only tools does one bounded pass and returns one JSON object.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;diff-review/gate.cjs&lt;/code&gt; checks that object, writes a merge request comment and SARIF or Code Quality reports, and sets the pipeline status.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The review is guided by a threat model file that the owners keep in the repository. The file states who can attack the system, which properties must hold, which defects the owners want found, which they do not act on, and what a finding must show. It is strong guidance, not a hard filter: the reviewer goes against it when the code contradicts it or when a defect is serious enough, and says so. &lt;code&gt;THREAT-MODEL.md&lt;/code&gt; gives the format and the steps to write a first version. The owners write the file, and it is optional: without it the review runs and states the attacker that it assumes. Every workflow reads the same file.&lt;/p&gt;
+&lt;p&gt;See &lt;code&gt;DIFF-REVIEW.md&lt;/code&gt; for the steps, the gate policy, and the pipeline safety rules, and &lt;code&gt;diff-review/examples/&lt;/code&gt; for GitLab CI and GitHub Actions definitions.&lt;/p&gt;
+&lt;h3 id=&#34;six-phase-audit&#34;&gt;Six-phase audit
+&lt;/h3&gt;&lt;p&gt;The six-phase audit runs these phases:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Reconnaissance&lt;/strong&gt; &amp;ndash; map architecture, trust boundaries, input surfaces, prior evidence, and deterministic coverage in &lt;code&gt;architecture.md&lt;/code&gt; and &lt;code&gt;coverage-ledger.json&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Coverage-led hunting&lt;/strong&gt; &amp;ndash; assign isolated hunters from ledger units, record their checks, and use coverage critics to find gaps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Candidate validation&lt;/strong&gt; &amp;ndash; give every unique candidate to a fresh verifier that tries to disprove it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Structured output&lt;/strong&gt; &amp;ndash; write &lt;code&gt;confirmed&lt;/code&gt;, &lt;code&gt;needs_validation&lt;/code&gt;, and &lt;code&gt;rejected&lt;/code&gt; records to &lt;code&gt;findings.json&lt;/code&gt; and validate them against &lt;code&gt;report-schema.json&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Independent record verification&lt;/strong&gt; &amp;ndash; fresh agents verify final source claims. Material replacements receive another independent verifier.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Target-neutral reporting&lt;/strong&gt; &amp;ndash; derive &lt;code&gt;REPORT.md&lt;/code&gt;, &lt;code&gt;FINDINGS-DETAIL.md&lt;/code&gt;, and &lt;code&gt;NEEDS-VALIDATION.md&lt;/code&gt; from the verified records and coverage ledger.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The parent runs &lt;code&gt;validate-coverage-ledger.cjs&lt;/code&gt; after creating the ledger and after each later ledger update. It runs &lt;code&gt;validate-findings.cjs&lt;/code&gt; in Phase 4 and again after every Phase 5 replacement.&lt;/p&gt;
+&lt;p&gt;The verdicts are distinct: &lt;code&gt;confirmed&lt;/code&gt; has a complete source trace and bounded observed result, &lt;code&gt;needs_validation&lt;/code&gt; has an exact unresolved fact and no severity, and &lt;code&gt;rejected&lt;/code&gt; records a disproved candidate.&lt;/p&gt;
+&lt;p&gt;Use it after a full audit, with a scope (the parts with high findings or open items), when the owners need findings reproduced in a sandbox, a coverage ledger, or an independent verification of each record. On our targets it cost several times a full audit and found fewer of the known defects; without execution, most of its results stay &lt;code&gt;needs_validation&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Multiple runs against the same repo are additive. The skill uses prior ledgers and findings to target gaps, revalidate changed source, and carry forward current-source evidence without treating stale or unresolved work as covered.&lt;/p&gt;
+&lt;h3 id=&#34;files&#34;&gt;Files
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;File&lt;/th&gt;
+          &lt;th&gt;Purpose&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;SKILL.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Operating modes, core principles, platform terminology, six-phase setup and workflow, and audit anti-patterns&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;RECONNAISSANCE.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Six-phase audit: Phase 1 reconnaissance prompts and synthesis instructions&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;HUNTING.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Six-phase audit: Phase 2 orchestration, hunting methodology, and validation rules&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;ATTACK-CLASSES.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Core, absent-control, wildcard, and obvious-things attack prompts&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;MEMORY-SAFETY-AND-BINARY.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Memory-safety, binary, and kernel hunting classes for native targets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;AI-AND-LLM.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Prompt-injection, agent/tool, and output-handling hunting classes for LLM-backed targets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;WEB-PROTOCOL-AND-AUTH.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;HTTP request-framing, cache, and authentication-protocol hunting classes for HTTP-protocol and auth targets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;CLIENT-SIDE.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;DOM-injection, messaging-trust, UI-redress, and prototype-pollution hunting classes for client-side/browser targets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;SUPPLY-CHAIN-AND-RELEASE.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Dependency, CI, release, signing, update, plugin, and extension hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;CLOUD-AND-DEPLOYMENT.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;IAM, infrastructure-as-code, container, serverless, ingress, and runtime-configuration hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;PROTOCOLS-RPC-AND-MESSAGING.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;RPC, serialization, queue, broker, webhook, and streaming-protocol hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;RESOURCE-EXHAUSTION-AND-AVAILABILITY.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Shared resource, quota, queue, worker, and operator-spend hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;DATA-ISOLATION-AND-LIFECYCLE.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Tenant isolation, cache, search, export, backup, migration, deletion, and restore hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;DESKTOP-MOBILE-AND-LOCAL-IPC.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Native app, deep-link, webview, exported-component, helper, daemon, and local-IPC hunting classes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;VALIDATION-AND-REPORTING.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Phases 3–6 candidate validation, structured output, record verification, and reporting&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;report-schema.json&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;JSON schema for all three &lt;code&gt;findings.json&lt;/code&gt; verdicts&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;validate-findings.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency validator for &lt;code&gt;findings.json&lt;/code&gt; in Phases 4 and 5&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;validate-findings.test.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Findings-validator tests and producer-compatible fixture checks&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;validate-coverage-ledger.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency validator for &lt;code&gt;coverage-ledger.json&lt;/code&gt; in Phases 1–5&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;validate-coverage-ledger.test.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Coverage-ledger validator tests&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;UNIT-REVIEW.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Unit review mode: steps, reviewer settings, incremental audit, use of the baseline in diff review, optional second check, limits&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/instructions.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The unit reviewer&amp;rsquo;s rules, two-pass method, severity scale, and output contract&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/plan-units.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency planner: divides the files into units and writes one packet for each&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/merge-units.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency merge: checks the reviewer outputs and writes the report, the findings, and the baseline; writes the prompts of the optional second check and puts its verdicts on the findings&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/verify.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Instructions for the optional second check of audit findings&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;prompt-parts.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The rules, scales, and finding fields that more than one prompt holds; the scripts put each part into the prompts in the place of &lt;code&gt;{{NAME}}&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/cross-unit.cjs&lt;/code&gt;, &lt;code&gt;unit-review/cross-unit.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The cross-unit pass after the merge: resolves leads, open conditions, and inferred steps across the repository, groups root causes, and follows state across units&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;deps/scan-deps.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The dependency check: lists the locked versions of every ecosystem, asks OSV for advisories and the registries for newer releases (public packages only, after approval), and unpacks the affected sources for the reachability check&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/final-report.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Joins the reports of every step of an audit into one ranked report (&lt;code&gt;FINAL-REPORT.md&lt;/code&gt;) with the gaps&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;advise.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Reads a repository and advises which workflow and steps to run, with an estimate and the questions for the user&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;ORG-CONTEXT-TEMPLATE.md&lt;/code&gt;, &lt;code&gt;org-context.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The optional organisation context file: a template with placeholder topics, and the code that gives each packet the topics that its code selects&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;FRAMEWORK-DEFAULTS.md&lt;/code&gt;, &lt;code&gt;framework-defaults.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The security defaults of known frameworks and servers, and the files that detect their configuration; a unit or diff packet gets the section of each framework whose configuration the unit or the change holds&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/entry-inventory.md&lt;/code&gt;, &lt;code&gt;unit-review/entry-group.md&lt;/code&gt;, &lt;code&gt;unit-review/variant.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The entry-point pass (a map of entry points and their controls, then one agent for each peer group with an outlier) and the variant search (one agent for each confirmed finding of severity medium or above, up to 10)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/lifecycle-inventory.md&lt;/code&gt;, &lt;code&gt;unit-review/lifecycle-flow.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The lifecycle pass: one agent maps the stored states and flows, one agent for each state family checks end, expiry, races, binding, other paths, and identity changes&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;DELEGATION.md&lt;/code&gt;, &lt;code&gt;delegate/run-agents.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Starting the agents when the harness cannot start subagents: what to tell the user, the limits of each agent, and a reference script for one harness. It asks the user first.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/plan-units.test.cjs&lt;/code&gt;, &lt;code&gt;unit-review/merge-units.test.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Planner and merge tests&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;unit-review/examples/&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;A GitLab CI job and a GitHub Actions workflow that run the audit on the default branch and keep the baseline&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;DIFF-REVIEW.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Diff review mode: steps, gate policy, known findings, reviewer settings, pipeline safety, limits&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;THREAT-MODEL.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Format and rules of the threat model file in a reviewed repository, and how to write the first version&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/instructions.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The reviewer&amp;rsquo;s rules, method, severity scale, and output contract&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/build-packet.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency builder of the review packet&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/gate.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Zero-dependency checker of the reviewer&amp;rsquo;s output; writes reports and the pipeline status&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/review-schema.json&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;JSON schema of the reviewer&amp;rsquo;s output&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/verify.md&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Instructions for the optional second check of the blocking findings of one change&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/build-packet.test.cjs&lt;/code&gt;, &lt;code&gt;diff-review/gate.test.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Builder and gate tests&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/host-contract.test.cjs&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Keeps the method in &lt;code&gt;instructions.md&lt;/code&gt; usable by a host reviewer (see &amp;ldquo;Inside an existing reviewer&amp;rdquo; in DIFF-REVIEW.md)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;diff-review/examples/&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Pipeline definitions for GitLab CI and GitHub Actions, with an optional step that gets the baseline of the audit&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;MIT &amp;ndash; see &lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;LICENSE&lt;/a&gt;.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>
