@@ -1,9 +1,9 @@
 ---
 title: reverse-api-engineer
-date: 2026-12-22T23:06:57+08:00
+date: 2026-12-26T22:23:51+08:00
 draft: False
-image: https://images.unsplash.com/photo-1743191771058-d06e793dda2d?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc5NTE5MTB8&ixlib=rb-4.1.0
-tags: ['github',API generation, browser automation, AI code generation]
+image: https://images.unsplash.com/photo-1609952048180-7b35ea6b083b?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyOTQ4NTd8&ixlib=rb-4.1.0
+tags: ['github',API Generation, Browser Automation, Traffic Capture]
 categories: ['github']
 ---
 
@@ -61,8 +61,8 @@ The secured cryptography dependency no longer supports Intel macOS or 32-bit Win
 Agent mode (the default) captures through Node.js browser tooling: browser MCP
 servers (Playwright or Chrome DevTools), which rae installs once per pinned version
 under `~/.reverse-api/node`, or the Vercel `agent-browser` CLI. It needs no extra
-Python packages. **Manual mode** drives a local
-Playwright browser, which ships in the optional `[manual]` extra:
+Python packages. **Manual mode** opens the Google Chrome you have installed. On a machine
+without it, the optional `[manual]` extra brings Playwright's browser:
 
 ```bash
 uv tool install "reverse-api-engineer[manual]"   # or: pip install "reverse-api-engineer[manual]"
@@ -97,6 +97,12 @@ Cycle modes with **Shift+Tab**:
 | `agent` | An AI agent drives capture autonomously (Playwright or Chrome MCP, or Vercel agent-browser CLI). |
 | `engineer` | Re-run generation on a previous capture (`engineer <run_id>`). In the session it works on your latest run with a HAR, named above the input; `/engineer` picks another. Needs a HAR, so it works on `auto`, `agent-browser` and manual runs, not chrome-mcp runs. |
 
+Manual mode records every tab and popup of its window, in the browser you choose the first time (`manual_browser` in the config, or `/settings`):
+- **rae**: a separate Chrome with a profile of its own, in `~/.reverse-api/chrome`. Sites you sign in to stay signed in for the next capture.
+- **mine**: a new window of your own Chrome, already signed in. rae attaches to that window's tabs and to the popups they open, not to your other windows. Turn on remote debugging once at `chrome://inspect/#remote-debugging`, and click Allow when Chrome asks. A tab opened there by a link can load before rae follows it: rae then says so, and reloading it records all of it.
+
+The recording holds the cookies and tokens of the sites you visit in that window.
+
 Agent mode providers:
 - **chrome-mcp** (default for new configs; an existing `config.json` keeps its provider): drives your real Chrome so you keep existing sessions/cookies. Needs Node.js 20.19+; headed runs also need Chrome 146+ open with auto-connect enabled at `chrome://inspect/#remote-debugging`, and someone at the machine to accept Chrome's connection prompt when the run starts. For headed runs, rae checks before launching that Chrome's remote debugging port is reachable (not the Chrome or Node version) and stops with setup steps if it isn't; `agent --dry-run` shows the same check. Headless runs skip it. `--headless` starts a separate headless Chrome without your sessions. For a Chrome on another machine or in a container, set `chrome_browser_url` (or `RAE_CHROME_BROWSER_URL`, or `/settings`) to its DevTools address, e.g. `http://172.17.0.1:9222`; rae attaches there instead of auto-connecting. No HAR file is saved, so `engineer <run_id>` cannot regenerate these runs; run `agent` again instead.
 - **auto**: Playwright MCP, records a HAR and needs no Chrome setup.
@@ -119,19 +125,25 @@ Settings live in `~/.reverse-api/config.json` and can be edited via `/settings` 
   "agent_provider": "chrome-mcp",
   "agent_browser_npx_package": "agent-browser@0.45.1",
   "agent_browser_notes": "",
-  "claude_code_model": "claude-sonnet-4-6",
+  "antigravity_model": "gemini-4-hydrogen",
+  "antigravity_thinking_level": null,
+  "claude_code_model": "claude-sonnet-5-6",
   "claude_setting_sources": [],
+  "manual_browser": null,
   "ollama_auto_start": true,
   "ollama_base_url": "http://127.0.0.1:11434",
   "opencode_auto_start": true,
   "opencode_base_url": "http://127.0.0.1:4096",
   "opencode_model": "big-pickle",
+  "agy_model": null,
   "hermes_max_turns": null,
   "hermes_model": null,
   "hermes_provider": null,
   "opencode_npx_package": "@opencode/cli@2.6.6",
   "opencode_provider": "opencode",
+  "opencode_silence_limit": null,
   "copilot_model": "gpt-5",
+  "copilot_silence_limit": null,
   "codex_model": null,
   "codex_effort": null,
   "codex_home": null,
@@ -139,19 +151,26 @@ Settings live in `~/.reverse-api/config.json` and can be edited via `/settings` 
   "output_dir": null,
   "output_language": "python",
   "real_time_sync": true,
+  "generate_cli": false,
+  "generate_mcp": false,
+  "sandbox": false,
   "sdk": "claude"
 }
 ```
 
-- **Models**: Sonnet 5.5, Opus 5.5 (most capable), Opus 4.6 and Haiku 5.5 (fastest). Sonnet 4.6 stays the default until you choose another; it and Haiku 4.5 are still accepted in config and by `--model`. For OpenCode see [models.dev](https://models.dev).
-- **SDK**: `claude` (default), `opencode`, `codex` (OpenAI Codex), `cursor`, `copilot` (GitHub Copilot), or `hermes`.
+- **Models**: Sonnet 5.6 (the default), Sonnet 5.5, Opus 5.6 (most capable), Opus 5.5, Opus 4.6 and Haiku 5.5 (fastest). Sonnet 4.6 and Haiku 4.5 are still accepted in config and by `--model`. For OpenCode see [models.dev](https://models.dev).
+- **SDK**: `claude` (default), `opencode`, `codex` (OpenAI Codex), `cursor`, `copilot` (GitHub Copilot), `hermes`, `agy` (the Antigravity CLI, on your agy sign-in), or `antigravity` (the Antigravity SDK, with a Gemini API key).
+- **Copilot**: a session runs as long as Copilot keeps sending events. `copilot_silence_limit` (seconds, or `RAE_COPILOT_SILENCE_LIMIT`) sets how long it may send nothing before the session stops; `null` keeps 600 seconds.
 - **Hermes**: engineers a saved capture through the [`hermes` CLI](https://hermes-agent.nousresearch.com/docs) instead of an SDK. It needs Hermes Agent v2026.9.21 or later from the official installer (the PyPI package is older): `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on macOS, Linux and WSL2, `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell on Windows. It needs no API key in rae: the model, the provider and the authentication are your own Hermes configuration. `hermes_model` and `hermes_provider` override which model that configuration runs; leaving them `null` uses whatever Hermes already selects. `hermes_max_turns` overrides the turn cap from your Hermes config. Runs start with `--ignore-rules`, so an `AGENTS.md` or `CLAUDE.md` in the workspace cannot steer the run. Cost is estimated from the token counts the CLI reports, and stays at 0 for a model with no known price. It covers `engineer` only: while `sdk` is `hermes` the `agent` command stops before opening a browser, so capture with `claude`, `opencode`, `copilot` or `cursor`, then switch `sdk` back to `hermes` to engineer that run. `agent --dry-run` reports the same thing.
+- **agy (Antigravity CLI)**: runs through Google's `agy` CLI, on your own agy sign-in (`agy login`): rae needs no API key, and the run counts against your Antigravity plan, so its cost shows as 0. `agy_model` picks another model your account offers (`agy models`); `null` keeps its default. Like the other backends, the run approves agy's tools on its own. It covers `agent` runs too: agy takes MCP servers only from its own configuration, so the run adds rae's browser server there as `rae-browser-<pid>-<run id>` and removes it after, with the tool list agy keeps for it, and a server left by a run that crashed is removed by the next. While the run lasts, your other agy sessions see that server too.
+- **Antigravity with a Gemini API key**: the Antigravity SDK, for engineer and agent runs. Install with `uv tool install "reverse-api-engineer[antigravity]"` (or `pip install "reverse-api-engineer[antigravity]"`), set `GEMINI_API_KEY`, and set `"sdk": "antigravity"` (or pick it in `/settings`). Defaults to `gemini-4-hydrogen`; override with `antigravity_model` or `--model`, and optionally set `antigravity_thinking_level` (`"minimal"`, `"low"`, `"medium"`, `"high"`, or `"xhigh"`).
 - **Claude settings isolation**: Claude sessions don't load your Claude Code settings files, `CLAUDE.md`, hooks, plugins, permission rules or MCP servers, so your personal setup doesn't steer the agent. Organization-managed policy still applies, and Claude Code still reads its own state such as `~/.claude.json` and auto memory. If `~/.claude/settings.json` provides your authentication (`apiKeyHelper`, or Bedrock, Vertex or proxy variables under `env`), set `claude_setting_sources` to the layers to load, e.g. `["user"]` or `["user", "project", "local"]`. Each layer you list is loaded in full, including its hooks, plugins, permission rules and MCP servers.
 - **Claude auto-compaction** is enabled for isolated sessions even if you turned it off in `~/.claude.json`. RAE leaves that file unchanged and skips the override when you opt into settings with `claude_setting_sources`. To disable auto-compaction for a run, set `DISABLE_AUTO_COMPACT=1` in the environment.
-- **OpenCode setup**: with `sdk: "opencode"`, RAE needs OpenCode 2 (tested with 2.6.6). It reuses an existing server or downloads/starts `@opencode/cli@2.6.6` (a pinned release) through `npx`; a global OpenCode installation is not required. An OpenCode 1 server is refused with what to do. Fresh configurations default to the free `opencode/big-pickle` model. `/settings` shows a loading list, then offers a searchable **opencode provider / model** list populated from the server's connected, tool-capable catalog and marks free OpenCode options. Before creating a session, RAE validates the saved pair again and suggests currently available free models when configuration is invalid. Older OpenCode 2 releases are reused with a version warning. Node.js 20+ is required for automatic startup. For a server you start yourself, set `OPENCODE_PASSWORD` to its password (user `opencode`). Override startup with `OPENCODE_BASE_URL`, `RAE_OPENCODE_PACKAGE`, or `RAE_OPENCODE_AUTO_START=0`.
+- **OpenCode setup**: with `sdk: "opencode"`, RAE needs OpenCode 2 (tested with 2.6.6). It reuses an existing server or downloads/starts `@opencode/cli@2.6.6` (a pinned release) through `npx`; a global OpenCode installation is not required. An OpenCode 1 server is refused with what to do. Fresh configurations default to the free `opencode/big-pickle` model. `/settings` shows a loading list, then offers a searchable **opencode provider / model** list populated from the server's connected, tool-capable catalog and marks free OpenCode options. Before creating a session, RAE validates the saved pair again and suggests currently available free models when configuration is invalid. Older OpenCode 2 releases are reused with a version warning. Node.js 20+ is required for automatic startup. For a server you start yourself, set `OPENCODE_PASSWORD` to its password (user `opencode`). Override startup with `OPENCODE_BASE_URL`, `RAE_OPENCODE_PACKAGE`, or `RAE_OPENCODE_AUTO_START=0`. `opencode_silence_limit` (seconds, or `RAE_OPENCODE_SILENCE_LIMIT`) sets how long OpenCode may send nothing before the turn stops; `null` keeps 600 seconds.
 - **Codex setup**: install with `uv tool install "reverse-api-engineer[codex]"` (it brings its own Codex runtime) and sign in once with `codex login` or the Codex app. RAE runs Codex in its own home, `~/.reverse-api/codex`, whose `auth.json` links to your Codex sign-in, so your Codex `config.toml`, MCP servers, hooks, skills and `AGENTS.md`, and the apps connected to your ChatGPT account, don't steer the agent and RAE's runs stay out of your Codex history. Set `codex_home` (for example `"~/.codex"`) to run in a Codex home as it is, with all of its setup; that is also how to share a sign-in kept in the system keyring, or on Windows without permission to create symbolic links. `codex_model: null` uses your account's default model; `/settings` lists the models your account offers. `codex_effort: null` uses the model's default reasoning effort; `/effort` lists the levels the model offers. Like the other backends, the agent runs without Codex's sandbox or approval prompts.
 - **Ollama through OpenCode**: choose provider `ollama` in `/settings`; RAE starts an installed Ollama daemon if needed, lists only installed models with tool calling and 64k+ context, and supplies OpenCode's provider config inline. Models are never downloaded silently. Override with `RAE_OLLAMA_BASE_URL` or `RAE_OLLAMA_AUTO_START=0`.
 - **Output language**: `python`, `javascript`, `typescript`, `go`, `java`, `csharp`, `php`, `ruby`, `c`, or `powershell`. C needs a POSIX toolchain (`cc`, libcurl headers) — macOS/Linux, or WSL/MSYS2 on Windows. PowerShell needs `pwsh` 7+ (PowerShell Core, not Windows PowerShell 5.1). Its runner executes the generated `Example.ps1` beside `api_client.psm1`; argument overrides are not supported. Edit the example or import the module to call its exported functions with your own arguments.
+- **A CLI and an MCP server**: with `generate_cli` and `generate_mcp` (or `/settings`), a Python, JavaScript or TypeScript run also writes `cli.<ext>`, one subcommand per operation with JSON output, and `mcp_server.<ext>`, one tool per operation over stdio with the official MCP SDK, both on top of the client and its `.env`, and tests them. The server only reads unless you set its `<PREFIX>_MCP_ALLOW_WRITES=1`, and the README it writes shows how to register it (`claude mcp add ...`). Run the CLI with `rae run <run_id> --file cli.py -- <subcommand>`. The settings apply to new runs; a resumed conversation keeps the brief it started with.
 
 ### Isolated runs
 
@@ -202,6 +221,27 @@ reverse-api-engineer run <run_id> --file api_client.py \
   --no-interactive --auto-install -- --org acme
 ```
 
+Many sites at once, each in its own process and with its own browser:
+
+```bash
+reverse-api-engineer batch sites.txt -p "list every open job of {url}: title, town, link" \
+  --parallel 4 --max-cost 0.50 --max-total-cost 10 > results.ndjson
+```
+
+`sites.txt` holds a URL a line, or a JSON object with `url`, its own `prompt` if needed, and anything else you want back as `input` in its result. Each finished run is one NDJSON line: the fields below plus `outcome` (`ok`, `partial`, `unverified` when nothing shows the list to be complete, `empty`, `not_found`, `blocked`, `unreachable` when it did not answer or is down, `budget`, `error`), `reason`, `cost_usd`, `duration_s`, `model`, `rae_version` and `output_dir`. The last line is a summary. `--resume results.ndjson` skips the sites an earlier batch succeeded on.
+
+`--effort high` sets how hard the model thinks for that command, on `agent`, `engineer` and `batch`; a level the model does not take is refused.
+
+`--sandbox` holds the agent, on `agent`, `engineer` and `batch`; `"sandbox": true` in the config does it for every run. Its commands and file edits write only in the run's folders (and the system's temporary folder), read nothing else of your home folder but the tools they need, don't see your API keys, and reach public sites only, plus the host of `--url` when it is a name on your network. A run that cannot be held is refused before it starts.
+- It works with the `claude` and `opencode` SDKs, on macOS as it is and on Linux or WSL with `bubblewrap` and `socat` installed (`opencode` also needs `ripgrep`). It is not available on Windows.
+- The client can be in Python, JavaScript (Node 24 or later), PHP, Ruby or C: the agent could not test the others in the sandbox.
+- Claude signs in with `ANTHROPIC_API_KEY` or your Claude Code login: `claude_setting_sources` is not loaded, as those settings could let a command out.
+- OpenCode gets a server of its own for the run, with your OpenCode login and none of its other settings, and Node.js 22.12 or later. Its commands are held by Anthropic's [Sandbox Runtime](https://github.com/anthropic-experimental/sandbox-runtime), which rae installs under `~/.reverse-api/node` the first time.
+- The browser runs outside it, with an empty profile: rae keeps the agent from opening local files and private addresses with it, but a page's own scripts are held by the browser alone. Headed `chrome-mcp`, which drives your own Chrome, and `agent-browser` are refused.
+- The generated client is held while the agent tests it, not when you run it yourself, `reverse-api-engineer run` included.
+
+`--max-cost` stops a run once it has spent that many USD (`claude` and `opencode` SDKs; a run can go slightly over, by the call in progress). The result keeps its cost, and the client written so far if there is one.
+
 Pass `--no-interactive` (and/or `--json`) to skip prompts. With `--json`, stdout is one JSON document and logs go to stderr.
 
 ### `agent --json` schema
@@ -216,8 +256,28 @@ Pass `--no-interactive` (and/or `--json`) to skip prompts. With `--json`, stdout
 | `mode`           | `string` \| `null`  | `"auto"`, `"chrome-mcp"`, or `"agent-browser"`.                                        |
 | `har_path`       | `string` \| `null`  | Captured HAR.                                                          |
 | `script_path`    | `string` \| `null`  | Generated client; exists whenever `status` is `"ok"`.                 |
+| `report`         | `object` \| `null`  | What the agent found: see below. `null` when it wrote none; see `warnings`. |
+| `browser`        | `object` \| `null`  | `{status, calls, error}`, status `"ok"`, `"failed"` (no call ever worked) or `"unused"`. `null` with `agent-browser`. |
+| `warnings`       | `array`             | `{code, message}` each: `browser_failed`, `report_missing`, `report_unreadable`, `secret_in_report`, `html_in_values`, `no_items`, `incomplete_items`, `completeness_unverified`, `sample_missing`, `wrong_values`, `mostly_empty_fields`. A run can be `"ok"` with warnings. |
 | `usage`          | `object`            | `{input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, total_cost_usd}`, each present only when the SDK reports it, plus the SDK's own usage under `raw`. |
 | `error`          | `string` \| `null`  | When `status == "error"`.                                              |
+
+`report` always has the same keys; one that does not apply (a task that returns no list has no `items`), or that the agent could not answer, is `null` or empty:
+
+| Field | Holds |
+|---|---|
+| `outcome`, `reason` | `ok`, `partial`, `empty`, `not_found` (the site does not have what was asked) or `blocked`, and why |
+| `blocked_by`, `to_unblock` | When `blocked`: `dns`, `timeout`, `refused`, `challenge` (a check meant for a person, such as a captcha), `login`, `site_down` (down for everyone, worth another try later) or `other`; and what could get through, such as a run without `--headless` in your own Chrome |
+| `endpoints` | `{method, url, body, purpose}` of each call the client makes, as an example that worked |
+| `platform` | `{vendor, tenant, url}`: the product behind the site and the site's id on it |
+| `auth`, `access` | What the client needs; `access.needs` is `http`, `browser_tls`, `session` or `browser` |
+| `pagination` | `{type, param, page_size}` |
+| `items` | `{count, repeated, limited, listed, lists, site_total, total_source, complete, check}`: what the client returned against what the site has; `limited` when the check fetched only part on purpose, `listed` then being how many items the list's pages gave without opening each: the size of the list, `count` being only the part opened. `lists` is `{found, read}` when the task covers several, such as one per country. `complete` is `true` when the site's total or `check` (`{method, source, count}`: the page after the last one, the site's own end marker, the text after a single page's last item, or a second source) shows it, `false` when the client cannot return every item, and `null` when nothing settles it |
+| `item`, `detail` | `{id_field, url_template}` of an item, and `{source, request}` for its full content |
+| `fields`, `sample` | For each field, how many items have a value (`filled`) and how many of those are not what its name says (`wrong`); and the first 3 items as returned |
+| `other_sources` | `{type, url}` of other places with the same data: sitemap, JSON-LD, RSS |
+| `robots` | `{status, crawl_delay, disallowed, blocked_agents, terms_url}`; `status` is `read`, `none`, `unreadable`, or `null` when it was not requested |
+| `notes` | Limits and caveats |
 
 ### Exit codes
 
@@ -238,7 +298,7 @@ concise by default, and `--json` / `--json-stream` stdout remains machine-readab
 ## Output locations
 
 - `~/.reverse-api/runs/scripts/{run_id}/`: permanent storage
-- `./scripts/{descriptive_name}/`: local copy with a readable name
+- `./scripts/{descriptive_name}/`: local copy with a readable name, unless `--json`, `--json-stream` or `--output-dir` is given
 
 ## Caveats
 
@@ -254,7 +314,7 @@ uv sync
 uv run reverse-api-engineer
 ```
 
-Build: `./scripts/clean_build.sh`. Requires Python 3.11+ and an API key for agent mode. Manual mode additionally needs the `[manual]` extra plus `playwright install chromium`.
+Build: `./scripts/clean_build.sh`. Requires Python 3.11+ and an API key for agent mode. Manual mode needs Google Chrome, or the `[manual]` extra plus `playwright install chromium`.
 
 ## License
 

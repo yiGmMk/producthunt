@@ -1,9 +1,9 @@
 ---
 title: ui-ux-pro-max-skill
-date: 2026-12-25T22:53:40+08:00
+date: 2026-12-26T22:22:35+08:00
 draft: False
-image: https://images.unsplash.com/photo-1643758579488-0dbdc4913ed9?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyMTAyOTh8&ixlib=rb-4.1.0
-tags: ['github',UI UX Design, AI Design Assistant, Design System Generation]
+image: https://images.unsplash.com/photo-1723647223855-f1f7a6b1d856?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyOTQ4NTd8&ixlib=rb-4.1.0
+tags: ['github',UI UX Design, Design System, AI Skill]
 categories: ['github']
 ---
 
@@ -334,7 +334,9 @@ The npm package is `ui-ux-pro-max-cli`; it still installs the `uipro` command. O
 ```bash
 uipro init --ai claude --global   # Install to ~/.claude/skills/
 uipro init --ai cursor --global   # Install to ~/.cursor/skills/
+uipro init --ai windsurf --global # Install to ~/.codeium/windsurf/skills/
 uipro init --ai copilot --global  # Install to ~/.copilot/skills/
+uipro init --ai opencode --global # Install to ~/.config/opencode/skills/
 uipro init --ai antigravity --global # Install to ~/.agents/skills/
 uipro init --ai zcode --global    # Install to ~/.zcode/skills/
 uipro init --ai kimi --global     # Install to ~/.kimi-code/skills/
