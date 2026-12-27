@@ -1,9 +1,9 @@
 ---
 title: or-tools
-date: 2026-12-26T22:23:25+08:00
+date: 2026-12-27T22:38:21+08:00
 draft: False
-image: https://images.unsplash.com/photo-1585357214259-f977cc7d73a4?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgyOTQ4NTd8&ixlib=rb-4.1.0
-tags: ['github',OR-Tools, combinatorial optimization, constraint programming]
+image: https://images.unsplash.com/photo-1632907382662-c7385a17fe6b?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgzODIxNTJ8&ixlib=rb-4.1.0
+tags: ['github',OR-Tools, Combinatorial Optimization, Constraint Programming]
 categories: ['github']
 ---
 
