@@ -1,9 +1,9 @@
 ---
 title: Horizon
-date: 2026-12-27T22:36:21+08:00
+date: 2026-12-29T01:53:32+08:00
 draft: False
-image: https://images.unsplash.com/photo-1678916014988-6eb046ddf9ea?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgzODIxNTJ8&ixlib=rb-4.1.0
-tags: ['github',AI news aggregator, daily briefing, custom profiles]
+image: https://images.unsplash.com/photo-1600696507408-6254262e6875?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg0ODAzODB8&ixlib=rb-4.1.0
+tags: ['github',AI News Aggregator, Daily Briefing Generator, RSS Content Curation]
 categories: ['github']
 ---
 
@@ -15,6 +15,7 @@ categories: ['github']
 <p><strong>Enjoy the News itself. Leave others to Horizon</strong></p>
 
 <a href="https://trendshift.io/repositories/22864?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-22864" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/22864?theme=dark"/><img src="https://trendshift.io/api/badge/repositories/22864" alt="Thysrael/Horizon | Trendshift" width="250" height="55"/></picture></a>
+<a href="https://trendoday.com/github/trending/weekly/2026/12/28?entry=%2FThysrael%2FHorizon#entry-%2FThysrael%2FHorizon" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendoday.com/badge/github/repo/thysrael/horizon.svg?v=rank-history-4&amp;source=github-trending-weekly&amp;date=2026-12-28&amp;theme=dark"/><img src="https://trendoday.com/badge/github/repo/thysrael/horizon.svg?v=rank-history-4&amp;source=github-trending-weekly&amp;date=2026-12-28" alt="GitHub Trending Weekly #1 · Dec 28, 2026" width="264" height="54"/></picture></a>
 <a href="https://hellogithub.com/repository/Thysrael/Horizon" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=7a4b606e28e4477998d35851cf4fdddf&claim_uid=rtjnLkYT7ziQJUG" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 <br>
 
@@ -38,7 +39,7 @@ categories: ['github']
 
 📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 构建你专属的 AI 新闻雷达
 
-[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community)
+[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Groups](#community)
 
 **English** · [简体中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
 
@@ -89,6 +90,7 @@ categories: ['github']
 ## What's New
 
 <!-- whats-new:start -->
+- **[v2.1.0: Bluesky, GitHub Trending & WeCom Delivery](https://github.com/Thysrael/Horizon/releases/tag/v2.1.0)**
 - **[v2.0.0: Custom Profiles](https://github.com/Thysrael/Horizon/releases/tag/v2.0.0)**
 <!-- whats-new:end -->
 
@@ -118,6 +120,7 @@ A profile is a reusable set of editorial rules: **what belongs, what's worth kee
 | Financial news | `finance-news` | Market/company summary and background, with direct impact when useful |
 | AI creator material | `ai-creator` | Summary, with timely hooks and content angles when useful |
 | Flight simulation | `flightsim-news` | Releases and background, with what it means for simmers and community discussion |
+| Science and research | `science-news` | Findings and background, with the strength and limits of the evidence and community discussion when useful |
 
 Pin a profile to a source, pass a candidate list, or let AI choose automatically. Want your own criteria? Copy a profile folder and edit Markdown—no Python changes required. [Customize a profile →](docs/profiles.md)
 
@@ -137,6 +140,7 @@ Pin a profile to a source, pass a candidate list, or let AI choose automatically
 | **Telegram** | Public channel messages | — |
 | **Twitter / X** | User timelines (Apify or [Playwright](docs/twitter-cookies.md)); keyword searches (Apify only) | Top N replies (Apify only) |
 | **Bluesky** | Public user feeds and keyword search (no login) | — |
+| **Mastodon** | Public account feeds and hashtag timelines (no login) | — |
 | **GitHub** | User events, repo releases & Trending | — |
 | **OpenBB** | Financial company news by watchlist/provider | — |
 | **GDELT** | News matching a search query | — |
@@ -274,7 +278,7 @@ Minimal `data/config.json`:
 }
 ```
 
-- `api_key_env` is the **name** of an environment variable, not the secret itself. Put the real key in `.env` (e.g. `OPENAI_API_KEY=sk-your-key`). For Gemini, set `"provider": "gemini"`, `"model": "gemini-2.0-flash"`, and `"api_key_env": "GOOGLE_API_KEY"`.
+- `api_key_env` is the **name** of an environment variable, not the secret itself. Put the real key in `.env` (e.g. `OPENAI_API_KEY=sk-your-key`). For Gemini, set `"provider": "gemini"`, `"model": "gemini-3.6-flash"`, and `"api_key_env": "GOOGLE_API_KEY"`.
 - Any string in `data/config.json` can reference environment variables via `${VAR_NAME}` (useful for `ai.base_url`, private RSS URLs, webhook endpoints, or custom headers).
 - Set `"profile"` on a source to use it directly, omit it (or set `"auto"`) to match against all profiles, or pass an array like `["tech-news", "finance-news"]` to match among selected candidates.
 
@@ -333,14 +337,26 @@ Horizon is an open-source project maintained in spare time. If you'd like to sup
 
 ## Community
 
-Join the Horizon user and developer QQ group to share sources, profiles, and deployment tips.
+Join the Horizon QQ community to share sources, profiles, and deployment tips with other users and developers.
 
-<p align="center">
-  <img src="docs/assets/qq-group.png" alt="QR code for Horizon QQ group 1106121909" width="240" height="240" />
-  <br />
-  <strong>QQ group: 1106121909</strong><br />
-  Scan with QQ or search the group number to join.
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>Group 1 (full)</strong><br />
+      <img src="docs/assets/qq-group.png" alt="QR code for Horizon QQ group 1106121909" width="240" height="240" />
+      <br />
+      <strong>QQ group: 1106121909</strong>
+    </td>
+    <td align="center">
+      <strong>Group 2 (open)</strong><br />
+      <img src="docs/assets/qq-group-2.png" alt="QR code for Horizon QQ group 1139539935" width="240" height="240" />
+      <br />
+      <strong>QQ group: 1139539935</strong>
+    </td>
+  </tr>
+</table>
+
+<p align="center">To join Group 2, scan its QR code with QQ or search for 1139539935.</p>
 
 ### Community Projects
 
