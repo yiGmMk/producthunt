@@ -1,9 +1,9 @@
 ---
 title: Horizon
-date: 2026-12-29T01:53:32+08:00
+date: 2026-12-29T23:57:34+08:00
 draft: False
-image: https://images.unsplash.com/photo-1600696507408-6254262e6875?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg0ODAzODB8&ixlib=rb-4.1.0
-tags: ['github',AI News Aggregator, Daily Briefing Generator, RSS Content Curation]
+image: https://images.unsplash.com/photo-1653211103394-4ba2d0c0873b?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg1NTk3NjB8&ixlib=rb-4.1.0
+tags: ['github',AI news aggregation, daily briefing generation, custom editorial profiles]
 categories: ['github']
 ---
 
