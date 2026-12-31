@@ -1,9 +1,9 @@
 ---
 title: skills
-date: 2026-12-30T23:11:57+08:00
+date: 2026-12-31T23:27:26+08:00
 draft: False
-image: https://images.unsplash.com/photo-1723442723204-3c985de8e32f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NDM0NDZ8&ixlib=rb-4.1.0
-tags: ['github',AI coding agents, software engineering, test driven development]
+image: https://images.unsplash.com/photo-1499441447888-c65ee875055e?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg3MzA3OTB8&ixlib=rb-4.1.0
+tags: ['github',AI coding agents, software engineering, developer productivity]
 categories: ['github']
 ---
 

@@ -1,9 +1,9 @@
 ---
 title: agent-sprite-forge
-date: 2026-12-30T23:11:36+08:00
+date: 2026-12-31T23:27:02+08:00
 draft: False
-image: https://images.unsplash.com/photo-1700045109699-52ea6362f59f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NDM0NDZ8&ixlib=rb-4.1.0
-tags: ['github',AI sprite generation, 2D game assets, AI animation tools]
+image: https://images.unsplash.com/photo-1538215062820-0b0097c60c5f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg3MzA3OTB8&ixlib=rb-4.1.0
+tags: ['github',AI, 2D game art, sprite generation]
 categories: ['github']
 ---
 

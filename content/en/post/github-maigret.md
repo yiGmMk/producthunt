@@ -1,9 +1,9 @@
 ---
 title: maigret
-date: 2026-06-30T18:45:53+08:00
+date: 2026-12-31T23:28:37+08:00
 draft: False
-image: https://images.unsplash.com/photo-1542464035-59ec39c44a27?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODI4MTYxMTl8&ixlib=rb-4.1.0
-tags: ['github',OSINT, username search, information gathering]
+image: https://images.unsplash.com/photo-1700754491355-3d6858745045?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg3MzA3OTB8&ixlib=rb-4.1.0
+tags: ['github',Maigret, OSINT, Username Enumeration]
 categories: ['github']
 ---
 
@@ -31,6 +31,14 @@ categories: ['github']
     <a href="https://github.com/soxoj/maigret/blob/main/LICENSE">
         <img alt="License badge for Maigret" src="https://img.shields.io/github/license/soxoj/maigret?style=flat-square" />
     </a>
+    <a href="https://maigret.readthedocs.io/">
+        <img alt="Maigret documentation" src="https://img.shields.io/readthedocs/maigret?style=flat-square&label=docs" />
+    </a>
+  </div>
+  <div>
+    <a href="https://trendshift.io/repositories/12333">
+        <img alt="Maigret on Trendshift: #1 repository of the day" src="https://trendshift.io/api/badge/repositories/12333" width="182" height="40" />
+    </a>
   </div>
   <br>
   <div>
@@ -47,7 +55,11 @@ categories: ['github']
   </div>
   <br>
   <div>
-    <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+    <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.fr.md">Français</a>
+  </div>
+  <br>
+  <div>
+    📖 <a href="https://maigret.readthedocs.io/"><b>Documentation</b></a>
   </div>
   <br>
 </div>
@@ -56,42 +68,46 @@ categories: ['github']
 
 ## Sponsors
 
+<div align="center">
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret1">
+<img src="https://github.com/user-attachments/assets/f7f0a27f-ed81-4f86-a3af-cbea7837b4cb" alt="WebVetted OSINT" width="500">
+</a>
+<br><br>
+<i><b>Go beyond account enumeration.</b> WebVetted turns an email or username into a complete identity investigation with deep OSINT enrichment, breach intel, AI analysis, and an interactive identity graph.</i><br>
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret"><b>Start an Investigation →</b></a>
+</div>
+
+<br>
+
 <p align="center">
   <a href="https://www.rapidproxy.io/?ref=soxoj">
-    <img src="https://github.com/user-attachments/assets/1b4ad463-c6eb-448b-8e14-5792ee3d4181" width="220" alt="RapidProxy">
+    <img src="https://github.com/user-attachments/assets/4ed589d1-37cb-4a40-9273-bff4d6f1a514" width="500" alt="RapidProxy">
   </a>
 </p>
 
 <p>
-  <a href="https://www.rapidproxy.io/?ref=soxoj"><b>RapidProxy</b></a> provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction.<br>
-  90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic<br>
-  <b>Special Offer:</b> Try it free — Plans from $0.65/GB. Use code <code>RAPID10</code> for 10% off.
+  <a href="https://www.rapidproxy.io/?ref=soxoj"><b>RapidProxy</b></a> provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction. 90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic. <br>
+<b>Special Offer</b>: Try it free — Plans from $0.65/GB. Use code <b>RAPID10</b> for 10% off.
 </p>
-
-<br>
 
 <p align="center">
-  <a href="https://vaultproxies.net/?utm_source=maigret&utm_medium=readme">
-    <img src="https://i.imgur.com/TF165pP.gif" width="320" alt="VaultProxies">
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
   </a>
 </p>
 
 <p>
-  <a href="https://vaultproxies.net/?utm_source=maigret&utm_medium=readme"><b>VaultProxies</b></a> — The proxy network ops teams reach for when they're tired of getting throttled, flagged, or guessed.<br>
-  Enterprise-grade rotation • High uptime • Throttle-resistant routing<br>
-  <b>Special Offer:</b> Plans from $1/GB — as low as $0.50/GB. Use code <code>50OFF</code> for 50% off.
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>.
 </p>
-
-<br>
 
 <p align="center">
-  <a href="https://9proxy.com/?utm_source=Github&utm_campaign=obscura">
-    <img src="https://i.imgur.com/FleHdvu.gif" width="250" alt="9Proxy">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
   </a>
 </p>
 
 <p>
-  <a href="https://9proxy.com/?utm_source=Github&utm_campaign=obscura"><b>9Proxy</b></a> provides residential proxies from just <b>$0.018/IP or $0.68/GB</b>. 20M+ IPs across 90+ countries. Sticky or rotating sessions, managed from desktop or mobile app.
+  <strong>User Scanner:</strong> Email & phone carrier lookups, data breach intel, and Google Maps activity. <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">Get Started Free →</a>
 </p>
 
 ## Contents
@@ -115,7 +131,7 @@ pip install maigret
 maigret YOUR_USERNAME
 ```
 
-No install? Try the [community Telegram bot](https://sites.google.com/view/maigret-bot-link) or a [Cloud Shell](#cloud-shells). 
+No install? Try the [community Telegram bot](https://maigret.app/readme-en) or a [Cloud Shell](#cloud-shells). 
 
 Want a web UI? See [how to launch it](#web-interface).
 
@@ -123,7 +139,7 @@ See also: [Quick start](https://maigret.readthedocs.io/en/latest/quick-start.htm
 
 ## Main features
 
-- Supports 3,000+ sites ([see full list](https://github.com/soxoj/maigret/blob/main/sites.md)). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
+- Supports 30,000+ sites ([see full list](https://github.com/soxoj/maigret/blob/main/sites.md)). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
 - Embeddable in Python projects — import `maigret` and run searches programmatically (see [library usage](https://maigret.readthedocs.io/en/latest/library-usage.html)).
 - [Extracts](https://github.com/soxoj/socid_extractor) all available information about the account owner from profile pages and site APIs, including links to other accounts.
 - Performs recursive search using discovered usernames and other IDs.
@@ -136,20 +152,25 @@ See also: [Quick start](https://maigret.readthedocs.io/en/latest/quick-start.htm
 
 For the complete feature list, see the [features documentation](https://maigret.readthedocs.io/en/latest/features.html).
 
-### Used by
+### Trusted by
 
-Professional OSINT and social-media analysis tools built on Maigret:
+Maigret is a command-line tool you can run by hand, and also a building block inside many other open-source and commercial OSINT tools:
 
-<a href="https://github.com/SocialLinks-IO/sociallinks-api"><img height="60" alt="Social Links API" src="https://github.com/user-attachments/assets/789747b2-d7a0-4d4e-8868-ffc4427df660"></a>
-<a href="https://sociallinks.io/products/sl-crimewall"><img height="60" alt="Social Links Crimewall" src="https://github.com/user-attachments/assets/0b18f06c-2f38-477b-b946-1be1a632a9d1"></a>
-<a href="https://usersearch.ai/"><img height="60" alt="UserSearch" src="https://github.com/user-attachments/assets/66daa213-cf7d-40cf-9267-42f97cf77580"></a>
+- **75,000+ installs a month** of the Python library from PyPI, by CLI users and developers
+- **100+ public open-source projects** on GitHub depend on Maigret, among them [Flowsint](https://github.com/reconurge/flowsint), [Emploleaks](https://github.com/infobyte/emploleaks) by Infobyte and [InfoHound](https://github.com/Fundacio-i2CAT/InfoHound) by Fundació i2CAT
+- **15+ OSINT services and tools** run on Maigret's site database and checking engine, such as [Social Links](https://sociallinks.io/), [Noimosiny](https://noimosiny.com/), [WhatsMyName.io](https://whatsmyname.io/), [FreeUsername](https://freeusername.com/) and others:
+  - online APIs on Apify and other platforms
+  - Telegram and Discord bots
+  - mobile applications
+
+*Maigret is MIT-licensed. We don't maintain or vouch for third-party tools built on it.*
 
 ## Demo
 
 ### Video
 
 <a href="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ">
-  <img src="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ.svg" alt="asciicast" width="600">
+  <img src="https://raw.githubusercontent.com/soxoj/maigret/main/static/demo_asciicast.svg" alt="asciicast" width="600">
 </a>
 
 ### Reports
@@ -166,7 +187,7 @@ Professional OSINT and social-media analysis tools built on Maigret:
 
 Already ran the [In one minute](#one-minute) steps? You're set. Below are alternative methods.
 
-Don't want to install anything? Use the [community Telegram bot](https://sites.google.com/view/maigret-bot-link).
+Don't want to install anything? Use the [community Telegram bot](https://maigret.app/readme-en).
 
 ### Windows
 
@@ -194,6 +215,19 @@ Run Maigret in the browser via cloud shells or Jupyter notebooks:
 
 <a href="https://colab.research.google.com/gist/soxoj/879b51bc3b2f8b695abb054090645000/maigret-collab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" height="45"></a>
 <a href="https://mybinder.org/v2/gist/soxoj/9d65c2f4d3bec5dd25949197ea73cf3a/HEAD"><img src="https://mybinder.org/badge_logo.svg" alt="Open In Binder" height="45"></a>
+
+### Snap (Linux)
+
+<a href="https://snapcraft.io/maigret"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" height="50"></a>
+
+```bash
+sudo snap install maigret
+
+# usage
+maigret username
+```
+
+Available for amd64 and arm64, no Python required. The snap is strictly confined and can write inside your home directory, so run it from there. For USB drives, connect the interface once with `sudo snap connect maigret:removable-media`.
 
 ### Local installation (pip)
 
@@ -233,10 +267,10 @@ docker pull soxoj/maigret
 docker run -v /mydir:/app/reports soxoj/maigret:latest username --html
 
 # Web UI (open http://localhost:5000)
-docker run -p 5000:5000 soxoj/maigret:web
+docker run -p 127.0.0.1:5000:5000 soxoj/maigret:web
 
 # Web UI on a custom port
-docker run -e PORT=8080 -p 8080:8080 soxoj/maigret:web
+docker run -e PORT=8080 -p 127.0.0.1:8080:8080 soxoj/maigret:web
 
 # manual build
 docker build -t maigret .                  # CLI image (default target)
@@ -254,10 +288,10 @@ PDF reports (`--pdf`) are an optional extra — install with `pip install 'maigr
 ### Examples
 
 ```bash
-# make HTML, PDF, and Xmind8 reports
+# make HTML, PDF, and XMind reports
 maigret user --html
 maigret user --pdf
-maigret user --xmind #Output not compatible with xmind 2022+
+maigret user --xmind # legacy XML with a manifest for XMind 2022+ readers
 
 # machine-readable exports
 maigret user --json ndjson   # newline-delimited JSON (also: --json simple)
@@ -292,6 +326,12 @@ Run `maigret --help` for all options. Docs: [CLI options](https://maigret.readth
 
 Maigret has a built-in web UI with a results graph and downloadable reports.
 
+Don't want to run it yourself? Deploy the published `soxoj/maigret:web` Docker image as a hosted app in one click:
+
+<a href="https://render.com/deploy?repo=https://github.com/soxoj/maigret&path=utils/render.yaml"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="40"></a>
+
+Runs on Render's free tier (spins down after 15 min idle, spins back up on the next request). A password is generated for the instance: copy `MAIGRET_WEB_PASSWORD` from the Environment tab in the Render dashboard. Any username works.
+
 <details>
 <summary>Web Interface Screenshots</summary>
 
@@ -307,6 +347,16 @@ maigret --web 5000
 
 Open http://127.0.0.1:5000, enter a username, and view results.
 
+### Scripts and AI agents
+
+**For a program or an AI agent, ask for a machine-readable report and read the file, not the terminal:**
+
+```bash
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+```
+
+The username is positional (there is no `--username`), the default scan covers the top 500 sites, and `--print-errors` tells a blocked check from a real miss. To test a result for a false positive, search the same site for a name that cannot exist: `maigret qzxvw93kfpl2 --site SiteName`. Details: [running Maigret from a script or an AI agent](https://maigret.readthedocs.io/en/latest/ai-agents.html).
+
 ### Python library
 
 **Maigret can be embedded in your own Python projects.** The CLI is a thin wrapper around an async function you can call directly — build custom pipelines, feed results into your own tooling, or run it inside a larger OSINT workflow.
@@ -317,13 +367,14 @@ See the full [library usage guide](https://maigret.readthedocs.io/en/latest/libr
 
 - `--parse URL` — parse a profile page, extract IDs/usernames, and use them to kick off a recursive search.
 - `--permute` — generate likely username variants from two or more inputs (e.g. `john doe` → `johndoe`, `j.doe`, …) and search for all of them.
+- `--confidence` — label every found account `high`, `medium` or `low` by the evidence behind it: extracted profile data or both page markers, a single marker or a page that names the user, or just a status code. See [confidence levels](https://maigret.readthedocs.io/en/latest/features.html#confidence-levels).
 - `--self-check [--auto-disable]` — verify `usernameClaimed` / `usernameUnclaimed` pairs against live sites for maintainers auditing the database.
 - `--ai` / `--ai-model` — run the [AI analysis](#ai-analysis) over the search results and stream a short investigation summary to the terminal.
 
 <a id="ai-analysis"></a>
 ### AI analysis
 
-[![asciicast](https://asciinema.org/a/979404.svg)](https://asciinema.org/a/979404)
+[![asciicast](https://raw.githubusercontent.com/soxoj/maigret/main/static/ai_analysis_asciicast.svg)](https://asciinema.org/a/979404)
 
 `--ai` collects the search results, builds an internal Markdown report, and sends it to an OpenAI-compatible chat completion endpoint to produce a short, neutral investigation summary (likely real name, location, occupation, interests, languages, confidence, follow-up leads). Per-site progress is suppressed and the model's output is streamed to stdout.
 
