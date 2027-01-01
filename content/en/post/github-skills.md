@@ -1,9 +1,9 @@
 ---
 title: skills
-date: 2026-12-31T23:27:26+08:00
+date: 2027-01-01T23:54:43+08:00
 draft: False
-image: https://images.unsplash.com/photo-1499441447888-c65ee875055e?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg3MzA3OTB8&ixlib=rb-4.1.0
-tags: ['github',AI coding agents, software engineering, developer productivity]
+image: https://images.unsplash.com/photo-1591017895394-a8cf6762a468?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg4MTg4MTl8&ixlib=rb-4.1.0
+tags: ['github',AI coding agents, software engineering, domain modeling]
 categories: ['github']
 ---
 
