@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Differentiable Programming on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/differentiable-programming/</link>
+        <description>Recent content in Differentiable Programming on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Tue, 29 Dec 2026 01:54:26 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/differentiable-programming/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>warp</title>
+        <link>https://producthunt.programnotes.cn/en/p/warp/</link>
+        <pubDate>Tue, 29 Dec 2026 01:54:26 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/warp/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1676051009149-dbac00037e62?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg0ODAzODB8&amp;ixlib=rb-4.1.0" alt="Featured image of post warp" /&gt;&lt;h1 id=&#34;nvidiawarp&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA/warp&lt;/a&gt;
+&lt;/h1&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://badge.fury.io/py/warp-lang&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://badge.fury.io/py/warp-lang.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;PyPI version&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://opensource.org/license/Apache-2.0&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/badge/License-Apache_2.0-blue.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;License&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;img src=&#34;https://img.shields.io/github/commit-activity/m/NVIDIA/warp?link=https%3A%2F%2Fgithub.com%2FNVIDIA%2Fwarp%2Fcommits%2Fmain&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;GitHub commit activity&#34;
+	
+	
+&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://pepy.tech/projects/warp-lang&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://api.pepy.tech/badge/warp-lang/month&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Downloads&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://codecov.io/github/NVIDIA/warp&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://codecov.io/github/NVIDIA/warp/graph/badge.svg?token=7O1KSM79FG&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;codecov&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;img src=&#34;https://github.com/NVIDIA/warp/actions/workflows/ci.yml/badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;GitHub - CI&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;h1 id=&#34;nvidia-warp&#34;&gt;NVIDIA Warp
+&lt;/h1&gt;&lt;p&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://nvidia.github.io/warp/stable/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Documentation&lt;/a&gt;&lt;/strong&gt; | &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/CHANGELOG.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Changelog&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Warp is a Python framework for GPU-accelerated simulation, robotics, and machine learning. Warp takes
+regular Python functions and JIT compiles them to efficient kernel code that can run on the CPU or GPU.&lt;/p&gt;
+&lt;p&gt;Warp comes with a rich set of primitives for physics simulation, robotics, geometry processing,
+and more. Warp kernels are differentiable and can be used as part of machine-learning pipelines
+with frameworks such as PyTorch, JAX and Paddle.&lt;/p&gt;
+&lt;div align=&#34;center&#34;&gt;
+    &lt;img src=&#34;https://github.com/NVIDIA/warp/raw/main/docs/img/header.jpg&#34;&gt;
+    &lt;p&gt;&lt;i&gt;A selection of physical simulations computed with Warp&lt;/i&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;quick-start&#34;&gt;Quick Start
+&lt;/h2&gt;&lt;p&gt;Simulate one million particles under gravitational attraction, in 20 lines:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;25
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;warp&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;as&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;wp&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;numpy&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;as&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;np&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;num_particles&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1_000_000&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;dt&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;0.01&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nd&#34;&gt;@wp.kernel&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;def&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;gravity_step&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;pos&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vec3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;],&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;vel&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vec3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;i&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;tid&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;position&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pos&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;dist_sq&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;length_sq&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;position&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;0.01&lt;/span&gt;  &lt;span class=&#34;c1&#34;&gt;# softened distance&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;acc&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;1000.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dist_sq&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;normalize&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;position&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;  &lt;span class=&#34;c1&#34;&gt;# gravitational pull toward origin&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;vel&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;vel&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;acc&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dt&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;pos&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pos&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;vel&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dt&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;rng&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;np&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;random&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;default_rng&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;42&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;positions&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;rng&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;normal&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;size&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;num_particles&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)),&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dtype&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vec3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;velocities&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;rng&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;normal&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;size&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;num_particles&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)),&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dtype&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vec3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;for&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;_&lt;/span&gt; &lt;span class=&#34;ow&#34;&gt;in&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;range&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;100&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;wp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;launch&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;gravity_step&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dim&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;num_particles&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;inputs&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;positions&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;velocities&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;])&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;positions&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;numpy&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;())&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;installing&#34;&gt;Installing
+&lt;/h2&gt;&lt;p&gt;Warp requires Python 3.11 or newer. We publish &lt;code&gt;warp-lang&lt;/code&gt; wheels on PyPI for Windows (x86-64 and experimental Arm64), Linux (x86-64 and AArch64), and macOS (Apple Silicon). The Windows and Linux wheels support CPU execution and CUDA acceleration. The macOS wheels support CPU execution but not Metal acceleration.&lt;/p&gt;
+&lt;p&gt;PyPI and nightly wheels for Linux and Windows use CUDA Toolkit 13.4. They require an NVIDIA R580-series or newer driver and a Turing (&lt;code&gt;sm_75&lt;/code&gt;) or newer GPU for CUDA acceleration. For CUDA 12 environments, download a &lt;code&gt;+cu12&lt;/code&gt; wheel from &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Releases&lt;/a&gt; or build Warp from source with CUDA 12.&lt;/p&gt;
+&lt;p&gt;Starting with Warp 1.19.0, PyPI releases and release candidates include experimental Windows on Arm wheels.
+Install with &lt;code&gt;pip install warp-lang&lt;/code&gt; from an Arm64 Python environment; see the
+&lt;a class=&#34;link&#34; href=&#34;https://nvidia.github.io/warp/stable/user_guide/installation.html#windows-on-arm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Windows on Arm installation notes&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The easiest way to install Warp is from &lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/warp-lang/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;PyPI&lt;/a&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pip install warp-lang
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You can also use &lt;code&gt;pip install &amp;quot;warp-lang[examples]&amp;quot;&lt;/code&gt; to install additional dependencies for running examples and USD-related features.&lt;/p&gt;
+&lt;p&gt;For nightly builds, conda, CUDA 12 compatibility wheels, building from source, and CUDA driver requirements, see the
+&lt;a class=&#34;link&#34; href=&#34;https://nvidia.github.io/warp/stable/user_guide/installation.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Installation Guide&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;tutorial-notebooks&#34;&gt;Tutorial Notebooks
+&lt;/h2&gt;&lt;p&gt;The &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/README.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA Accelerated Computing Hub&lt;/a&gt; also hosts Warp
+tutorial notebooks that can be opened in Colab:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Notebook&lt;/th&gt;
+          &lt;th&gt;Colab Link&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/01__intro_to_warp.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;01. Introduction to NVIDIA Warp&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://colab.research.google.com/github/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/01__intro_to_warp.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://colab.research.google.com/assets/colab-badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Open In Colab&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/02__ising_model.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;02. Ising Model&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://colab.research.google.com/github/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/02__ising_model.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://colab.research.google.com/assets/colab-badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Open In Colab&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/03__navier_stokes_solver.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;03. 2D Navier-Stokes Solver&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://colab.research.google.com/github/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/03__navier_stokes_solver.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://colab.research.google.com/assets/colab-badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Open In Colab&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/04__differentiable_navier_stokes_solver.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;04. Differentiable Simulations in Warp&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://colab.research.google.com/github/NVIDIA/accelerated-computing-hub/blob/main/tutorials/warp/notebooks/04__differentiable_navier_stokes_solver.ipynb&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://colab.research.google.com/assets/colab-badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Open In Colab&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;running-examples&#34;&gt;Running Examples
+&lt;/h2&gt;&lt;p&gt;The &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/tree/main/warp/examples&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;warp/examples&lt;/a&gt; directory contains examples
+covering physics simulation, geometry processing, optimization, and tile-based GPU programming.
+Before running examples, install the optional example dependencies using:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pip install &amp;#34;warp-lang[examples]&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Examples can be run from the command-line as follows:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python -m warp.examples.&amp;lt;example_subdir&amp;gt;.&amp;lt;example&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Most examples can be run on either the CPU or a CUDA-capable device, but a handful require a CUDA-capable device. These are marked at the top of the example script. Some examples generate USD files containing time-sampled animations in the current working directory. These can be viewed in Pixar&amp;rsquo;s UsdView, Blender, or any USD-compatible viewer.&lt;/p&gt;
+&lt;p&gt;To browse the example source code, you can open the directory where the files are located like this:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python -m warp.examples.browse
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;warpexamplescore&#34;&gt;warp/examples/core
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_dem.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_dem.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_fluid.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_fluid.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_graph_capture.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_graph_capture.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_mesh.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_mesh.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;dem&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;fluid&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;graph capture&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;mesh&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_nvdb.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_nvdb.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_raycast.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_raycast.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_raymarch.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_raymarch.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_sample_mesh.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_sample_mesh.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;nvdb&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;raycast&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;raymarch&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;sample mesh&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_sph.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_sph.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_torch.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_torch.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_wave.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_wave.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_fft_poisson_navier_stokes_2d.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_fft_poisson_navier_stokes_2d.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;sph&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;torch&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;wave&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;2-D incompressible turbulence in a periodic box&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_fdtd_3d.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/core_fdtd_3d.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;3-D FDTD Luneburg lens&lt;br&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_fdtd_3d.py&#34;&gt;single GPU&lt;/a&gt; · &lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/distributed/example_fdtd_3d_nccl.py&#34;&gt;multi GPU&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;warpexamplesgeometry&#34;&gt;warp/examples/geometry
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/geometry/example_isosurface.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/geometry_isosurface.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/geometry/example_sparse_marching_cubes.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/geometry_sparse_marching_cubes.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;isosurface&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;sparse marching cubes&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;warpexamplesfem&#34;&gt;warp/examples/fem
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_diffusion_3d.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_diffusion_3d.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_mixed_elasticity.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_mixed_elasticity.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_apic_fluid.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_apic_fluid.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_streamlines.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_streamlines.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;diffusion 3d&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;mixed elasticity&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;apic fluid&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;streamlines&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_distortion_energy.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_distortion_energy.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_taylor_green.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_taylor_green.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_kelvin_helmholtz.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_kelvin_helmholtz.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_magnetostatics.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_magnetostatics.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;distortion energy&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;taylor green&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;kelvin helmholtz&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;magnetostatics&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_adaptive_grid.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_adaptive_grid.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_nonconforming_contact.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_nonconforming_contact.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_darcy_ls_optimization.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_darcy_ls_optimization.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_elastic_shape_optimization.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/fem_elastic_shape_optimization.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;adaptive grid&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;nonconforming contact&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;darcy level-set optimization&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;elastic shape optimization&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_cantilever_topology_optimization.py&#34;&gt;&lt;img src=&#34;./docs/img/examples/fem_cantilever_topology_optimization.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;cantilever topology optimization&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;warpexamplesoptim&#34;&gt;warp/examples/optim
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_diffray.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/optim_diffray.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_fluid_checkpoint.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/optim_fluid_checkpoint.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_particle_repulsion.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/optim_particle_repulsion.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_navier_stokes_perturbation.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/optim_navier_stokes_perturbation.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;diffray&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;fluid checkpoint&lt;br&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_fluid_checkpoint.py&#34;&gt;basic&lt;/a&gt; · &lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_fluid_checkpoint_custom_backward.py&#34;&gt;custom backward&lt;/a&gt;&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;particle repulsion&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;navier-stokes perturbation&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_implicit_projection.py&#34;&gt;&lt;img src=&#34;./docs/img/examples/optim_implicit_projection.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/optim/example_quat_shape_align.py&#34;&gt;&lt;img src=&#34;./docs/img/examples/optim_quat_shape_align.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;implicit projection&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;quaternion shape alignment&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;warpexamplestile&#34;&gt;warp/examples/tile
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/tile/example_tile_mlp.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/tile_mlp.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/tile/example_tile_nbody.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/tile_nbody.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/tile/example_tile_mcgp.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/tile_mcgp.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;mlp&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;nbody&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;mcgp&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;warpexamplesinterop&#34;&gt;warp/examples/interop
+&lt;/h3&gt;&lt;table&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;a href=&#34;https://github.com/NVIDIA/warp/blob/main/warp/examples/interop/example_cutile_neural_sdf.py&#34;&gt;&lt;img src=&#34;https://media.githubusercontent.com/media/NVIDIA/warp/refs/heads/main/docs/img/examples/interop_cutile_neural_sdf.png&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;/td&gt;
+            &lt;td width=&#34;25%&#34;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td align=&#34;center&#34;&gt;cutile neural sdf&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;&lt;/td&gt;
+            &lt;td align=&#34;center&#34;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;learn-more&#34;&gt;Learn More
+&lt;/h2&gt;&lt;p&gt;Please see the following resources for additional background on Warp:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://developer.nvidia.com/warp-python&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Product Page&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.nvidia.com/en-us/on-demand/session/gtc26-dlit81837/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;How to Use NVIDIA Warp to Build GPU-Accelerated Computational Physics Simulations&lt;/a&gt; (GTC 2026 tutorial)&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://dl.acm.org/doi/10.1145/3664475.3664543&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SIGGRAPH 2024 Course Slides&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.nvidia.com/en-us/on-demand/session/gtc24-s63345/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GTC 2024 Presentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.nvidia.com/en-us/on-demand/session/gtcspring22-s41599&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GTC 2022 Presentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.nvidia.com/en-us/on-demand/session/gtcspring21-s31838&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GTC 2021 Presentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://dl.acm.org/doi/abs/10.1145/3476117.3483433&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SIGGRAPH Asia 2021 Differentiable Simulation Course&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;support&#34;&gt;Support
+&lt;/h2&gt;&lt;p&gt;See the &lt;a class=&#34;link&#34; href=&#34;https://nvidia.github.io/warp/stable/user_guide/faq.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;FAQ&lt;/a&gt; for common questions.&lt;/p&gt;
+&lt;p&gt;Report bugs, request features, and suggest documentation improvements through
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/issues&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Issues&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Ask usage questions and discuss early ideas in
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/discussions&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Discussions&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For inquiries not suited for public discussion, please email &lt;a class=&#34;link&#34; href=&#34;mailto:warp-python@nvidia.com&#34; &gt;warp-python@nvidia.com&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;contributing&#34;&gt;Contributing
+&lt;/h2&gt;&lt;p&gt;Contributions and pull requests from the community are welcome.
+Please see the &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/CONTRIBUTING.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Contribution Guide&lt;/a&gt; for more
+information on contributing to the development of Warp.&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;Warp is provided under the Apache License, Version 2.0.
+Please see &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/LICENSE.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;LICENSE.md&lt;/a&gt; for full license text.&lt;/p&gt;
+&lt;p&gt;This project will download and install additional third-party open source software projects.
+Review the license terms of these open source projects before use.&lt;/p&gt;
+&lt;h3 id=&#34;building-from-source&#34;&gt;Building from Source
+&lt;/h3&gt;&lt;p&gt;When building Warp from source using the &lt;code&gt;build_lib.py&lt;/code&gt; script, the build process automatically
+downloads &lt;a class=&#34;link&#34; href=&#34;https://developer.nvidia.com/cublasdx-downloads&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA libmathdx&lt;/a&gt;. Pre-built Warp
+packages (e.g., from PyPI) already include libmathdx statically linked into the library binaries.
+In both cases, libmathdx is governed by the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/licenses/libmathdx-LICENSE.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA Software License Agreement&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external
+materials. Those retrieved materials are not distributed with this software and are governed solely
+by separate terms, conditions and licenses. You are solely responsible for finding, reviewing and
+complying with all applicable terms, conditions, and licenses, and for verifying the security,
+integrity and suitability of any retrieved materials for your specific use case. This software is
+provided &amp;ldquo;AS IS&amp;rdquo;, without warranty of any kind. The author makes no representations or warranties
+regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or
+legal consequences from your use or inability to use this software or any retrieved materials. Use
+this software and the retrieved materials at your own risk.&lt;/p&gt;
+&lt;h3 id=&#34;bundled-cuda-toolkit-components&#34;&gt;Bundled CUDA Toolkit Components
+&lt;/h3&gt;&lt;p&gt;Pre-built Warp packages statically link the following NVIDIA CUDA Toolkit components into the library
+binaries: NVRTC, the CUDA runtime, nvPTXCompiler, and nvJitLink. Warp&amp;rsquo;s repository and packages also
+include the libdevice bitcode library (&lt;code&gt;warp/native/libdevice/libdevice.10.bc&lt;/code&gt;). These components are
+governed by the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/licenses/cuda-LICENSE.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA Software License Agreement and CUDA Supplement&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Licenses for other third-party code included in Warp are in the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/tree/main/licenses&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;licenses&lt;/a&gt; directory.&lt;/p&gt;
+&lt;h3 id=&#34;optional-cutile-dependencies&#34;&gt;Optional cuTile Dependencies
+&lt;/h3&gt;&lt;p&gt;The experimental cuTile interoperability module (&lt;code&gt;warp.experimental.cutile&lt;/code&gt;) relies on optional
+dependencies that are not bundled in Warp&amp;rsquo;s wheels or source distribution. Users install them
+explicitly through pip, either individually or through the &lt;code&gt;warp-lang[cutile]&lt;/code&gt; extra. Pip handles
+the installation; Warp uses the installed packages and tools without downloading or installing
+them itself.&lt;/p&gt;
+&lt;p&gt;The cuTile packages themselves, &lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/cuda-tile/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;cuda-tile&lt;/a&gt; and
+&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/cuda-tile-preview/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;cuda-tile-preview&lt;/a&gt;, are open source (Apache-2.0).
+They depend on the following NVIDIA proprietary CUDA Toolkit components, which are governed by the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/licenses/cuda-LICENSE.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA Software License Agreement and CUDA Supplement&lt;/a&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-cuda-crt/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-cuda-crt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-cuda-nvcc/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-cuda-nvcc&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-cuda-runtime/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-cuda-runtime&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-cuda-tileiras/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-cuda-tileiras&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-nvjitlink/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-nvjitlink&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://pypi.org/project/nvidia-nvvm/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;nvidia-nvvm&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;publications--citation&#34;&gt;Publications &amp;amp; Citation
+&lt;/h2&gt;&lt;h3 id=&#34;research-using-warp&#34;&gt;Research Using Warp
+&lt;/h3&gt;&lt;p&gt;Our &lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/PUBLICATIONS.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;PUBLICATIONS.md&lt;/a&gt; file lists academic and research
+publications that leverage the capabilities of Warp.
+We encourage you to add your own published work using Warp to this list.&lt;/p&gt;
+&lt;h3 id=&#34;citing-warp&#34;&gt;Citing Warp
+&lt;/h3&gt;&lt;p&gt;If you use Warp in your research, please use the &amp;ldquo;Cite this repository&amp;rdquo; button on the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub repository&lt;/a&gt; page or refer to the
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/NVIDIA/warp/blob/main/CITATION.cff&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;CITATION.cff&lt;/a&gt; file for citation information.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>

@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>AI Security Scanner on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/ai-security-scanner/</link>
+        <description>Recent content in AI Security Scanner on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Tue, 22 Dec 2026 01:00:01 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/ai-security-scanner/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>OpenHack</title>
+        <link>https://producthunt.programnotes.cn/en/p/openhack/</link>
+        <pubDate>Tue, 22 Dec 2026 01:00:01 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/openhack/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1718132564449-bb996c49fe75?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc4NzIzMTB8&amp;ixlib=rb-4.1.0" alt="Featured image of post OpenHack" /&gt;&lt;h1 id=&#34;openhackaiopenhack&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/openhackai/OpenHack&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;openhackai/OpenHack&lt;/a&gt;
+&lt;/h1&gt;&lt;h1 id=&#34;openhack&#34;&gt;OpenHack
+&lt;/h1&gt;&lt;p align=&#34;center&#34;&gt;
+ &lt;a href=&#34;https://www.star-history.com/openhackai/openhack&#34;&gt;
+  &lt;picture&gt;&lt;source media=&#34;(prefers-color-scheme: dark)&#34; srcset=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=rank&amp;theme=dark&#34; /&gt;&lt;source media=&#34;(prefers-color-scheme: light)&#34; srcset=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=rank&#34; /&gt;&lt;img alt=&#34;Star History Rank&#34; src=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=rank&#34; /&gt;&lt;/picture&gt; &lt;picture&gt;&lt;source media=&#34;(prefers-color-scheme: dark)&#34; srcset=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=trending&amp;theme=dark&#34; /&gt;&lt;source media=&#34;(prefers-color-scheme: light)&#34; srcset=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=trending&#34; /&gt;&lt;img alt=&#34;GitHub Trending Repository of the Day&#34; src=&#34;https://api.star-history.com/badge?repo=openhackai/OpenHack&amp;type=trending&#34; /&gt;&lt;/picture&gt;
+ &lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://producthunt.programnotes.cn/docs/assets/openhack-v2-demo.gif&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;OpenHack v2 demo showing onboarding, scanning, and reviewing findings&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;OpenHack does two things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Source scans&lt;/strong&gt; map your codebase, assign focused source reviews, challenge each candidate finding, and judge the evidence. A confirmed finding comes with a proof of concept to run yourself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pentests&lt;/strong&gt; test a running web app from the outside in a Docker sandbox, have each finding reproduced by a separate agent, and write and run a proof of concept. See &lt;a class=&#34;link&#34; href=&#34;#pentests&#34; &gt;Pentests&lt;/a&gt; and the &lt;a class=&#34;link&#34; href=&#34;https://openhack.com/benchmarks&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;benchmarks&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Scan history, findings, notes, and configuration stay in your local workspace. No account is needed. The selected AI provider processes the source excerpts or requests needed for each review.&lt;/p&gt;
+&lt;h2 id=&#34;install&#34;&gt;Install
+&lt;/h2&gt;&lt;p&gt;On macOS or Linux:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -fsSL https://install.openhack.com &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The installer currently selects &lt;strong&gt;v2.1.1&lt;/strong&gt;. It detects your OS and processor, downloads the matching GitHub release archive, verifies its SHA-256 checksum, and installs &lt;code&gt;openhack&lt;/code&gt; in &lt;code&gt;~/.local/bin&lt;/code&gt;. License notices are preserved in &lt;code&gt;~/.local/bin/openhack-licenses&lt;/code&gt;. It needs no sudo, does not modify shell profiles, and does not start the app automatically. If needed, add the directory to your current terminal&amp;rsquo;s PATH:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;PATH&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$HOME&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;/.local/bin:&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$PATH&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To select a version or installation directory:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -fsSL https://install.openhack.com &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; sh -s -- --version 2.1.1 --install-dir &lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$HOME&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;/.local/bin&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Release status:&lt;/strong&gt; &lt;a class=&#34;link&#34; href=&#34;https://github.com/openhackai/OpenHack/releases/tag/v2.1.1&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;v2.1.1 is available&lt;/a&gt; for macOS and Linux. Both macOS builds are Developer ID signed and Apple notarized. Windows downloads are deferred until publisher signing is ready. Earlier releases use the previous harness and are not installed by this script.&lt;/p&gt;
+&lt;p&gt;To install manually, use the standalone downloads on &lt;a class=&#34;link&#34; href=&#34;https://github.com/openhackai/OpenHack/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Releases&lt;/a&gt;. Choose the archive matching your operating system and processor:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Operating system&lt;/th&gt;
+          &lt;th&gt;Processor&lt;/th&gt;
+          &lt;th&gt;Archive suffix&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;macOS&lt;/td&gt;
+          &lt;td&gt;Apple Silicon&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;darwin-arm64.tar.gz&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;macOS&lt;/td&gt;
+          &lt;td&gt;Intel&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;darwin-x64.tar.gz&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Linux&lt;/td&gt;
+          &lt;td&gt;ARM64&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;linux-arm64.tar.gz&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Linux&lt;/td&gt;
+          &lt;td&gt;x64&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;linux-x64.tar.gz&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The standalone executable includes the Bun runtime, dashboard assets and the pentest engine. It requires no separate Bun, Node.js, Python, or package installation; pentests also need Docker (see &lt;a class=&#34;link&#34; href=&#34;#pentests&#34; &gt;Pentests&lt;/a&gt;). Linux archives target glibc systems; Alpine/musl is not supported by these builds.&lt;/p&gt;
+&lt;p&gt;Extract the archive, then run &lt;code&gt;openhack&lt;/code&gt;. You can place the executable in a directory on your &lt;code&gt;PATH&lt;/code&gt; to run it from any terminal. Archives also include licenses and a build manifest; a separate SHA-256 checksum file accompanies each download.&lt;/p&gt;
+&lt;p&gt;An AI provider is required to scan. API-key mode needs no additional provider software. To use a Codex or Claude Code subscription, install and sign in to that provider&amp;rsquo;s official CLI.&lt;/p&gt;
+&lt;h2 id=&#34;start-your-first-scan&#34;&gt;Start your first scan
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;OpenHack opens the dashboard at &lt;strong&gt;http://127.0.0.1:6969&lt;/strong&gt;. The inline setup walks you through four steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Connect a provider.&lt;/strong&gt; Use an existing Codex or Claude Code login, save an API key (OpenAI, Anthropic, Morph, or a hosted service such as OpenRouter, Together AI, Fireworks AI, Groq, DeepSeek, Mistral AI, xAI or Cerebras), or add another OpenAI-compatible endpoint.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Choose a model.&lt;/strong&gt; Pick one the provider lists, or type a model ID.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Choose a project.&lt;/strong&gt; Browse with the native folder chooser or enter a directory path. On systems without a native chooser, use the built-in folder browser. You can skip this and scan later.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Start the scan.&lt;/strong&gt; Review the settings and follow the scan&amp;rsquo;s progress.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After setup, &lt;strong&gt;Run scan&lt;/strong&gt; opens a page where you pick a project you scanned before or another folder, and the provider and model for that scan.&lt;/p&gt;
+&lt;p&gt;The dashboard runs in the background. Closing the browser leaves it running; running &lt;code&gt;openhack&lt;/code&gt; again reopens it. Use &lt;code&gt;openhack --no-open&lt;/code&gt; to start it without opening a browser, or &lt;code&gt;openhack --port 6970&lt;/code&gt; to choose another port.&lt;/p&gt;
+&lt;h2 id=&#34;providers&#34;&gt;Providers
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Provider&lt;/th&gt;
+          &lt;th&gt;Authentication&lt;/th&gt;
+          &lt;th&gt;Billing&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;OpenAI API&lt;/td&gt;
+          &lt;td&gt;OpenAI API key&lt;/td&gt;
+          &lt;td&gt;Your API account&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Anthropic API&lt;/td&gt;
+          &lt;td&gt;Anthropic API key&lt;/td&gt;
+          &lt;td&gt;Your API account&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Morph&lt;/td&gt;
+          &lt;td&gt;Morph API key&lt;/td&gt;
+          &lt;td&gt;Your Morph account&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Hosted OpenAI-compatible services&lt;/td&gt;
+          &lt;td&gt;An API key for OpenRouter, Together AI, Fireworks AI, Groq, DeepSeek, Mistral AI, xAI or Cerebras&lt;/td&gt;
+          &lt;td&gt;That service&amp;rsquo;s account&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Custom endpoint&lt;/td&gt;
+          &lt;td&gt;Any other OpenAI-compatible API (Chat Completions or Responses), with a bearer key, a key in another header, or no key&lt;/td&gt;
+          &lt;td&gt;Wherever the endpoint bills&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Codex&lt;/td&gt;
+          &lt;td&gt;Official Codex CLI login&lt;/td&gt;
+          &lt;td&gt;ChatGPT plan limits or API billing, depending on the login&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Claude Code&lt;/td&gt;
+          &lt;td&gt;Official Claude Code CLI login&lt;/td&gt;
+          &lt;td&gt;Your Claude plan&amp;rsquo;s usage limits&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Connect a provider in &lt;strong&gt;Settings&lt;/strong&gt; or use environment variables for API access:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;OPENAI_API_KEY&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;your-api-key&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project --openai
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;ANTHROPIC_API_KEY&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;your-api-key&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project --anthropic
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;MORPH_API_KEY&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;your-api-key&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project --provider morph
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;A custom endpoint is set up in &lt;strong&gt;Settings · Provider&lt;/strong&gt;: its name, base URL (usually ending in &lt;code&gt;/v1&lt;/code&gt;), API (Chat Completions for most gateways and model servers, Responses for OpenAI and Azure OpenAI), and how it takes its key. It works with gateways such as OpenRouter or LiteLLM and with model servers on your machine such as vLLM, Ollama or LM Studio. When the endpoint cannot list its models, type the model ID in Settings; scans and the assistant refuse to use an endpoint that has no model and say so. Scans need a model that supports tool calling.&lt;/p&gt;
+&lt;p&gt;Source scans work with every provider above. Pentests need OpenAI, Morph, or an OpenAI-compatible endpoint (hosted or custom); a Codex or Claude Code subscription cannot run a pentest yet.&lt;/p&gt;
+&lt;p&gt;For existing subscriptions:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;codex login
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project --codex
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;claude auth login
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project --claude-code
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;OpenHack keeps control of the scanning workflow and source tools. Subscription adapters invoke the provider CLI in an isolated temporary directory with its native execution tools disabled. They reuse the CLI&amp;rsquo;s authentication without copying its login tokens.&lt;/p&gt;
+&lt;p&gt;Use a current provider CLI that supports OpenHack&amp;rsquo;s isolation flags. Model access and usage limits depend on your provider account. Subscription requests can be slower because each tool round invokes the CLI again.&lt;/p&gt;
+&lt;p&gt;Select a provider and model in Settings or from the terminal:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack providers
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack config &lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; provider codex
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack config &lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; model gpt-6-sol
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack config &lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; reasoning high
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Switching the saved provider chooses its default model. A model supplied for an individual scan applies only to that scan. Resumed scans retain their original provider, model, and configuration.&lt;/p&gt;
+&lt;h2 id=&#34;dashboard&#34;&gt;Dashboard
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;OpenHack Assistant:&lt;/strong&gt; the home page. Ask about your projects and findings in plain language, or tell it to start a scan, resume one, triage a finding, or set up a pentest. Creating, editing, deleting or starting a pentest is shown as a Run / Cancel card you approve first; API keys never pass through the chat.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dashboard:&lt;/strong&gt; project overview, open findings, severity counts, and recent scans.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scans:&lt;/strong&gt; all projects, live activity, agent tasks, coverage, findings, estimated cost, and controls to stop or resume scans.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Findings:&lt;/strong&gt; code and pentest findings in one inbox: source or request/response evidence, validation, proof of concept, remediation guidance, notes, and manual open/resolved/dismissed status. A &lt;strong&gt;Validated&lt;/strong&gt; filter hides everything that was not confirmed, and &lt;strong&gt;Copy for agent&lt;/strong&gt; hands a finding to a coding agent.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pentests:&lt;/strong&gt; engagements against running web apps, their runs with live progress, a graph of the routes found and how findings connect, and what each run found. See &lt;a class=&#34;link&#34; href=&#34;#pentests&#34; &gt;Pentests&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Projects:&lt;/strong&gt; every folder you have scanned, with its scans and open findings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenHack Pro:&lt;/strong&gt; learn about the enterprise product&amp;rsquo;s business-impact assessment, triage, automatic fixes, and Slack integration. These are Pro capabilities, not integrations enabled in the local scanner.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Settings:&lt;/strong&gt; provider credentials, model, reasoning effort, worker count, the most a scan may spend, tool rounds, system instructions, pentest defaults, updates, and local configuration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A scan&amp;rsquo;s cost is estimated from the provider&amp;rsquo;s published token prices; it shows as unknown for subscriptions and for models with no published price. A scan stops at its spend limit ($50 unless you change it) where prices are known.&lt;/p&gt;
+&lt;p&gt;A scan with useful results and unfinished work is marked &lt;strong&gt;Partial&lt;/strong&gt;. Its findings remain available, and resume retries unfinished tasks. A partial scan does not mean the codebase is clean.&lt;/p&gt;
+&lt;h2 id=&#34;pentests&#34;&gt;Pentests
+&lt;/h2&gt;&lt;p&gt;A pentest tests a running web app from the outside, as an attacker would, inside a Docker sandbox whose only exit is a proxy that allows the hosts in scope. It maps the app, tests it, has each finding validated independently, and writes and runs a proof of concept for each one.&lt;/p&gt;
+&lt;p&gt;Every request a pentest sends carries the header &lt;code&gt;X-OpenHack-Engagement: &amp;lt;the pentest&#39;s ID&amp;gt;&lt;/code&gt;, so the owner of a target can recognise the test&amp;rsquo;s traffic and block it. The ID is the one in the pentest&amp;rsquo;s address in the dashboard. The proxy sets the header on plain HTTP; inside HTTPS the sandbox&amp;rsquo;s own tools (curl, Python, ffuf, sqlmap, the browser) send it. In the browser this makes cross-origin requests ask the other origin&amp;rsquo;s permission first, as any custom header does.&lt;/p&gt;
+&lt;p&gt;Only test systems you are authorized to test. Each engagement records who authorized it, and the dashboard asks you to confirm again when the target or scope changes.&lt;/p&gt;
+&lt;p&gt;What a pentest needs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Docker&lt;/strong&gt;, running (Docker Desktop, OrbStack or Colima). When one is installed but stopped, the Pentests page starts it. When none is installed, the page links to &lt;a class=&#34;link&#34; href=&#34;https://docs.docker.com/get-started/get-docker/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Docker&amp;rsquo;s install page&lt;/a&gt;; OpenHack does not download or install Docker for you.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A model&lt;/strong&gt; from OpenAI, Morph or a custom OpenAI-compatible endpoint. Pentests use the default provider when it can run them, otherwise the first of those that is connected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Nothing else is installed by hand. The pentest engine runs in its own container, so no Python is needed. Its three images (the engine, the agent&amp;rsquo;s sandbox with a browser and testing tools, and the egress proxy) are downloaded before the first pentest and reused after that; a build that has not been published builds them locally instead.&lt;/p&gt;
+&lt;h3 id=&#34;email-verification-optional-openhack-sign-in&#34;&gt;Email verification (optional OpenHack sign-in)
+&lt;/h3&gt;&lt;p&gt;This feature is off by default while the hosted mailbox is being set up; start OpenHack with &lt;code&gt;OPENHACK_ACCOUNT=1&lt;/code&gt; to turn it on.&lt;/p&gt;
+&lt;p&gt;Many apps send a code or a link by email before a new account can sign in. To test those, a pentest needs an inbox of its own. In &lt;strong&gt;Settings → OpenHack account&lt;/strong&gt;, choose &lt;strong&gt;Sign in with OpenHack&lt;/strong&gt; and approve the code in your browser. From then on each run is given a few receive-only addresses at &lt;code&gt;inbox.openhack.com&lt;/code&gt;. The tester uses them to register accounts and reads the confirmation codes and links that arrive.&lt;/p&gt;
+&lt;p&gt;Signing in is optional, and nothing else in OpenHack needs it. Without it, pentests run as before and skip flows that need email. When signed in, the only things sent to OpenHack are the request for addresses (how many, and a label made from the target&amp;rsquo;s host name) and the checks for new mail. Mail sent to those addresses is received by OpenHack and deleted after seven days. Your source code, findings, reports and model keys stay on your machine. Sign out in the same place; the sign-in is stored in &lt;code&gt;account.json&lt;/code&gt; in the workspace, readable only by you.&lt;/p&gt;
+&lt;p&gt;Each engagement sets a time limit and a spend limit; a run stops at whichever comes first. The spend limit needs the model&amp;rsquo;s price: Morph publishes its prices, and OpenAI prices are in &lt;code&gt;src/harnesses/pentest/engine/prices.json&lt;/code&gt;. For other models only the time limit applies, and the Pentests page says so. Test-account passwords stay in the engagement file, are never returned by the dashboard API, and leave the host&amp;rsquo;s disk as soon as they are handed to the engine&amp;rsquo;s container.&lt;/p&gt;
+&lt;h2 id=&#34;terminal-commands&#34;&gt;Terminal commands
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;25
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;26
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;27
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan                         &lt;span class=&#34;c1&#34;&gt;# Scan the current directory&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan /path/to/project
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan . --workers &lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; --steps &lt;span class=&#34;m&#34;&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan . --context &lt;span class=&#34;s1&#34;&gt;&amp;#39;Multi-tenant API; verify tenant isolation.&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scan . --json --fail-on high
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scans                       &lt;span class=&#34;c1&#34;&gt;# Current project&amp;#39;s history&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack scans --all                 &lt;span class=&#34;c1&#34;&gt;# All projects&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack show SCAN_ID
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack resume SCAN_ID --steps &lt;span class=&#34;m&#34;&gt;30&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack findings --severity high --state open
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack status SCAN_ID:FINDING_ID resolved
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack note SCAN_ID:FINDING_ID &lt;span class=&#34;s1&#34;&gt;&amp;#39;Reviewed the authorization boundary.&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack providers                   &lt;span class=&#34;c1&#34;&gt;# Which providers are ready&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack config                      &lt;span class=&#34;c1&#34;&gt;# Show settings&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack config &lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; model gpt-6-sol
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack docker status               &lt;span class=&#34;c1&#34;&gt;# Whether Docker is ready for pentests&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack update                      &lt;span class=&#34;c1&#34;&gt;# Install the newest release&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack update check
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack dashboard status
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack dashboard stop
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack version
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack &lt;span class=&#34;nb&#34;&gt;help&lt;/span&gt; scan
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Pentests are started and followed in the dashboard.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;scans&lt;/code&gt; and &lt;code&gt;findings&lt;/code&gt; default to the current project; pass a directory or &lt;code&gt;--all&lt;/code&gt; to broaden the scope. The dashboard always shows all projects. Use &lt;code&gt;openhack help&lt;/code&gt; or &lt;code&gt;openhack COMMAND --help&lt;/code&gt; for the full command reference.&lt;/p&gt;
+&lt;p&gt;Progress goes to stderr; &lt;code&gt;--json&lt;/code&gt; writes the final report to stdout. Scan exit codes are &lt;code&gt;0&lt;/code&gt; for complete, &lt;code&gt;1&lt;/code&gt; for failed/partial or invalid input, &lt;code&gt;2&lt;/code&gt; when an open validated finding meets &lt;code&gt;--fail-on&lt;/code&gt;, and &lt;code&gt;130&lt;/code&gt; for cancellation.&lt;/p&gt;
+&lt;p&gt;Ctrl+C saves a checkpoint for a terminal scan. Use Stop for a dashboard scan. Resume requires the same source snapshot; after changing the source, start a new scan. &lt;code&gt;openhack dashboard stop&lt;/code&gt; checkpoints scans owned by that dashboard before shutting it down.&lt;/p&gt;
+&lt;h2 id=&#34;data-and-source-handling&#34;&gt;Data and source handling
+&lt;/h2&gt;&lt;p&gt;OpenHack listens on loopback and stores its workspace under &lt;code&gt;~/.openhack&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;settings.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;credentials.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account.json              # the optional OpenHack sign-in, when you use it
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;telemetry.json            # the random ID for the install and update event
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;updates.json              # when OpenHack last checked for a new release
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chats/                    # conversations with the assistant
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;dashboard-&amp;lt;port&amp;gt;.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;dashboard-&amp;lt;port&amp;gt;.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;projects/&amp;lt;project-hash&amp;gt;/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  project.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  scans/&amp;lt;scan-id&amp;gt;.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  triage.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pentests/&amp;lt;engagement-id&amp;gt;/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  engagement.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  triage.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  runs/&amp;lt;run-id&amp;gt;.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  runs/&amp;lt;run-id&amp;gt;/          # the engine&amp;#39;s report, events, transcript and proxy log
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pentest/                  # the pentest engine, extracted by standalone executables
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Use &lt;code&gt;OPENHACK_HOME&lt;/code&gt; or &lt;code&gt;--home DIRECTORY&lt;/code&gt; to choose a different workspace. Reports include source evidence, coverage, configuration, usage, activity, and checkpoints. Triage carries forward across scans of the same project; older reports remain available in scan history.&lt;/p&gt;
+&lt;p&gt;Saved API keys are local plaintext in &lt;code&gt;credentials.json&lt;/code&gt;, with owner-only file permissions where supported. They are not returned by the dashboard API or included in reports. An API key in the environment takes precedence over a saved key. Provider login tokens remain managed by the provider CLI.&lt;/p&gt;
+&lt;p&gt;Source collection honors &lt;code&gt;.gitignore&lt;/code&gt; and &lt;code&gt;.openhackignore&lt;/code&gt;, skips symlinks and common credential/dependency/build paths, and records exclusions and incomplete coverage. Add sensitive paths to &lt;code&gt;.openhackignore&lt;/code&gt; before scanning.&lt;/p&gt;
+&lt;p&gt;Project code is read, not executed. Required source excerpts and paths are sent to your chosen remote AI provider; scanning is not offline inference. OpenAI API requests use &lt;code&gt;store: false&lt;/code&gt;. Provider usage and retention policies still apply. Findings are AI source reviews, not proof of a successful runtime exploit. Each confirmed finding gets a proof of concept written from the source, with placeholders for the target and credentials. OpenHack does not run it: use it only against an instance you own or are authorized to test, or run a &lt;a class=&#34;link&#34; href=&#34;#pentests&#34; &gt;pentest&lt;/a&gt; to have findings proven against a running app. The local scanner does not automatically modify code or create pull requests.&lt;/p&gt;
+&lt;h2 id=&#34;updating&#34;&gt;Updating
+&lt;/h2&gt;&lt;p&gt;OpenHack checks GitHub for a newer release a few times a day. When there is one, the dashboard shows a notice with an &lt;strong&gt;Update&lt;/strong&gt; button, and Settings → Workspace has the same button. From a terminal:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack update          &lt;span class=&#34;c1&#34;&gt;# download, check and install the newest release&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;openhack update check    &lt;span class=&#34;c1&#34;&gt;# only say whether there is one&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;An update downloads the release for your system from GitHub, checks it against its published SHA-256 and OpenHack&amp;rsquo;s signature, confirms the new executable runs, and replaces the installed one. A running background dashboard restarts on the new version. Scan data stays in your workspace. An update is refused while a scan or pentest is running.&lt;/p&gt;
+&lt;p&gt;The check asks GitHub for the latest release and sends nothing about you or your work. Turn it off in Settings, with &lt;code&gt;openhack config set updateCheck off&lt;/code&gt;, or with &lt;code&gt;OPENHACK_NO_UPDATE_CHECK=1&lt;/code&gt;; you can still update by hand.&lt;/p&gt;
+&lt;p&gt;Version 2.0.0 has no updater. Run the installer again once to get one: &lt;code&gt;curl -fsSL https://install.openhack.com | sh&lt;/code&gt;. A copy run from source is updated with git, and Windows downloads are replaced by hand.&lt;/p&gt;
+&lt;h2 id=&#34;anonymous-install-and-update-event&#34;&gt;Anonymous install and update event
+&lt;/h2&gt;&lt;p&gt;OpenHack sends one event when it is installed and one each time it is updated. That is the only telemetry. An event contains:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;the OpenHack version, and on an update the version it replaced&lt;/li&gt;
+&lt;li&gt;the operating system and processor type (for example &lt;code&gt;darwin&lt;/code&gt;, &lt;code&gt;arm64&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;a random ID made for this install, stored in &lt;code&gt;telemetry.json&lt;/code&gt; in your data folder&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;It does not contain anything about your projects, code, targets, findings, providers, models or how you use OpenHack. The event goes to OpenHack&amp;rsquo;s own server (&lt;code&gt;telemetry.openhack.com&lt;/code&gt;), not to an analytics company. The server stores the event and the time it arrived. It does not store your IP address or a location.&lt;/p&gt;
+&lt;p&gt;Turn it off in Settings → Workspace, with &lt;code&gt;openhack config set telemetry off&lt;/code&gt;, or by setting &lt;code&gt;OPENHACK_TELEMETRY=0&lt;/code&gt; or &lt;code&gt;DO_NOT_TRACK=1&lt;/code&gt;. Nothing is sent in CI or from a copy run from source. Set &lt;code&gt;OPENHACK_TELEMETRY_DEBUG=1&lt;/code&gt; to print each event as it is sent.&lt;/p&gt;
+&lt;h2 id=&#34;development&#34;&gt;Development
+&lt;/h2&gt;&lt;p&gt;Install the Bun version pinned in &lt;code&gt;.bun-version&lt;/code&gt;, then:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/openhackai/OpenHack.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; OpenHack
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun install --frozen-lockfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The development UI runs at &lt;strong&gt;http://localhost:5173&lt;/strong&gt; with hot reload, and its API defaults to port 6969. If an installed dashboard is already using that port:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nv&#34;&gt;OPENHACK_DEV_API_PORT&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;6970&lt;/span&gt; bun run dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Development uses the same workspace unless you override &lt;code&gt;OPENHACK_HOME&lt;/code&gt;. To replay the complete onboarding flow against existing scan history, open &lt;code&gt;http://localhost:5173/?demo=onboarding#/&lt;/code&gt;. Finishing setup starts a real scan and opens the full scan list. This replay is development-only and is excluded from production builds.&lt;/p&gt;
+&lt;p&gt;Validation does not call paid model APIs:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run check          &lt;span class=&#34;c1&#34;&gt;# Types, deterministic tests, production build&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run test:package   &lt;span class=&#34;c1&#34;&gt;# Extracted package and dashboard lifecycle&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun audit
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The pentest engine has its own tests, which use fakes for the model and the sandbox:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; src/harnesses/pentest/engine
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 -m venv .venv &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; .venv/bin/pip install -e &lt;span class=&#34;s2&#34;&gt;&amp;#34;.[test]&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nv&#34;&gt;PYTHONPATH&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;src .venv/bin/python -m pytest
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The terminal cancellation test uses Python 3&amp;rsquo;s standard-library PTY support on macOS/Linux. This is a development test dependency, not an installation requirement for OpenHack.&lt;/p&gt;
+&lt;h2 id=&#34;building-standalone-executables&#34;&gt;Building standalone executables
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run build:standalone
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run test:standalone
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;This creates &lt;code&gt;dist/openhack&lt;/code&gt; (or &lt;code&gt;dist/openhack.exe&lt;/code&gt;) for the build machine. To build all supported targets, or one target:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run build:all
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run package:standalone --all
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run build:standalone --target&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;bun-linux-x64
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bun run package:standalone bun-linux-x64
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Cross-platform executables are written to &lt;code&gt;dist/standalone/&amp;lt;platform&amp;gt;/&lt;/code&gt;; versioned archives and checksums go to &lt;code&gt;dist/releases/&lt;/code&gt;. &lt;code&gt;bun run sign:release&lt;/code&gt; signs each archive with the release key named by &lt;code&gt;OPENHACK_RELEASE_KEY_FILE&lt;/code&gt;; the in-app updater installs only signed releases. CI builds and smoke-tests each of the six targets on its corresponding operating system and architecture, including dashboard assets and start/reuse/stop behavior with no runtime on &lt;code&gt;PATH&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The general build workflow uploads unsigned CI artifacts. The separate &lt;strong&gt;Signed macOS builds&lt;/strong&gt; workflow runs manually from &lt;code&gt;main&lt;/code&gt;: it signs with Developer ID, requires Apple notarization to succeed, tests the signed executable on its native architecture, and only then packages the archive and final checksums. It never publishes a release automatically. Windows publisher signing remains a separate release prerequisite. A successful cross-compile alone is not a native runtime test.&lt;/p&gt;
+&lt;p&gt;The macOS workflow uses these Actions secrets: &lt;code&gt;MACOS_CERTIFICATE_P12&lt;/code&gt; (base64 PKCS#12 identity including the intermediate certificate), &lt;code&gt;MACOS_CERTIFICATE_PASSWORD&lt;/code&gt;, &lt;code&gt;MACOS_SIGNING_IDENTITY&lt;/code&gt;, &lt;code&gt;APPLE_NOTARY_KEY_P8&lt;/code&gt;, &lt;code&gt;APPLE_NOTARY_KEY_ID&lt;/code&gt;, and &lt;code&gt;APPLE_NOTARY_ISSUER&lt;/code&gt;. Signing keys are imported into an isolated temporary keychain and removed after the job. No credentials belong in this repository. The workflow refuses to run against unmerged branches.&lt;/p&gt;
+&lt;p&gt;For local signing, set &lt;code&gt;OPENHACK_SIGNING_IDENTITY&lt;/code&gt;, &lt;code&gt;OPENHACK_SIGNING_KEYCHAIN&lt;/code&gt;, &lt;code&gt;OPENHACK_NOTARY_KEY_FILE&lt;/code&gt;, &lt;code&gt;OPENHACK_NOTARY_KEY_ID&lt;/code&gt;, and &lt;code&gt;OPENHACK_NOTARY_ISSUER&lt;/code&gt;, then run &lt;code&gt;bash scripts/macos/sign-and-notarize.sh dist/standalone/darwin-arm64/openhack&lt;/code&gt; (or the &lt;code&gt;darwin-x64&lt;/code&gt; executable). An Apple rejection or timeout fails the command. Bare executable files cannot have notarization tickets stapled; Apple records their signed hashes. Never modify or re-sign an accepted binary before packaging it.&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;Copyright (c) 2026 OpenHack. OpenHack is licensed under the &lt;strong&gt;GNU Affero General Public License, version 3 only (AGPL-3.0-only)&lt;/strong&gt;. See &lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;LICENSE&lt;/a&gt; for the full terms, including source-sharing obligations for distribution and modified versions used over a network. OpenHack is provided without warranty as described in the license.&lt;/p&gt;
+&lt;p&gt;This license applies from the license-change commit onward. The previously published &lt;strong&gt;v2.0.0&lt;/strong&gt; release and earlier MIT-licensed revisions retain their original MIT terms.&lt;/p&gt;
+&lt;p&gt;Source code and build instructions are available in &lt;a class=&#34;link&#34; href=&#34;https://github.com/openhackai/OpenHack&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;this repository&lt;/a&gt;. For a release, use its matching Git tag to obtain the corresponding source.&lt;/p&gt;
+&lt;p&gt;Third-party components retain their own licenses; see &lt;a class=&#34;link&#34; href=&#34;THIRD_PARTY_NOTICES.md&#34; &gt;THIRD_PARTY_NOTICES.md&lt;/a&gt;. Standalone distributions include Bun, font, and dependency license notices.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>

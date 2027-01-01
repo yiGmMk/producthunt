@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>GPU-Accelerated UI Framework on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/gpu-accelerated-ui-framework/</link>
+        <description>Recent content in GPU-Accelerated UI Framework on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Sun, 13 Dec 2026 07:09:20 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/gpu-accelerated-ui-framework/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>gpui</title>
+        <link>https://producthunt.programnotes.cn/en/p/gpui/</link>
+        <pubDate>Sun, 13 Dec 2026 07:09:20 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/gpui/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1614758532293-c97e682805f6?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTcxMTY5MDl8&amp;ixlib=rb-4.1.0" alt="Featured image of post gpui" /&gt;&lt;h1 id=&#34;zed-industriesgpui&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;zed-industries/gpui&lt;/a&gt;
+&lt;/h1&gt;&lt;h1 id=&#34;gpui&#34;&gt;GPUI
+&lt;/h1&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/badge/license-Apache--2.0-blue.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;License&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://crates.io/crates/gpui&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/crates/v/gpui.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Crates.io&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://crates.io/crates/gpui&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/crates/d/gpui.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Downloads&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://docs.rs/gpui&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://docs.rs/gpui/badge.svg&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Docs&#34;
+	
+	
+&gt;&lt;/a&gt;
+&lt;a class=&#34;link&#34; href=&#34;https://discord.com/invite/zedindustries&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;&lt;img src=&#34;https://img.shields.io/badge/discord-%23gpui-7389D8.svg?logo=discord&amp;amp;logoColor=ffffff&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Discord&#34;
+	
+	
+&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;what-is-gpui&#34;&gt;What is GPUI?
+&lt;/h2&gt;&lt;p&gt;GPUI is a GPU-accelerated UI framework for Rust from the creators of &lt;a class=&#34;link&#34; href=&#34;https://zed.dev&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Zed&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;https://delta.dev&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Delta&lt;/a&gt;. It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache-2.0.&lt;/p&gt;
+&lt;h2 id=&#34;pre-10-status&#34;&gt;Pre-1.0 Status
+&lt;/h2&gt;&lt;p&gt;GPUI is pre-1.0 and evolves actively alongside Zed and Delta, so releases can include breaking API changes.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Rust version:&lt;/strong&gt; GPUI makes no guarantees about a minimum supported Rust version (MSRV) and tracks the latest stable release (&lt;code&gt;rustup update stable&lt;/code&gt;).&lt;/p&gt;
+&lt;h2 id=&#34;design-goals&#34;&gt;Design Goals
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fast:&lt;/strong&gt; Draws directly on each platform&amp;rsquo;s graphics API (&lt;code&gt;Metal&lt;/code&gt;, &lt;code&gt;DirectX 11&lt;/code&gt;, &lt;code&gt;wgpu&lt;/code&gt;, WebAssembly) at 120fps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Familiar layout &amp;amp; styling:&lt;/strong&gt; Flexbox layout alongside spacing, colors, borders, and hover states written as Rust method calls that read like Tailwind classes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Declarative views, explicit state:&lt;/strong&gt; Views build element trees from state like React, without a Virtual DOM or hooks: update a plain Rust struct, call &lt;code&gt;cx.notify()&lt;/code&gt;, and GPUI draws the next frame.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proven in production:&lt;/strong&gt; Powers &lt;a class=&#34;link&#34; href=&#34;https://zed.dev&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Zed&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;https://delta.dev&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Delta&lt;/a&gt; every millisecond across desktop and the web.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;docs&#34;&gt;Docs
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://gpui.rs/get-started&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Get Started Guide&lt;/a&gt;:&lt;/strong&gt; Set up your platform toolchain and open your first interactive window.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://gpui.rs/docs/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Documentation&lt;/a&gt;:&lt;/strong&gt; Guides on entities, contexts, views and elements, actions, async, accessibility, and testing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://docs.rs/gpui&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GPUI Rust API Docs (&lt;code&gt;docs.rs&lt;/code&gt;)&lt;/a&gt;:&lt;/strong&gt; Searchable reference for every GPUI type, trait, and styling method.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/tree/main/crates/gpui/examples&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Official Examples&lt;/a&gt;:&lt;/strong&gt; Runnable examples covering layout, text input, virtualized lists, custom shaders, menus, and AccessKit (&lt;code&gt;cargo run -p gpui --example hello_world&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;optional-dependency-patches&#34;&gt;Optional Dependency Patches
+&lt;/h2&gt;&lt;p&gt;Some of GPUI&amp;rsquo;s transitive dependencies have bugs that are fixed in forks but not in any release GPUI can use yet. GPUI doesn&amp;rsquo;t apply these fixes itself, because Cargo ignores &lt;code&gt;[patch]&lt;/code&gt; sections from dependencies. If you need a fix, add the matching entry to your application&amp;rsquo;s root &lt;code&gt;Cargo.toml&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-toml&#34; data-lang=&#34;toml&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;patch&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;crates-io&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# Linux: limits idle callbacks to about 10 ms per event-loop dispatch, so a flood&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# of them can&amp;#39;t starve input and display events. Not in any calloop release.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;calloop&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;git&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;https://github.com/zed-industries/calloop&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;rev&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;3759371fee14c40066d64777e2a36b6ffcc22590&amp;#34;&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# Linux and other EGL users: returns an error instead of panicking when an EGL call&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# fails but eglGetError reports EGL_SUCCESS, which some drivers do. Not upstream.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;khronos-egl&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;git&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;https://github.com/zed-industries/khronos-egl&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;rev&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;42214b36347b108fd9630ca6254b96dde59e04fe&amp;#34;&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# Windows with the `screen-capture` feature, GPUI 0.3.0 and earlier only: fixes&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# monitor names in the screen capture source list. Upstream fixed this in&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# windows-capture 2.x (NiiightmareXD/windows-capture#148), but scap still depends&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# on 1.x. Later GPUI versions don&amp;#39;t include screen capture.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;windows-capture&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;git&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;https://github.com/zed-industries/windows-capture.git&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;rev&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;f0d6c1b6691db75461b732f6d5ff56eed002eeb9&amp;#34;&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# Web with the `multithreaded` feature, GPUI 0.3.0 and earlier only: silences&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# wasm-bindgen&amp;#39;s &amp;#34;using deprecated parameters for the initialization function&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# warning that each worker thread logs at startup. Threads work the same without&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# it. Later GPUI versions depend on the fork directly.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;wasm_thread&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;git&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;https://github.com/zed-industries/wasm_thread&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;rev&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;0cf96c7708dfb97ccf3da50347e25edcf75d6937&amp;#34;&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;community&#34;&gt;Community
+&lt;/h2&gt;&lt;p&gt;Before contributing or participating in community spaces, please read the &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://zed.dev/code-of-conduct&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Zed Code of Conduct&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://discord.com/invite/zedindustries&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Discord (&lt;code&gt;#gpui&lt;/code&gt;)&lt;/a&gt;:&lt;/strong&gt; Chat with other builders and the Zed team, ask questions, and share screenshots.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/discussions&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Discussions&lt;/a&gt;:&lt;/strong&gt; Suggest ideas, ask architectural questions, and share projects.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://gpui.rs/community&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Showcase &amp;amp; Ecosystem (&lt;code&gt;gpui.rs&lt;/code&gt;)&lt;/a&gt;:&lt;/strong&gt; Explore apps, libraries, and tools built with or for GPUI in &lt;a class=&#34;link&#34; href=&#34;https://zed-industries.github.io/awesome-gpui/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Awesome GPUI&lt;/a&gt; or &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/awesome-gpui/blob/main/CONTRIBUTING.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;add your own project&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;contributing&#34;&gt;Contributing
+&lt;/h3&gt;&lt;p&gt;If you&amp;rsquo;d like to help improve GPUI, read the &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/blob/main/CONTRIBUTING.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Contributing Guide&lt;/a&gt;&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;For bug fixes, docs, and examples, &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/issues&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;open an issue&lt;/a&gt; and link your pull request to it.&lt;/li&gt;
+&lt;li&gt;For new core features or architectural changes, start a &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/discussions&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub Discussion&lt;/a&gt; first to align with maintainers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;thanks&#34;&gt;Thanks
+&lt;/h2&gt;&lt;p&gt;GPUI is the work of the team at Zed alongside everyone in the community who has contributed code, platform fixes, bug reports, docs, and ecosystem crates.&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;GPUI is free, open source, and licensed under &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Apache-2.0&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Bundled fonts have their own licenses in &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/tree/main/assets/fonts&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;assets/fonts&lt;/a&gt;. The &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/svg/dragon.svg&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SVG example artwork&lt;/a&gt; is from &lt;a class=&#34;link&#34; href=&#34;https://commons.wikimedia.org/wiki/File:Dragon_clip_art.svg&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Wikimedia Commons&lt;/a&gt; and is licensed under &lt;a class=&#34;link&#34; href=&#34;https://creativecommons.org/licenses/by-sa/3.0/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;CC BY-SA 3.0&lt;/a&gt;. The color-channel fixture is adapted from &lt;a class=&#34;link&#34; href=&#34;https://lucide.dev/icons/grip&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Lucide Grip&lt;/a&gt;; see its &lt;a class=&#34;link&#34; href=&#34;https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/image/color.svg.LICENSE&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;license notice&lt;/a&gt;.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>

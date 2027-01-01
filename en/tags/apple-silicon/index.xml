@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Apple Silicon on Producthunt daily</title>
+        <link>https://producthunt.programnotes.cn/en/tags/apple-silicon/</link>
+        <description>Recent content in Apple Silicon on Producthunt daily</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Mon, 07 Dec 2026 00:26:00 +0800</lastBuildDate><atom:link href="https://producthunt.programnotes.cn/en/tags/apple-silicon/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>omlx</title>
+        <link>https://producthunt.programnotes.cn/en/p/omlx/</link>
+        <pubDate>Mon, 07 Dec 2026 00:26:00 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/omlx/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1615736610527-4d85def36390?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTY1NzQyNjl8&amp;ixlib=rb-4.1.0" alt="Featured image of post omlx" /&gt;&lt;h1 id=&#34;jundotomlx&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/jundot/omlx&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;jundot/omlx&lt;/a&gt;
+&lt;/h1&gt;&lt;p align=&#34;center&#34;&gt;
+  &lt;picture&gt;
+    &lt;source media=&#34;(prefers-color-scheme: dark)&#34; srcset=&#34;docs/images/icon-rounded-dark.svg&#34; width=&#34;140&#34;&gt;
+    &lt;source media=&#34;(prefers-color-scheme: light)&#34; srcset=&#34;docs/images/icon-rounded-light.svg&#34; width=&#34;140&#34;&gt;
+    &lt;img alt=&#34;oMLX&#34; src=&#34;docs/images/icon-rounded-light.svg&#34; width=&#34;140&#34;&gt;
+  &lt;/picture&gt;
+&lt;/p&gt;
+&lt;h1 align=&#34;center&#34;&gt;oMLX&lt;/h1&gt;
+&lt;p align=&#34;center&#34;&gt;&lt;b&gt;LLM inference, optimized for your Mac&lt;/b&gt;&lt;br&gt;Continuous batching and tiered KV caching, managed directly from your menu bar.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;https://img.shields.io/badge/license-Apache%202.0-blue&#34; alt=&#34;License&#34;&gt;
+  &lt;img src=&#34;https://img.shields.io/badge/python-3.11--3.13-green&#34; alt=&#34;Python 3.11-3.13&#34;&gt;
+  &lt;img src=&#34;https://img.shields.io/badge/platform-Apple%20Silicon-black?logo=apple&#34; alt=&#34;Apple Silicon&#34;&gt;
+&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;a href=&#34;mailto:junkim.dot@gmail.com&#34;&gt;junkim.dot@gmail.com&lt;/a&gt; · &lt;a href=&#34;https://omlx.ai/me&#34;&gt;https://omlx.ai/me&lt;/a&gt;
+&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;a href=&#34;#install&#34;&gt;Install&lt;/a&gt; ·
+  &lt;a href=&#34;#quickstart&#34;&gt;Quickstart&lt;/a&gt; ·
+  &lt;a href=&#34;#features&#34;&gt;Features&lt;/a&gt; ·
+  &lt;a href=&#34;#models&#34;&gt;Models&lt;/a&gt; ·
+  &lt;a href=&#34;#cli-configuration&#34;&gt;CLI Configuration&lt;/a&gt; ·
+  &lt;a href=&#34;https://omlx.ai/benchmarks&#34;&gt;Benchmarks&lt;/a&gt; ·
+  &lt;a href=&#34;https://omlx.ai&#34;&gt;oMLX.ai&lt;/a&gt;
+&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;b&gt;English&lt;/b&gt; ·
+  &lt;a href=&#34;README.zh.md&#34;&gt;中文&lt;/a&gt; ·
+  &lt;a href=&#34;README.ko.md&#34;&gt;한국어&lt;/a&gt; ·
+  &lt;a href=&#34;README.ja.md&#34;&gt;日本語&lt;/a&gt; ·
+  &lt;a href=&#34;README.it.md&#34;&gt;Italiano&lt;/a&gt;
+&lt;/p&gt;
+&lt;hr&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/omlx_dashboard.png&#34; alt=&#34;oMLX Admin Dashboard&#34; width=&#34;800&#34;&gt;
+&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;Every LLM server I tried made me choose between convenience and control. I wanted to pin everyday models in memory, auto-swap heavier ones on demand, set context limits - and manage it all from a menu bar.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;oMLX persists KV cache across a hot in-memory tier and cold SSD tier - even when context changes mid-conversation, all past context stays cached and reusable across requests, making local LLMs practical for real coding work with tools like Claude Code. That&amp;rsquo;s why I built it.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;install&#34;&gt;Install
+&lt;/h2&gt;&lt;h3 id=&#34;macos-app&#34;&gt;macOS App
+&lt;/h3&gt;&lt;p&gt;Download the &lt;code&gt;.dmg&lt;/code&gt; from &lt;a class=&#34;link&#34; href=&#34;https://github.com/jundot/omlx/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Releases&lt;/a&gt;, drag to Applications, done. The app includes in-app auto-update, so future upgrades are just one click. The macOS app also installs a lightweight &lt;code&gt;~/.omlx/bin/omlx&lt;/code&gt; CLI shim so terminal commands and Apple Shortcuts can control the app-managed server.&lt;/p&gt;
+&lt;h3 id=&#34;homebrew&#34;&gt;Homebrew
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew tap jundot/omlx https://github.com/jundot/omlx
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew install jundot/omlx/omlx --with-custom-kernel   &lt;span class=&#34;c1&#34;&gt;# With native custom kernels (needs full Xcode)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# No full Xcode? brew install jundot/omlx/omlx installs without the kernels&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Upgrade to the latest version&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew update &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; brew upgrade omlx
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Run as a background service (auto-restarts on crash)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx start
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Optional: MCP (Model Context Protocol) support, then restart to load it&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/opt/homebrew/opt/omlx/libexec/bin/pip install mcp
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx restart
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;from-source&#34;&gt;From Source
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/jundot/omlx.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; omlx
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;make install                &lt;span class=&#34;c1&#34;&gt;# Editable install with the web UI and native custom kernels&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# No full Xcode? make install-no-kernels installs without the kernels&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;make mcp                    &lt;span class=&#34;c1&#34;&gt;# Optional: MCP support, restart `omlx serve` to load it&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Requires macOS 15.0+ (Sequoia), Python 3.11–3.13, and Apple Silicon (M1/M2/M3/M4/M5).&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Note on native custom kernels:&lt;/strong&gt; GLM-5.2, MiniMax M3, and Qwen3.5 need them.
+Without them those families silently fall back to much slower generic paths &amp;ndash;
+for GLM-5.2 the fused DSA prefill is roughly 30x faster with the kernels
+(measured 845 vs ~29 tok/s on an M3 Ultra), and the fallback also uses more
+memory (#2137). &lt;code&gt;make install&lt;/code&gt; builds them and checks that each one loads. That
+needs full Xcode with the Metal toolchain (&lt;code&gt;xcodebuild -downloadComponent MetalToolchain&lt;/code&gt;); Command Line Tools alone do not provide it (&lt;code&gt;xcrun: error: unable to find utility &amp;quot;metal&amp;quot;&lt;/code&gt;). Without Xcode, use the official DMG, which
+ships the kernels precompiled, or &lt;code&gt;make install-no-kernels&lt;/code&gt;. A plain
+&lt;code&gt;pip install -e .&lt;/code&gt; also skips them. &lt;code&gt;make kernels&lt;/code&gt; rebuilds only the kernels
+from scratch. Homebrew builds them with &lt;code&gt;--with-custom-kernel&lt;/code&gt;, which also needs
+full Xcode. To verify any install:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python -c &lt;span class=&#34;s2&#34;&gt;&amp;#34;from omlx.custom_kernels import native_kernel_status; print(native_kernel_status())&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;quickstart&#34;&gt;Quickstart
+&lt;/h2&gt;&lt;h3 id=&#34;macos-app-1&#34;&gt;macOS App
+&lt;/h3&gt;&lt;p&gt;Launch oMLX from your Applications folder. The Welcome screen guides you through three steps - model directory, server start, and first model download. That&amp;rsquo;s it. To connect OpenClaw, OpenCode, Codex, Hermes Agent, Copilot, or DeepSeek Harness, see &lt;a class=&#34;link&#34; href=&#34;#integrations&#34; &gt;Integrations&lt;/a&gt;.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/Screenshot 2026-02-10 at 00.36.32.png&#34; alt=&#34;oMLX Welcome Screen&#34; width=&#34;360&#34;&gt;
+  &lt;img src=&#34;docs/images/Screenshot 2026-02-10 at 00.34.30.png&#34; alt=&#34;oMLX Menubar&#34; width=&#34;240&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;cli&#34;&gt;CLI
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Managed background server (macOS app or Homebrew install)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx start
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx stop
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx restart
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Foreground server attached to this terminal&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The server discovers LLMs, VLMs, embedding models, and rerankers from subdirectories automatically. Any OpenAI-compatible client can connect to &lt;code&gt;http://localhost:8000/v1&lt;/code&gt;. A built-in chat UI is also available at &lt;code&gt;http://localhost:8000/admin/chat&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;homebrew-service&#34;&gt;Homebrew Service
+&lt;/h3&gt;&lt;p&gt;If you installed via Homebrew, you can run oMLX as a managed background service:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx start                    &lt;span class=&#34;c1&#34;&gt;# Start via brew services&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx stop                     &lt;span class=&#34;c1&#34;&gt;# Stop&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx restart                  &lt;span class=&#34;c1&#34;&gt;# Restart&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew services start omlx    &lt;span class=&#34;c1&#34;&gt;# Start (auto-restarts on crash)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew services stop omlx     &lt;span class=&#34;c1&#34;&gt;# Stop&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew services restart omlx  &lt;span class=&#34;c1&#34;&gt;# Restart&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;brew services info omlx     &lt;span class=&#34;c1&#34;&gt;# Check status&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The service runs &lt;code&gt;omlx serve&lt;/code&gt; with zero-config defaults (&lt;code&gt;~/.omlx/models&lt;/code&gt;, port 8000). &lt;code&gt;omlx start&lt;/code&gt;, &lt;code&gt;omlx stop&lt;/code&gt;, and &lt;code&gt;omlx restart&lt;/code&gt; are the portable lifecycle commands; Homebrew installs delegate them to &lt;code&gt;brew services&lt;/code&gt;. To customize, run &lt;code&gt;omlx serve --model-dir /your/path&lt;/code&gt; once to persist settings to &lt;code&gt;~/.omlx/settings.json&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Logs are written to two locations:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Service log&lt;/strong&gt;: &lt;code&gt;$(brew --prefix)/var/log/omlx.log&lt;/code&gt; (stdout/stderr)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server log&lt;/strong&gt;: &lt;code&gt;~/.omlx/logs/server.log&lt;/code&gt; (structured application log)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;features&#34;&gt;Features
+&lt;/h2&gt;&lt;p&gt;Supports text LLMs, vision-language models (VLM), OCR models, embeddings, and rerankers on Apple Silicon.&lt;/p&gt;
+&lt;h3 id=&#34;admin-dashboard&#34;&gt;Admin Dashboard
+&lt;/h3&gt;&lt;p&gt;Web UI at &lt;code&gt;/admin&lt;/code&gt; for real-time monitoring, model management, chat, benchmark, and per-model settings. Supports English, Korean, Japanese, Chinese, French, Russian, Spanish, and Brazilian Portuguese. All CDN dependencies are vendored for fully offline operation.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/Screenshot 2026-02-10 at 00.45.34.png&#34; alt=&#34;oMLX Admin Dashboard&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;experimental-multi-mac-inference&#34;&gt;Experimental Multi-Mac Inference
+&lt;/h3&gt;&lt;p&gt;Source builds can split one downloaded language model across unequal-memory Macs
+using MLX pipeline ranks over Ring or Thunderbolt RDMA/JACCL. The Cluster
+dashboard handles read-only peer discovery, strict SSH/runtime verification,
+byte-aware unequal shard planning, measured compute/link rebalancing,
+headroom-aware execution tuning, activation, and a live shard/performance map
+on both Macs. Interactive, balanced, and throughput profiles expose coalesced
+batching, prompt-cache affinity, rotating-KV limits, Ring connection tuning,
+and a capability-gated experimental token-only output path. See
+&lt;a class=&#34;link&#34; href=&#34;docs/experimental/distributed-cluster.md&#34; &gt;Distributed inference across Macs&lt;/a&gt; for setup,
+security boundaries, current limitations, and the physical-hardware validation
+checklist.&lt;/p&gt;
+&lt;p&gt;A paired Mac can also speed up prefill without splitting the model: the
+&lt;a class=&#34;link&#34; href=&#34;docs/experimental/prefill-accelerator.md&#34; &gt;Prefill Accelerator&lt;/a&gt; runs the first
+layers of long prompts on the other Mac while the model, its cache and
+decoding stay on this one (DeepSeek V4.1, GLM-5.3, Qwen3.8 Flash-Next,
+Qwen3.8 27B, MiniMax M3 and Inkling 2). The helper can also be a Linux machine with
+NVIDIA GPUs running &lt;a class=&#34;link&#34; href=&#34;apps/omlx-cuda-helper/README.md&#34; &gt;omlx-cuda-helper&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;vision-language-models&#34;&gt;Vision-Language Models
+&lt;/h3&gt;&lt;p&gt;Run VLMs with the same continuous batching and tiered KV cache stack as text LLMs. Supports multi-image chat, base64/URL/file image inputs, and tool calling with vision context. MiMo V2.6 checkpoints with bundled sidecars also accept sampled-frame video and 24 kHz audio. Qwen3.5, Qwen3.6 and Qwen3.8 checkpoints (dense and MoE) accept native video input as base64 &lt;code&gt;video_url&lt;/code&gt; / &lt;code&gt;input_video&lt;/code&gt; data URIs; video needs OpenCV (&lt;code&gt;opencv-python-headless&lt;/code&gt;). oQ conversion of official MiMo V2.6 checkpoints preserves image and audio support. OCR models (DeepSeek-OCR, DOTS-OCR, GLM-OCR) are auto-detected with optimized prompts.&lt;/p&gt;
+&lt;h3 id=&#34;tiered-kv-cache-hot--cold&#34;&gt;Tiered KV Cache (Hot + Cold)
+&lt;/h3&gt;&lt;p&gt;Block-based KV cache management inspired by vLLM, with prefix sharing and Copy-on-Write. The cache operates across two tiers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hot tier (RAM)&lt;/strong&gt;: Frequently accessed blocks stay in memory for fast access.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cold tier (SSD)&lt;/strong&gt;: When the hot cache fills up, blocks are offloaded to SSD in safetensors format. On the next request with a matching prefix, they&amp;rsquo;re restored from disk instead of recomputed from scratch - even after a server restart.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Optional &lt;a class=&#34;link&#34; href=&#34;docs/affine4.md&#34; &gt;Affine4&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;docs/affine8.md&#34; &gt;Affine8&lt;/a&gt; KV compression add signed 4-bit and 8-bit cache formats with Metal TensorOps decode attention and a portable fallback. Select either under &lt;strong&gt;Model settings → Memory Saving → KV cache compression&lt;/strong&gt;.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/omlx_hot_cold_cache.png&#34; alt=&#34;oMLX Hot &amp; Cold Cache&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;continuous-batching&#34;&gt;Continuous Batching
+&lt;/h3&gt;&lt;p&gt;Handles concurrent requests through mlx-lm&amp;rsquo;s BatchGenerator. Max concurrent requests is configurable via CLI or admin panel.&lt;/p&gt;
+&lt;h3 id=&#34;claude-code-optimization&#34;&gt;Claude Code Optimization
+&lt;/h3&gt;&lt;p&gt;Runs smaller context models with Claude Code by reporting the model&amp;rsquo;s real context window to auto-compact instead of scaling token counts, and SSE keep-alive prevents read timeouts during long prefill.&lt;/p&gt;
+&lt;h3 id=&#34;multi-model-serving&#34;&gt;Multi-Model Serving
+&lt;/h3&gt;&lt;p&gt;Load LLMs, VLMs, embedding models, and rerankers within the same server. Models are managed through a combination of automatic and manual controls:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;LRU eviction&lt;/strong&gt;: Least-recently-used models are evicted automatically when memory runs low.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Manual load/unload&lt;/strong&gt;: Interactive status badges in the admin panel let you load or unload models on demand.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model pinning&lt;/strong&gt;: Pin frequently used models to keep them always loaded.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Per-model TTL&lt;/strong&gt;: Set an idle timeout per model to auto-unload after a period of inactivity.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Process memory enforcement&lt;/strong&gt;: Total memory limit (default: system RAM - 8GB) prevents system-wide OOM.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;per-model-settings&#34;&gt;Per-Model Settings
+&lt;/h3&gt;&lt;p&gt;Configure sampling parameters, chat template kwargs, TTL, model alias, model type override, and more per model directly from the admin panel. Changes apply immediately without server restart.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Model alias&lt;/strong&gt;: set a custom API-visible name. &lt;code&gt;/v1/models&lt;/code&gt; returns the alias, and requests accept both the alias and directory name.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model type override&lt;/strong&gt;: manually set a model as LLM or VLM regardless of auto-detection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;External engine&lt;/strong&gt;: serve the models &lt;a class=&#34;link&#34; href=&#34;https://github.com/incoai/splash&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Splash&lt;/a&gt; supports, including GGUF files, from your model directories on Splash&amp;rsquo;s Metal engine in its own process. See &lt;a class=&#34;link&#34; href=&#34;docs/Splash.md&#34; &gt;docs/Splash.md&lt;/a&gt; for the supported models and Splash versions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profiles&lt;/strong&gt;: save named bundles of per-model settings and switch between them from the admin panel. A profile can optionally be exposed as its own model: &lt;code&gt;/v1/models&lt;/code&gt; then also lists &lt;code&gt;&amp;lt;model&amp;gt;:&amp;lt;profile&amp;gt;&lt;/code&gt; (e.g. &lt;code&gt;qwen3-8b:thinking&lt;/code&gt;), which serves on the same engine as the base model with the profile&amp;rsquo;s settings overlaid per request — no extra memory, no reload. When the base model has an alias, the exposed ID is advertised as &lt;code&gt;&amp;lt;alias&amp;gt;:&amp;lt;profile&amp;gt;&lt;/code&gt;; the directory-name form keeps working, just like for the base model.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/omlx_ChatTemplateKwargs.png&#34; alt=&#34;oMLX Chat Template Kwargs&#34; width=&#34;480&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;built-in-chat&#34;&gt;Built-in Chat
+&lt;/h3&gt;&lt;p&gt;Chat directly with any loaded model from the admin panel. Supports conversation history, model switching, dark mode, reasoning model output, and image upload for VLM/OCR models.&lt;/p&gt;
+&lt;p&gt;Document attachments support PDF, DOCX, PPTX, TXT, and MD. Attachments are accepted by filename extension. If the client reports a MIME type oMLX does not recognize, such as &lt;code&gt;application/octet-stream&lt;/code&gt;, the converter MIME type is inferred from the extension.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/ScreenShot_2026-03-14_104350_610.png&#34; alt=&#34;oMLX Chat&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;model-downloader&#34;&gt;Model Downloader
+&lt;/h3&gt;&lt;p&gt;Search and download models from HuggingFace directly in the admin dashboard, in MLX, GGUF or all formats. Browse model cards, then pick the files to download: an MLX checkpoint keeps the files it needs, and a GGUF brings its vision projector.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/downloader_omlx.png&#34; alt=&#34;oMLX Model Downloader&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;integrations&#34;&gt;Integrations
+&lt;/h3&gt;&lt;p&gt;Set up OpenClaw, OpenCode, Codex, Hermes Agent, Copilot, Pi, Mistral Vibe, and DeepSeek Harness directly from the admin dashboard with a single click. No manual config editing required.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/omlx_integrations.png&#34; alt=&#34;oMLX Integrations&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;omlx launch codex&lt;/code&gt; and &lt;code&gt;omlx launch codex_app&lt;/code&gt; give Codex a catalog of every chat model on the server, so you switch models with &lt;code&gt;/model&lt;/code&gt; or the app&amp;rsquo;s model picker. &lt;code&gt;--model&lt;/code&gt;, the saved Codex model, or the server default picks the starting model. This needs Codex 0.148 or newer; relaunch after you add or remove models.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;omlx launch copilot&lt;/code&gt; gives Copilot CLI a catalog of every chat model on the server, so you switch models with &lt;code&gt;/model&lt;/code&gt;. &lt;code&gt;--model&lt;/code&gt;, the saved Copilot model, or the server default picks the starting model. The catalog goes into Copilot&amp;rsquo;s &lt;code&gt;providers.json&lt;/code&gt; next to your other providers, and the file is kept at &lt;code&gt;0600&lt;/code&gt; because it holds the server&amp;rsquo;s API key. This needs Copilot CLI 1.0.83 or newer; relaunch after you add or remove models.&lt;/p&gt;
+&lt;p&gt;Install &lt;a class=&#34;link&#34; href=&#34;https://github.com/mistralai/mistral-vibe&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Mistral Vibe&lt;/a&gt; 2.26.0 or newer with &lt;code&gt;uv tool install mistral-vibe&lt;/code&gt;, then run &lt;code&gt;omlx launch vibe&lt;/code&gt; to select a local model, or &lt;code&gt;omlx launch vibe --model &amp;lt;model-id&amp;gt;&lt;/code&gt;. Vibe&amp;rsquo;s provider, model, API-key reference and context window are configured for that process through its &lt;code&gt;VIBE_*&lt;/code&gt; environment overrides. Existing &lt;code&gt;config.toml&lt;/code&gt;, &lt;code&gt;VIBE_HOME&lt;/code&gt;, tool permissions and cloud configuration are preserved. Pass Vibe arguments after &lt;code&gt;--&lt;/code&gt;, for example &lt;code&gt;omlx launch vibe --model &amp;lt;model-id&amp;gt; -- --resume&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;performance-benchmark&#34;&gt;Performance Benchmark
+&lt;/h3&gt;&lt;p&gt;One-click benchmarking from the admin panel. Measures prefill (PP) and text generation (TG) tokens per second, with partial prefix cache hit testing for realistic performance numbers.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/benchmark_omlx.png&#34; alt=&#34;oMLX Benchmark Tool&#34; width=&#34;720&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;macos-menubar-app&#34;&gt;macOS Menubar App
+&lt;/h3&gt;&lt;p&gt;Native Swift / SwiftUI menubar app (not Electron). Start, stop, and monitor the server without opening a terminal. Includes &lt;a class=&#34;link&#34; href=&#34;docs/usage-analytics.md&#34; &gt;local usage history&lt;/a&gt; with per-model totals and an hourly heatmap, persistent serving stats (survives restarts), auto-restart on crash, and built-in auto-update.&lt;/p&gt;
+&lt;p align=&#34;center&#34;&gt;
+  &lt;img src=&#34;docs/images/Screenshot 2026-02-10 at 00.51.54.png&#34; alt=&#34;oMLX Menubar Stats&#34; width=&#34;400&#34;&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;api-compatibility&#34;&gt;API Compatibility
+&lt;/h3&gt;&lt;p&gt;Drop-in replacement for OpenAI and Anthropic APIs. Supports streaming usage stats (&lt;code&gt;stream_options.include_usage&lt;/code&gt;), llama.cpp-style prefill progress (&lt;code&gt;return_progress&lt;/code&gt;), Anthropic adaptive thinking, and vision inputs (images as base64 or URL, video as base64).&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Endpoint&lt;/th&gt;
+          &lt;th&gt;Description&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/chat/completions&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Chat completions (streaming)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/completions&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Text completions (streaming)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/messages&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Anthropic Messages API&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/embeddings&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Text embeddings&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/rerank&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Document reranking&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/systemone&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Typed decisions with decision models or chat models (TypeSafe System One)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;GET /v1/models&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;List available models&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;GET /v1/models/{model_id}&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Retrieve one model&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /v1/audio/transcriptions&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Speech-to-text, including speaker labels when supported&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;POST /tokenize&lt;/code&gt;, &lt;code&gt;POST /detokenize&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;vLLM-compatible tokenizer API (also under &lt;code&gt;/v1&lt;/code&gt;); embedding models take &lt;code&gt;prompt&lt;/code&gt; only&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The admin API for settings, models, downloads, quantization, and benchmarks takes the main API key as a Bearer token and also works in headless mode. See &lt;a class=&#34;link&#34; href=&#34;docs/admin-api.md&#34; &gt;Admin API&lt;/a&gt;.&lt;/p&gt;
+&lt;h4 id=&#34;transcription-with-speaker-labels&#34;&gt;Transcription with speaker labels
+&lt;/h4&gt;&lt;p&gt;Select an installed speech model that supports timed speaker attribution, such as VibeVoice-ASR or Nemotron 3.5 Transcribe. Send a multipart request with the model ID from &lt;code&gt;GET /v1/models&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl http://127.0.0.1:8000/v1/audio/transcriptions &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -H &lt;span class=&#34;s2&#34;&gt;&amp;#34;Authorization: Bearer &lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$OMLX_API_KEY&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -F &lt;span class=&#34;s2&#34;&gt;&amp;#34;file=@meeting.wav&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -F &lt;span class=&#34;s2&#34;&gt;&amp;#34;model=&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$MODEL_ID&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -F &lt;span class=&#34;s2&#34;&gt;&amp;#34;response_format=diarized_json&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  -F &lt;span class=&#34;s2&#34;&gt;&amp;#34;chunking_strategy=auto&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The response includes text, the audio duration, and one segment per speaker turn with &lt;code&gt;speaker&lt;/code&gt;, &lt;code&gt;start&lt;/code&gt;, &lt;code&gt;end&lt;/code&gt;, and &lt;code&gt;text&lt;/code&gt;. Speaker labels are local to the recording.&lt;/p&gt;
+&lt;p&gt;Streaming is not supported, and &lt;code&gt;chunking_strategy&lt;/code&gt; must be &lt;code&gt;auto&lt;/code&gt; or omitted; the whole file goes to the model. Models without timed speaker labels, including Nemotron checkpoints without the CTC alignment files, return HTTP 400.&lt;/p&gt;
+&lt;h3 id=&#34;tool-calling--structured-output&#34;&gt;Tool Calling &amp;amp; Structured Output
+&lt;/h3&gt;&lt;p&gt;Supports all function calling formats available in mlx-lm, JSON schema validation, and MCP tool integration. Tool calling requires the model&amp;rsquo;s chat template to support the &lt;code&gt;tools&lt;/code&gt; parameter. The following model families are auto-detected:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Model Family&lt;/th&gt;
+          &lt;th&gt;Format&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Llama, Qwen, DeepSeek, etc.&lt;/td&gt;
+          &lt;td&gt;JSON &lt;code&gt;&amp;lt;tool_call&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Qwen3.5 Series, Raon-1 mini&lt;/td&gt;
+          &lt;td&gt;XML &lt;code&gt;&amp;lt;function=...&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Gemma&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;lt;start_function_call&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;GLM (4.7, 5)&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;lt;arg_key&amp;gt;/&amp;lt;arg_value&amp;gt;&lt;/code&gt; XML&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;MiniMax&lt;/td&gt;
+          &lt;td&gt;Namespaced &lt;code&gt;&amp;lt;minimax:tool_call&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Mistral&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;[TOOL_CALLS]&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;IFM K2 Horizon&lt;/td&gt;
+          &lt;td&gt;XML or JSON inside &lt;code&gt;&amp;lt;ifm|tool_calls&amp;gt;&lt;/code&gt;. Requires &lt;code&gt;omlx[grammar]&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Kimi K2&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;lt;|tool_calls_section_begin|&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Longcat&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;lt;longcat_tool_call&amp;gt;&lt;/code&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Models not listed above may still work if their chat template accepts &lt;code&gt;tools&lt;/code&gt; and their output uses a recognized &lt;code&gt;&amp;lt;tool_call&amp;gt;&lt;/code&gt; XML format. For tool-enabled streaming, assistant text is emitted incrementally while known tool-call control markup is suppressed from visible content; structured tool calls are emitted after parsing the completed turn.&lt;/p&gt;
+&lt;p&gt;A bare JSON, EBNF, or regex grammar constrains the answer from the first generated token, so &lt;code&gt;thinking_budget&lt;/code&gt; is ignored. Configure a compatible &lt;code&gt;reasoning_parser&lt;/code&gt; to combine constrained output with a separate, budgeted reasoning phase. Qwen4 (&lt;code&gt;qwen4_moe&lt;/code&gt;) automatically uses its native &lt;code&gt;qwen4&lt;/code&gt; structural tag when no parser is configured. It closes the reasoning block already opened by the chat encoder, including empty reasoning, and constrains the answer immediately after &lt;code&gt;&amp;lt;/think&amp;gt;&lt;/code&gt; without requiring padding newlines. &lt;code&gt;enable_thinking=false&lt;/code&gt; or &lt;code&gt;reasoning_effort=&amp;quot;off&amp;quot;&lt;/code&gt; constrains the answer directly because the encoder prefills the closed block. Explicit parser selections take precedence.&lt;/p&gt;
+&lt;h2 id=&#34;models&#34;&gt;Models
+&lt;/h2&gt;&lt;p&gt;Point &lt;code&gt;--model-dir&lt;/code&gt; at a directory containing MLX-format model subdirectories. Two-level organization folders (e.g., &lt;code&gt;mlx-community/model-name/&lt;/code&gt;) are also supported. GGUF files in these folders are listed one model per file and run on an &lt;a class=&#34;link&#34; href=&#34;docs/Splash.md#gguf-models&#34; &gt;external engine&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;~/models/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├── Step-3.5-Flash-8bit/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├── Qwen3-Coder-Next-8bit/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├── gpt-oss-120b-MXFP4-Q8/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├── Qwen3.5-122B-A10B-4bit/
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;└── bge-m3/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Models are auto-detected by type. You can also download models directly from the admin dashboard.&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Type&lt;/th&gt;
+          &lt;th&gt;Models&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;LLM&lt;/td&gt;
+          &lt;td&gt;Any model supported by &lt;a class=&#34;link&#34; href=&#34;https://github.com/ml-explore/mlx-lm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-lm&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;VLM&lt;/td&gt;
+          &lt;td&gt;Qwen3.5 Series, GLM-4V, Pixtral, and other &lt;a class=&#34;link&#34; href=&#34;https://github.com/Neywa-Labs/mlx-vlm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-vlm&lt;/a&gt; models&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;OCR&lt;/td&gt;
+          &lt;td&gt;DeepSeek-OCR, DOTS-OCR, GLM-OCR&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Embedding&lt;/td&gt;
+          &lt;td&gt;BERT, BGE-M3, ModernBERT, EmbeddingGemma 2&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Reranker&lt;/td&gt;
+          &lt;td&gt;ModernBERT, XLM-RoBERTa&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Decision&lt;/td&gt;
+          &lt;td&gt;Clef, Clef-Flash, OpenJev, Decision 3.0 (d3, d3-flash, d3-mini, d3-nano, d3-lite, d3-edge)&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;cli-configuration&#34;&gt;CLI Configuration
+&lt;/h2&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;25
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;26
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;27
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;28
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;29
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;30
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;31
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;32
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;33
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;34
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;35
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;36
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;37
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;38
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;39
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;40
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;41
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;42
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;43
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;44
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;45
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Managed background server (macOS app or Homebrew install)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx start
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx stop
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx restart
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Start with default settings (memory guard tier = balanced, manage via admin UI)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Choose a memory guard tier at startup&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --memory-guard safe
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Set a custom memory guard ceiling in GB&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --memory-guard-gb &lt;span class=&#34;m&#34;&gt;48&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Enable SSD cache for KV blocks&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --paged-ssd-cache-dir ~/.omlx/cache
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Set in-memory hot cache size&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --hot-cache-max-size 20%
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Adjust max concurrent requests (default: 8)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --max-concurrent-requests &lt;span class=&#34;m&#34;&gt;16&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# With MCP tools&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --mcp-config mcp.json
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# HuggingFace mirror endpoint (for restricted regions)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --hf-endpoint https://hf-mirror.com
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# API key authentication&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --api-key your-secret-key
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Localhost-only: skip verification via admin panel global settings&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Network access requires authentication&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --host 0.0.0.0 --api-key your-secret-key
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Serve the API and dashboard over HTTPS on the configured host&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  --host 0.0.0.0 --api-key your-secret-key &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  --tls-port &lt;span class=&#34;m&#34;&gt;8443&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  --tls-cert ~/certs/chain.pem &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  --tls-key ~/certs/key.pem
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Inference and admin APIs only, without the web UI (not saved to settings)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;omlx serve --model-dir ~/models --headless
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;With TLS enabled, &lt;code&gt;--host&lt;/code&gt; and &lt;code&gt;--tls-port&lt;/code&gt; (default &lt;code&gt;8443&lt;/code&gt;) serve HTTPS, and plain HTTP on &lt;code&gt;--port&lt;/code&gt; moves to &lt;code&gt;127.0.0.1&lt;/code&gt; for the macOS app and other local tools. &lt;code&gt;chain.pem&lt;/code&gt; starts with the server certificate, then any intermediates. The certificate must list every DNS name or IP that remote clients use, and those clients need its CA in their trust store. TLS cannot be combined with distributed inference yet.&lt;/p&gt;
+&lt;p&gt;The default SSD cache limit, &lt;code&gt;auto&lt;/code&gt;, uses 50% of the sum of free disk space and existing SSD cache files, including GDN sidecars. The budget is refreshed during use and does not shrink simply because the cache grows or the server restarts. Other disk usage can change the budget. Set &lt;code&gt;--paged-ssd-cache-max-size 20GB&lt;/code&gt; for a fixed limit.&lt;/p&gt;
+&lt;p&gt;Most settings can also be configured from the web admin panel at &lt;code&gt;/admin&lt;/code&gt;. Settings are persisted to &lt;code&gt;~/.omlx/settings.json&lt;/code&gt;, and CLI flags take precedence.
+Set the main API key before changing the server host to a LAN address or &lt;code&gt;0.0.0.0&lt;/code&gt;, or save both settings together. oMLX refuses to start on any non-loopback address without a main API key. &amp;ldquo;Disable all authentication&amp;rdquo; (&lt;code&gt;skip_api_key_verification&lt;/code&gt;) turns off both inference and admin authentication, so it stays restricted to loopback-only binds.&lt;/p&gt;
+&lt;p&gt;For keyless inference on a network bind, turn on &amp;ldquo;Allow inference without API key&amp;rdquo; in the web admin settings or the Security screen of the macOS app. It sets &lt;code&gt;auth.allow_unauthenticated_inference&lt;/code&gt;, defaults to &lt;code&gt;false&lt;/code&gt;, and applies without a restart. This allows anyone who can reach the server to use inference (including stored Responses and audio), MCP tools, and web search. Management endpoints still require the main API key or an admin login.&lt;/p&gt;
+&lt;details&gt;
+&lt;summary&gt;Architecture&lt;/summary&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-gdscript3&#34; data-lang=&#34;gdscript3&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;FastAPI&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Server&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;OpenAI&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Anthropic&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;API&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;EnginePool&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;multi&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;model&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;LRU&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eviction&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;TTL&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;manual&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;load&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;unload&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;BatchedEngine&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;LLMs&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;continuous&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;batching&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;VLMEngine&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vision&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;language&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;models&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;EmbeddingEngine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;RerankerEngine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;└──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;DecisionEngine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ProcessMemoryEnforcer&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;total&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;memory&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;limit&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;TTL&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;checks&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Scheduler&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;FCFS&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;configurable&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;concurrency&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;   &lt;span class=&#34;err&#34;&gt;└──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;mlx&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;lm&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;BatchGenerator&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;│&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;err&#34;&gt;└──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Cache&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Stack&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;PagedCacheManager&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;GPU&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;block&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;based&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;CoW&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;prefix&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sharing&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;err&#34;&gt;├──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Hot&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Cache&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;ow&#34;&gt;in&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;memory&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;tier&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;write&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;back&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;err&#34;&gt;└──&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;PagedSSDCacheManager&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;SSD&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;cold&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;tier&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;safetensors&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;format&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/details&gt;
+&lt;h2 id=&#34;development&#34;&gt;Development
+&lt;/h2&gt;&lt;h3 id=&#34;build-commands&#34;&gt;Build commands
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Command&lt;/th&gt;
+          &lt;th&gt;What it does&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make install&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Editable install of the server and the web UI, then the native custom kernels&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make install-no-kernels&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The same without the kernels, for machines without full Xcode&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make mcp&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Add MCP (Model Context Protocol) support&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make dev&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Same as &lt;code&gt;make install&lt;/code&gt;, with dev tools (&lt;code&gt;make dev-no-kernels&lt;/code&gt; skips the kernels)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make kernels&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Delete any built native custom kernels, compile them again in place, and check that each one loads&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make web&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Rebuild the web UI CSS and normalize the translation files&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;make app&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Stage a runnable &lt;code&gt;oMLX.app&lt;/code&gt; with freshly compiled native custom kernels&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The native custom kernels need full Xcode with the Metal toolchain (&lt;code&gt;xcodebuild -downloadComponent MetalToolchain&lt;/code&gt;).&lt;/p&gt;
+&lt;h3 id=&#34;cli-server&#34;&gt;CLI Server
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/jundot/omlx.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; omlx
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;make dev
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pytest
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;web-ui&#34;&gt;Web UI
+&lt;/h3&gt;&lt;p&gt;The web admin UI lives in &lt;code&gt;apps/omlx-web/&lt;/code&gt; and ships in the same package, so &lt;code&gt;make dev&lt;/code&gt; installs it too. After editing its templates, JavaScript, or translations, run &lt;code&gt;make web&lt;/code&gt; to rebuild the CSS and normalize the translation files.&lt;/p&gt;
+&lt;h3 id=&#34;macos-app-2&#34;&gt;macOS App
+&lt;/h3&gt;&lt;p&gt;The native SwiftUI app lives at &lt;code&gt;apps/omlx-mac/&lt;/code&gt;. Requires Xcode 26.5+ and Python 3.11+. venvstacks is declared as a dev dependency so &lt;code&gt;make dev&lt;/code&gt; (or &lt;code&gt;uv sync --dev&lt;/code&gt;) brings the pinned version in. The build script also falls back to &lt;code&gt;uvx venvstacks&lt;/code&gt; or &lt;code&gt;pipx run venvstacks&lt;/code&gt; if you prefer a host-global tool runner.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Stage a runnable oMLX.app (xcodebuild + venvstacks Python layers + native kernels + ad-hoc sign)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;make app
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Result lands at apps/omlx-mac/build/Stage/oMLX.app&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;open apps/omlx-mac/build/Stage/oMLX.app
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Force a fresh venvstacks rebuild (otherwise it&amp;#39;s cached by fingerprint)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apps/omlx-mac/Scripts/build.sh release --rebuild-donor
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;First cold build takes 10–20 minutes (venvstacks Python layer assembly). Subsequent builds reuse the cached &lt;code&gt;packaging/_export/&lt;/code&gt; and finish in about 4 minutes. See &lt;a class=&#34;link&#34; href=&#34;packaging/README.md&#34; &gt;packaging/README.md&lt;/a&gt; for the layer configuration and &lt;a class=&#34;link&#34; href=&#34;apps/omlx-mac/&#34; &gt;apps/omlx-mac/&lt;/a&gt; for the Swift sources.&lt;/p&gt;
+&lt;h2 id=&#34;contributing&#34;&gt;Contributing
+&lt;/h2&gt;&lt;p&gt;Contributions are welcome! See &lt;a class=&#34;link&#34; href=&#34;docs/CONTRIBUTING.md&#34; &gt;Contributing Guide&lt;/a&gt; for details.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bug fixes and improvements&lt;/li&gt;
+&lt;li&gt;Performance optimizations&lt;/li&gt;
+&lt;li&gt;Documentation improvements&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;license&#34;&gt;License
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;LICENSE&#34; &gt;Apache 2.0&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;acknowledgments&#34;&gt;Acknowledgments
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/ml-explore/mlx&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;MLX&lt;/a&gt; and &lt;a class=&#34;link&#34; href=&#34;https://github.com/ml-explore/mlx-lm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-lm&lt;/a&gt; by Apple&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/Neywa-Labs/mlx-vlm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-vlm&lt;/a&gt; - Vision-language model inference on Apple Silicon&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/waybarrios/vllm-mlx&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;vllm-mlx&lt;/a&gt; - oMLX started from vllm-mlx v0.1.0 and evolved significantly with multi-model serving, tiered KV caching, VLM with full paged cache support, an admin panel, and a macOS menu bar app&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://venvstacks.lmstudio.ai&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;venvstacks&lt;/a&gt; - Portable Python environment layering for the macOS app bundle&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/Blaizzy/mlx-embeddings&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-embeddings&lt;/a&gt; - Embedding model support for Apple Silicon&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/bstnxbt/dflash-mlx&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;dflash-mlx&lt;/a&gt; - Block diffusion speculative decoding on Apple Silicon&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/youssofal/mtplx&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;MTPLX&lt;/a&gt; - Lightning MTP&amp;rsquo;s verify-shape Metal kernels are powered by MTPLX by Youssof Altoukhi, which also inspired the depth-k pipeline&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/ddalcu/mlx-serve&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;mlx-serve&lt;/a&gt; - Qwen GDN and QSA kernels (one via its mlxfast-challenge port) and the Linux helper&amp;rsquo;s expert kernels and MLX CUDA patches are adapted from its MIT-licensed code&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/ashhart/TensorFold&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TensorFold&lt;/a&gt; - The Linux helper&amp;rsquo;s sparse-attention and Gated DeltaNet CUDA kernels for MiniMax M3, GLM-5.3 and Qwen3.8 Flash-Next are adapted from its Apache-2.0 kernels&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/incoai/splash&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Splash&lt;/a&gt; - The verify-shape linear and attention kernels and GGUF tokenizer loading are adapted from its Apache-2.0 code, and it can serve models as an external engine&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/kennss/SiliconScope&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SiliconScope&lt;/a&gt; - The menu bar statistics take their design and rendering approach from SiliconScope by Kennt Kim, which also inspired the energy-efficient re-render gating&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/beamivalice/m5gpu&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;m5gpu&lt;/a&gt; - The GPU power limit writes the AGX GPU power target that m5gpu by beamivalice documented (&lt;code&gt;SetMaxGPUAbsolutePower&lt;/code&gt; with &lt;code&gt;AbsoluteTarget&lt;/code&gt;, and &lt;code&gt;-1000&lt;/code&gt; to remove it)&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/sbusso/ming-tts-serve&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;ming-tts-serve&lt;/a&gt; - Ming-3.0-tts&amp;rsquo;s pipelined decode loop follows Stéphane Busso&amp;rsquo;s ming-tts-serve, and its fused DiT kernels are adapted from ming-tts-serve&amp;rsquo;s MIT-licensed &lt;code&gt;ming_fused.zig&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.wikipedia.org&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Wikipedia&lt;/a&gt; - Parts of the built-in oQ and oQe calibration text are truncated excerpts of Wikipedia articles, licensed under &lt;a class=&#34;link&#34; href=&#34;https://creativecommons.org/licenses/by-sa/4.0/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;CC BY-SA 4.0&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>container</title>
+        <link>https://producthunt.programnotes.cn/en/p/container/</link>
+        <pubDate>Fri, 26 Jun 2026 18:35:39 +0800</pubDate>
+        
+        <guid>https://producthunt.programnotes.cn/en/p/container/</guid>
+        <description>&lt;img src="https://images.unsplash.com/photo-1688534482869-91efe865a07f?ixid=M3w0NjAwMjJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODI0Njk5Nzh8&amp;ixlib=rb-4.1.0" alt="Featured image of post container" /&gt;&lt;h1 id=&#34;applecontainer&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/apple/container&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;apple/container&lt;/a&gt;
+&lt;/h1&gt;&lt;h1&gt;
+  &lt;img alt=&#34;Containerization logo&#34; src=&#34;./assets/Containerization-Logo.png&#34; width=&#34;70&#34; valign=&#34;middle&#34;&gt;
+  &amp;nbsp;container
+&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;container&lt;/code&gt; is a tool that you can use to create and run Linux containers as lightweight virtual machines on your Mac. It&amp;rsquo;s written in Swift, and optimized for Apple silicon.&lt;/p&gt;
+&lt;p&gt;The tool consumes and produces &lt;a class=&#34;link&#34; href=&#34;https://github.com/opencontainers/image-spec&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OCI-compatible container images&lt;/a&gt;, so you can pull and run images from any standard container registry. You can push images that you build to those registries as well, and run the images in any other OCI-compatible application.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;container&lt;/code&gt; uses the &lt;a class=&#34;link&#34; href=&#34;https://github.com/apple/containerization&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Containerization&lt;/a&gt; Swift package for low-level container, image, and process management.&lt;/p&gt;
+&lt;h2 id=&#34;get-started&#34;&gt;Get started
+&lt;/h2&gt;&lt;h3 id=&#34;requirements&#34;&gt;Requirements
+&lt;/h3&gt;&lt;p&gt;You need a Mac with Apple silicon to run &lt;code&gt;container&lt;/code&gt;. To build it, see the &lt;a class=&#34;link&#34; href=&#34;./BUILDING.md&#34; &gt;BUILDING&lt;/a&gt; document.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;container&lt;/code&gt; is supported on macOS 26, since it takes advantage of new features and enhancements to virtualization and networking in this release. We do not support older versions of macOS and the &lt;code&gt;container&lt;/code&gt; maintainers typically will not address issues that cannot be reproduced on macOS 26.&lt;/p&gt;
+&lt;h3 id=&#34;initial-install&#34;&gt;Initial install
+&lt;/h3&gt;&lt;p&gt;Download the latest signed installer package for &lt;code&gt;container&lt;/code&gt; from the &lt;a class=&#34;link&#34; href=&#34;https://github.com/apple/container/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub release page&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;To install the tool, double-click the package file and follow the instructions. Enter your administrator password when prompted, to give the installer permission to place the installed files under &lt;code&gt;/usr/local&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Start the system service with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;container system start
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;upgrade-or-downgrade&#34;&gt;Upgrade or downgrade
+&lt;/h3&gt;&lt;p&gt;For both upgrading and downgrading, you can manually download and install the signed installer package by following the steps from &lt;a class=&#34;link&#34; href=&#34;#initial-install&#34; &gt;initial install&lt;/a&gt; or use the &lt;code&gt;update-container.sh&lt;/code&gt; script (installed to &lt;code&gt;/usr/local/bin&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;If you&amp;rsquo;re upgrading or downgrading, you must stop your existing &lt;code&gt;container&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;container system stop
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To upgrade to the latest release, simply run the command below:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/usr/local/bin/update-container.sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To downgrade, you must uninstall your existing &lt;code&gt;container&lt;/code&gt; (the &lt;code&gt;-k&lt;/code&gt; flag keeps your user data, while &lt;code&gt;-d&lt;/code&gt; removes it):&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/usr/local/bin/uninstall-container.sh -k
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/usr/local/bin/update-container.sh -v 0.3.0
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Start the system service with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;container system start
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;uninstall&#34;&gt;Uninstall
+&lt;/h3&gt;&lt;p&gt;Use the &lt;code&gt;uninstall-container.sh&lt;/code&gt; script (installed to &lt;code&gt;/usr/local/bin&lt;/code&gt;) to remove &lt;code&gt;container&lt;/code&gt; from your system. To remove your user data along with the tool, run:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/usr/local/bin/uninstall-container.sh -d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To retain your user data so that it is available should you reinstall later, run:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/usr/local/bin/uninstall-container.sh -k
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;next-steps&#34;&gt;Next steps
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Take &lt;a class=&#34;link&#34; href=&#34;./docs/tutorials/start-here.md&#34; &gt;a guided tour of &lt;code&gt;container&lt;/code&gt;&lt;/a&gt; by building, running, and publishing a simple web server image.&lt;/li&gt;
+&lt;li&gt;Learn how to &lt;a class=&#34;link&#34; href=&#34;./docs/how-to.md&#34; &gt;use various &lt;code&gt;container&lt;/code&gt; features&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Read a brief description and &lt;a class=&#34;link&#34; href=&#34;./docs/technical-overview.md&#34; &gt;technical overview&lt;/a&gt; of &lt;code&gt;container&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Browse the &lt;a class=&#34;link&#34; href=&#34;./docs/command-reference.md&#34; &gt;full command reference&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;./BUILDING.md&#34; &gt;Build and run&lt;/a&gt; &lt;code&gt;container&lt;/code&gt; on your own development system.&lt;/li&gt;
+&lt;li&gt;View the project &lt;a class=&#34;link&#34; href=&#34;https://apple.github.io/container/documentation/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;API documentation&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;contributing&#34;&gt;Contributing
+&lt;/h2&gt;&lt;p&gt;Contributions to &lt;code&gt;container&lt;/code&gt; are welcome and encouraged. Please see our &lt;a class=&#34;link&#34; href=&#34;https://github.com/apple/containerization/blob/main/CONTRIBUTING.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;main contributing guide&lt;/a&gt; for more information.&lt;/p&gt;
+&lt;h2 id=&#34;project-status&#34;&gt;Project Status
+&lt;/h2&gt;&lt;p&gt;The container project is currently under active development. Its stability, both for consuming the project as a Swift package and the &lt;code&gt;container&lt;/code&gt; tool, is only guaranteed within patch versions, such as between 0.1.1 and 0.1.2. Minor version releases may include breaking changes until we reach a 1.0.0 release.&lt;/p&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>
